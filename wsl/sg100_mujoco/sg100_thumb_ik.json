@@ -1,0 +1,22 @@
+{
+  "glove_id": 2838203984,
+  "angle_port": 5005,
+  "skeleton_port": 5006,
+  "web_port": 8767,
+  "stream_timeout_s": 0.5,
+  "max_pair_time_difference_s": 0.10,
+  "ik_rate_hz": 50,
+  "thumb_max_speed_deg_s": 240,
+  "length_scale_multiplier": 1.0,
+  "pinch_near_mm": 12,
+  "pinch_far_mm": 45,
+  "pinch_tip_gap_mm": 6,
+  "continuity_weight_mm_per_rad": 1.0,
+  "tip_points": {
+    "thumb": {"body": "thumb_link3", "local_m": [-0.02083, 0.05024, 0.01451]},
+    "index": {"body": "index_link3", "local_m": [-0.00396, 0.05487, -0.01455]},
+    "middle": {"body": "middle_link2", "local_m": [-0.00396, 0.05487, -0.01455]},
+    "ring": {"body": "little_link3", "local_m": [-0.00396, 0.05487, -0.01455]}
+  },
+  "note": "Experimental geometric retargeting, not gesture calibration. Tip points approximate mesh distal ends, not validated contact pads. Robot palm axes: lateral +X, dorsal +Y, distal +Z. Human frame derived each frame from wrist and MCP nodes. Other fingers keep existing angle map. Pinch is a smooth position blend, not multiplied joint-angle thresholds."
+}
