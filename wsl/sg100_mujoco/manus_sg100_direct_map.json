@@ -36,7 +36,14 @@
       "gain": 1.0
     },
     "index_j1": {
-      "fixed_deg": 0.0
+      "channels": [
+        4
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": -1,
+      "gain": 1.0
     },
     "index_j2": {
       "channels": [
@@ -83,7 +90,14 @@
       "gain": 1.0
     },
     "little_j1": {
-      "fixed_deg": 0.0
+      "channels": [
+        12
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": -1,
+      "gain": 1.0
     },
     "little_j2": {
       "channels": [

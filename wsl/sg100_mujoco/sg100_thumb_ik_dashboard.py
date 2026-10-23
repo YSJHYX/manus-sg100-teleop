@@ -9,6 +9,7 @@ p{color:#b9ccd7;line-height:1.8}.cards{display:flex;gap:15px;flex-wrap:wrap}.car
 table{width:100%;border-collapse:collapse;margin:18px 0;background:#192934}th,td{padding:11px;text-align:right;border-bottom:1px solid #354b59}th:first-child,td:first-child{text-align:left}td{font-variant-numeric:tabular-nums}#status{color:#8de7c1}.scroll{overflow:auto}</style>
 <main><h1>SG100 拇指位置 IK 试验</h1><p id="status">等待数据…</p><p id="counts"></p>
 <div class="cards"><div class="card">当前目标模式<strong id="mode">—</strong></div><div class="card">IK 解的拟合误差 · mm<strong id="fit">—</strong></div><div class="card">仿真实际位置误差 · mm<strong id="error">—</strong></div></div>
+<h2>自碰撞保护</h2><p id="collision">等待状态…</p>
 <h2>骨架传输</h2><p id="wire"></p><p>帧号缺口：接收期间跳过的发送帧号数，可能来自丢包或乱序；不包含发送端主动合并的旧帧。起始帧之前未收到的包不计入。回调帧号与发送帧号不同是正常现象。</p>
 <p id="detail"></p><p id="dist"></p>
 <h2>卡顿诊断 · 最近 1 秒及本次累计</h2>
@@ -18,7 +19,7 @@ table{width:100%;border-collapse:collapse;margin:18px 0;background:#192934}th,td
 <h2>SG100 拇指尖位置 · mm</h2><div class="scroll"><table><thead><tr><th>位置</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="positions"></tbody></table></div>
 <h2>下发目标与仿真实际角度 · °</h2><div class="scroll"><table><thead><tr><th>关节</th><th>target 目标 °</th><th>actual 实际 °</th></tr></thead><tbody id="joints"></tbody></table></div>
 <p>黄色球：IK 目标；绿色球：模型拇指尖估计点。指尖点根据网格末端估计，尚未标定真实接触面。<br>
-拟合误差大表示当前模型／限位／目标对应下难以到达；实际误差还包括执行器跟随和速度限制。<br>
+拟合误差大表示当前模型／限位／目标对应下难以到达；实际误差还包括执行器跟随、速度限制和碰撞目标裁剪。黄色球可能位于碰撞区域，不代表关节应继续追过去。<br>
 只替换三个拇指关节，其他手指沿用原角度规则。不采集零点或张开／握拳端点。<br>
 两路数据断流、时间戳相差超过 100 ms 或暂停时保持最后目标。仿真窗口按 P 暂停／恢复。</p></main>
 <script>
@@ -28,6 +29,8 @@ function table(id,rows){const b=document.getElementById(id);b.replaceChildren();
 async function refresh(){try{
  const r=await fetch('/state',{cache:'no-store'});if(!r.ok)throw Error(r.status);const s=await r.json();const k=s.ik;
  document.getElementById('status').textContent=s.status;
+ const c=s.collision;
+ document.getElementById('collision').textContent=c?`目标检查 ${c.limited?'正在阻挡':'允许移动'} · 累计阻挡 ${c.blocked_updates} 次 · 接触 ${c.contacts} · MuJoCo 碰撞对最大穿透 ${f(c.penetration_mm)} mm · 拇指—掌查表 ${c.thumb_palm_map?(c.thumb_palm_sampled_clear?"实际姿态在采样安全区":"实际姿态靠近或进入采样禁区"):"未启用"} · 检查耗时 ${f(c.guard_ms)} ms · 最近阻挡对 ${c.last_pair||'无'}`:'自碰撞保护未启用（检查模式或旧程序）';
  document.getElementById('counts').textContent=`角度包 ${s.angle_packets??0} · 骨架包 ${s.skeleton_packets??0} · 骨架拒绝 ${s.skeleton_rejected??0} · 两路时间差 ${f(s.pair_difference_ms)} ms`;
  const w=s.transport||{};
  document.getElementById('wire').textContent=`格式 ${w.format??'—'} · 每包 ${w.payload_bytes??0} 字节 · 发送帧号 ${w.sequence??'—'} · 回调帧号 ${w.callback_seq??'—'} · 帧号缺口 ${w.sequence_gaps??0} · 重复/乱序 ${w.out_of_order??0} · 发送端重启 ${w.sender_restarts??0}`;

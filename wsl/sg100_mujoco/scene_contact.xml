@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="SG100_joint_inspection">
+  <include file="sg100_left_contact.xml" />
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 0" iterations="80" tolerance="1e-10">
+    <flag contact="enable" />
+  </option>
+  <visual>
+    <global offwidth="960" offheight="800" azimuth="-90" elevation="-8" />
+    <headlight diffuse=".28 .28 .30" ambient=".20 .20 .22" specular=".12 .12 .12" />
+    <quality shadowsize="2048" offsamples="4" />
+  </visual>
+  <statistic center="-0.005 -0.025 0.105" extent="0.28" />
+  <asset>
+    <texture name="floor_texture" type="2d" builtin="checker" rgb1="0.15 0.18 0.22" rgb2="0.2 0.23 0.27" width="256" height="256" />
+    <material name="floor_material" texrepeat="4 4" reflectance=".08" rgba=".14 .165 .20 1" specular=".2" shininess=".15" />
+    <texture name="sg_photo_sky" type="skybox" builtin="gradient" rgb1=".18 .21 .26" rgb2=".045 .055 .075" width="256" height="1536" />
+  </asset>
+  <worldbody>
+    <light pos="0 -0.4 0.7" dir="0 0 -1" directional="true" diffuse=".12 .12 .12" specular=".08 .08 .08" castshadow="false" />
+    <geom name="floor" type="plane" pos="0 0 -0.001" size="0.4 0.4 0.01" material="floor_material" group="0" contype="0" conaffinity="0" />
+    <site name="base_x" type="capsule" fromto="0 0 0 0.045 0 0" size="0.0012" rgba="1 0.2 0.2 1" group="5" />
+    <site name="base_y" type="capsule" fromto="0 0 0 0 0.045 0" size="0.0012" rgba="0.2 1 0.2 1" group="5" />
+    <site name="base_z" type="capsule" fromto="0 0 0 0 0 0.045" size="0.0012" rgba="0.2 0.4 1 1" group="5" />
+    <light directional="true" name="sg_photo_key" pos="-.25 -.35 .55" dir=".25 .35 -.45" diffuse=".72 .70 .67" specular=".65 .65 .65" castshadow="true" />
+    <light directional="true" name="sg_photo_fill" pos=".30 -.20 .28" dir="-.30 .20 -.15" diffuse=".32 .36 .42" specular=".2 .23 .28" castshadow="false" />
+    <light directional="true" name="sg_photo_rim" pos="-.08 .28 .40" dir=".08 -.28 -.28" diffuse=".45 .48 .53" specular=".5 .5 .5" castshadow="false" />
+  </worldbody>
+</mujoco>

@@ -32,3 +32,12 @@ Thumbs.db
 
 # Temporary asset copies
 **/meshes/.*
+
+# Runtime backups and diagnostics
+backups/
+*.bak
+*.before_*
+*.log
+collision_parts/
+collision_root_v2/
+*_candidate.xml

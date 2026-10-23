@@ -12,6 +12,7 @@ from live_manus_sg100_direct import DirectMapper, Receiver
 from sg100_thumb_ik import SkeletonReceiver, ThumbIK
 from sg100_thumb_ik_dashboard import IKDashboard
 from sg100_ik_diagnostics import IKDiagnostics
+from sg100_collision_guard import CollisionGuard
 
 ROOT = Path(__file__).resolve().parent
 
@@ -43,17 +44,20 @@ def main():
     parser.add_argument('--web-port', type=int)
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--no-web', action='store_true')
+    parser.add_argument('--inspection', action='store_true', help='Use original contact-disabled inspection scene')
     parser.add_argument('--seconds', type=float, default=0)
     parser.add_argument('--diagnostics', type=Path, help='New diagnostic CSV path; default logs/ik_diag_<time>.csv')
     parser.add_argument('--no-diagnostics', action='store_true', help='Disable CSV writing; keep live timing display')
+    parser.add_argument('--show-markers', action='store_true')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     angle_map = json.loads(args.map.read_text())
     if angle_map['glove_id'] != config['glove_id']:
         raise ValueError('Angle map and IK glove IDs differ')
-    model = mujoco.MjModel.from_xml_path(str(ROOT/'scene.xml'))
+    model = mujoco.MjModel.from_xml_path(str(ROOT/('scene.xml' if args.inspection else 'scene_contact.xml')))
     data = mujoco.MjData(model)
     mapper, ik = DirectMapper(model, angle_map), ThumbIK(model, config)
+    guard = None if args.inspection else CollisionGuard(model)
     command = mapper.initial.copy()
     data.ctrl[:] = command
     mujoco.mj_forward(model, data)
@@ -75,7 +79,8 @@ def main():
                 viewer.opt.geomgroup[3] = 0
         print(f'Angle UDP {rx.sock.getsockname()[1]}, skeleton UDP {skeleton.sock.getsockname()[1]}; P=pause/resume.', flush=True)
         print('Thumb position IK + smooth pinch targets. No O/C or pose calibration. Other finger angle rules retained.', flush=True)
-        print('Inspection scene: gravity/contact solving remain OFF. Yellow=target, green=estimated thumb tip.', flush=True)
+        print('Contact solving '+('OFF (inspection)' if guard is None else 'ON; sampled target guard ON; thumb/palm mesh map V2 ON; clearance=1 mm for MuJoCo pairs, speed<=180 deg/s')
+              + '. Gravity=0. Yellow=raw IK target, green=estimated thumb tip.', flush=True)
         now = start = previous = last_ik = time.monotonic()
         diag_path = None if args.no_diagnostics else (args.diagnostics or ROOT/'logs'/f'ik_diag_{time.strftime("%Y%m%d_%H%M%S")}_{time.time_ns()%1000000000:09d}.csv')
         diagnostics = IKDiagnostics(diag_path, start, 1000/config['ik_rate_hz'])
@@ -125,6 +130,8 @@ def main():
                 thumb = command[ik.aids] + np.clip(solution-command[ik.aids], -max_step, max_step)
                 command = angle_command.copy()
                 command[ik.aids] = np.clip(thumb, ik.lo, ik.hi)
+                if guard is not None:
+                    command = guard.filter(command, now-last_ik)
                 ik.previous = command[ik.aids].copy()
                 last_ik = now
                 next_ik = now + 1/config['ik_rate_hz']
@@ -144,7 +151,7 @@ def main():
             if viewer:
                 with viewer.lock():
                     viewer.user_scn.ngeom = 0
-                    if report:
+                    if args.show_markers and report:
                         for i, (point, color) in enumerate([(report['target_m'], [1,.8,.1,1]), (actual_tip, [.15,1,.5,1])]):
                             mujoco.mjv_initGeom(viewer.user_scn.geoms[i], mujoco.mjtGeom.mjGEOM_SPHERE,
                                                [.003,.003,.003], point, np.eye(3).reshape(9), color)
@@ -181,6 +188,7 @@ def main():
                                       pair_difference_ms=None if difference is None else difference*1000,
                                       solve_ms=solve_ms, actual_tip_m=actual_tip.tolist(), actual_error_mm=error,
                                       diagnostics=diagnostics.snapshot(), transport=skeleton.transport_stats(),
+                                      collision=None if guard is None else guard.report(data),
                                       joints=[dict(name=item['name'], target_deg=float(np.rad2deg(command[item['aid']])),
                                                    actual_deg=float(np.rad2deg(data.qpos[model.jnt_qposadr[item['jid']]])))
                                               for item in mapper.entries]))
@@ -197,6 +205,11 @@ def main():
                 print(f'DIAG ik_p95_1s={stats["ik_p95_ms_1s"]}, ik_max_1s={stats["ik_max_ms_1s"]}, '
                       f'loop_max_1s={stats["loop_max_ms_1s"]}; UNSYNCED entries={stats["unsynced_entries_total"]}, '
                       f'seconds={stats["unsynced_seconds_total"]:.3f}; IK_over_budget={stats["ik_over_budget_total"]}', flush=True)
+                if guard is not None:
+                    collision = guard.report(data)
+                    print(f'COLLISION limited={collision["limited"]}, blocked={collision["blocked_updates"]}, '
+                          f'contacts={collision["contacts"]}, penetration_mm={collision["penetration_mm"]:.3f}, '
+                          f'guard_ms={collision["guard_ms"]:.2f}; pair={collision["last_pair"]}', flush=True)
                 next_report = now+1
             time.sleep(.002)
     finally:
