@@ -13,6 +13,7 @@ from sg100_thumb_ik import SkeletonReceiver, ThumbIK
 from sg100_thumb_ik_dashboard import IKDashboard
 from sg100_ik_diagnostics import IKDiagnostics
 from sg100_collision_guard import CollisionGuard
+from sg100_state_recorder import StateRecorder
 
 ROOT = Path(__file__).resolve().parent
 
@@ -49,6 +50,8 @@ def main():
     parser.add_argument('--diagnostics', type=Path, help='New diagnostic CSV path; default logs/ik_diag_<time>.csv')
     parser.add_argument('--no-diagnostics', action='store_true', help='Disable CSV writing; keep live timing display')
     parser.add_argument('--show-markers', action='store_true')
+    parser.add_argument('--record', type=Path, help='New session directory; state only')
+    parser.add_argument('--record-hz', type=float, default=60)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     angle_map = json.loads(args.map.read_text())
@@ -61,7 +64,7 @@ def main():
     command = mapper.initial.copy()
     data.ctrl[:] = command
     mujoco.mj_forward(model, data)
-    rx = skeleton = viewer = dashboard = diagnostics = None
+    rx = skeleton = viewer = dashboard = diagnostics = recorder = None
     commands = deque()
     try:
         rx = Receiver(args.host, args.angle_port if args.angle_port is not None else config['angle_port'], config['glove_id'])
@@ -87,6 +90,9 @@ def main():
         if diagnostics.path:
             print(f'Diagnostic CSV: {diagnostics.path}', flush=True)
         print('Timing diagnostics enabled. Focus MuJoCo and press M to mark an observed stall; P still pauses.', flush=True)
+        if args.record:
+            recorder = StateRecorder(args.record, model, ROOT, config, angle_map, args.record_hz)
+        now = start = previous = time.monotonic()
         next_ik = next_report = next_web = now
         accumulator = 0
         paused = False
@@ -145,6 +151,8 @@ def main():
                 mujoco.mj_step(model, data)
                 accumulator -= model.opt.timestep
             sim_ms = (time.monotonic()-sim_start)*1000
+            if recorder is not None:
+                recorder.observe(data, status)
             actual_tip = ik.tip(data, 'thumb')
             error = None if report is None else float(np.linalg.norm(actual_tip-np.array(report['target_m']))*1000)
             viewer_start = time.monotonic()
@@ -213,6 +221,8 @@ def main():
                 next_report = now+1
             time.sleep(.002)
     finally:
+        if recorder is not None:
+            recorder.close()
         if diagnostics:
             diagnostics.close()
         if rx:

@@ -48,3 +48,12 @@ python check_sg100_thumb_palm.py
 映射差异与算法来源见 [映射说明](docs/SG100_MANUS_mapping_notes.md)；碰撞表范围见 [根部防碰撞说明](docs/README_root_fix.md)。上述映射说明的碰撞关闭描述属于碰撞补丁前的历史状态，以本 README 与防碰撞说明为准。
 
 SDK、原始 JSONL/CSV、环境、日志和备份不纳入仓库。模型为项目提供资产，仓库没有声明 SDK 或模型再分发许可。学长复现仿真需安装依赖；连接手套还需自行取得 MANUS Core 与匹配 SDK。EVA/Isaac 串流仍未完成端到端验证，不视为本次稳定运行入口。
+
+## 状态记录与离线视频
+
+支持无窗口记录实际仿真状态，结束后使用录制时的模型快照离线导出视频。
+完整步骤见 [状态记录与离线渲染](docs/SG100_state_recording.md)。
+
+手心视角导出使用 `--azimuth 90 --elevation -8`。
+离线编码需要系统 ffmpeg，或另外安装 `imageio-ffmpeg`。
+录制目录和视频不提交 Git。
