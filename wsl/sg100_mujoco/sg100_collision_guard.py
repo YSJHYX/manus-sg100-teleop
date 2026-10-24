@@ -11,7 +11,7 @@ from sg100_thumb_palm_guard import ThumbPalmGuard
 
 
 class CollisionGuard:
-    def __init__(self, model, clearance_m=0.001, max_speed_deg_s=180):
+    def __init__(self, model, clearance_m=0.001, max_speed_deg_s=180, assets_root=None):
         if model.opt.disableflags & int(mujoco.mjtDisableBit.mjDSBL_CONTACT):
             raise ValueError('CollisionGuard requires contact solving enabled')
         self.model = model
@@ -26,7 +26,7 @@ class CollisionGuard:
         self.last_pair = ''
         self.last_ms = 0.0
         self.last_limited = False
-        self.palm = ThumbPalmGuard(model)
+        self.palm = ThumbPalmGuard(model, assets_root=assets_root)
         self.retreat = []
         self.retreat_goal = None
         if not self.clear(self.previous):

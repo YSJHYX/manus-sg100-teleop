@@ -1,0 +1,180 @@
+<mujoco model="SG100_right">
+  <compiler angle="radian" meshdir="meshes" />
+  <asset>
+    <mesh name="base_link" file="base_link.STL" />
+    <mesh name="thumb_link1" file="thumb_link1.STL" />
+    <mesh name="thumb_link2" file="thumb_link2.STL" />
+    <mesh name="thumb_link3" file="thumb_link3.STL" />
+    <mesh name="index_link1" file="index_link1.STL" />
+    <mesh name="index_link2" file="index_link2.STL" />
+    <mesh name="index_link3" file="index_link3.STL" />
+    <mesh name="middle_link1" file="middle_link1.STL" />
+    <mesh name="middle_link2" file="middle_link2.STL" />
+    <mesh name="little_link1" file="little_link1.STL" />
+    <mesh name="little_link2" file="little_link2.STL" />
+    <mesh name="little_link3" file="little_link3.STL" />
+    <material name="sg_silver" rgba=".69 .72 .76 1" specular=".65" shininess=".32" reflectance=".10" />
+    <material name="sg_rubber" rgba=".032 .039 .049 1" specular=".20" shininess=".08" reflectance="0" />
+    <material name="sg_motor" rgba=".045 .055 .068 1" specular=".48" shininess=".28" reflectance=".04" />
+    <material name="sg_darkmetal" rgba=".10 .12 .15 1" specular=".38" shininess=".22" reflectance=".04" />
+    <mesh name="right_photo_base_link_silver" file="../visuals/base_link_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_base_link_rubber" file="../visuals/base_link_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_base_link_motor" file="../visuals/base_link_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_base_link_darkmetal" file="../visuals/base_link_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link1_silver" file="../visuals/thumb_link1_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link1_motor" file="../visuals/thumb_link1_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link2_silver" file="../visuals/thumb_link2_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link2_rubber" file="../visuals/thumb_link2_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link2_motor" file="../visuals/thumb_link2_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link2_darkmetal" file="../visuals/thumb_link2_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link3_silver" file="../visuals/thumb_link3_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link3_rubber" file="../visuals/thumb_link3_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_thumb_link3_darkmetal" file="../visuals/thumb_link3_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link1_silver" file="../visuals/index_link1_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link1_motor" file="../visuals/index_link1_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link2_silver" file="../visuals/index_link2_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link2_rubber" file="../visuals/index_link2_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link2_motor" file="../visuals/index_link2_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link2_darkmetal" file="../visuals/index_link2_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link3_silver" file="../visuals/index_link3_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link3_rubber" file="../visuals/index_link3_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_index_link3_darkmetal" file="../visuals/index_link3_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link1_silver" file="../visuals/middle_link1_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link1_rubber" file="../visuals/middle_link1_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link1_motor" file="../visuals/middle_link1_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link1_darkmetal" file="../visuals/middle_link1_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link2_silver" file="../visuals/middle_link2_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link2_rubber" file="../visuals/middle_link2_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_middle_link2_darkmetal" file="../visuals/middle_link2_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link1_silver" file="../visuals/little_link1_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link1_motor" file="../visuals/little_link1_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link2_silver" file="../visuals/little_link2_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link2_rubber" file="../visuals/little_link2_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link2_motor" file="../visuals/little_link2_motor.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link2_darkmetal" file="../visuals/little_link2_darkmetal.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link3_silver" file="../visuals/little_link3_silver.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link3_rubber" file="../visuals/little_link3_rubber.obj" smoothnormal="true" />
+    <mesh name="right_photo_little_link3_darkmetal" file="../visuals/little_link3_darkmetal.obj" smoothnormal="true" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="0.0037242 -0.019666 0.062431" quat="0.680571 0.0442651 -0.0403286 0.730231" mass="0.373" diaginertia="0.000284248 0.000209371 0.000156941" />
+      <geom name="base_link_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="base_link" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+      <body name="thumb_link1" pos="0.0315 -0.031853 0.037426">
+        <inertial pos="0.012036999999999999 -0.0007945000000000009 0.018091" quat="0.0943979 0.339281 0.3169 0.880654" mass="0.019791" diaginertia="1.90716e-06 1.74643e-06 1.04601e-06" />
+        <joint name="thumb_j1" pos="0 0 0" axis="0 0 -1" range="0 2.182" limited="true" damping="0.02" armature="0.001" />
+        <geom name="thumb_link1_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="thumb_link1" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" pos="-0.0003590000000000017 0.003238999999999999 0.0" />
+        <body name="thumb_link2" pos="0.023641 0.018739 0.0176" quat="0.707105 0.707108 0 0">
+          <inertial pos="0.013607 0.022175 0.018023" quat="0.679706 0.679724 -0.194873 -0.194935" mass="0.095418" diaginertia="9.375e-06 8.8835e-06 6.1084e-06" />
+          <joint name="thumb_j2" pos="0 0 0" axis="0 0 1" range="-2.618 0" limited="true" damping="0.02" armature="0.001" />
+          <geom name="thumb_link2_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="thumb_link2" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+          <body name="thumb_link3" pos="0.026855 0.043377 0.0042443">
+            <inertial pos="0.0090818 0.017622 0.015321" quat="0.622967 0.740811 0.0413751 -0.247789" mass="0.032614" diaginertia="3.44543e-06 3.30003e-06 1.91694e-06" />
+            <joint name="thumb_j3" pos="0 0 0" axis="0 0 1" range="-1.05 1.57" limited="true" damping="0.02" armature="0.001" />
+            <geom name="thumb_link3_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="thumb_link3" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+            <geom name="thumb_link3_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link3_silver" material="sg_silver" />
+            <geom name="thumb_link3_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link3_rubber" material="sg_rubber" />
+            <geom name="thumb_link3_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link3_darkmetal" material="sg_darkmetal" />
+          </body>
+          <geom name="thumb_link2_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link2_silver" material="sg_silver" />
+          <geom name="thumb_link2_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link2_rubber" material="sg_rubber" />
+          <geom name="thumb_link2_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link2_motor" material="sg_motor" />
+          <geom name="thumb_link2_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link2_darkmetal" material="sg_darkmetal" />
+        </body>
+        <geom name="thumb_link1_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link1_silver" pos="-0.0003590000000000017 0.003238999999999999 0.0" material="sg_silver" />
+        <geom name="thumb_link1_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_thumb_link1_motor" pos="-0.0003590000000000017 0.003238999999999999 0.0" material="sg_motor" />
+      </body>
+      <body name="index_link1" pos="0.0315 -0.020758 0.086" quat="0.707105 0.707108 0 0">
+        <inertial pos="0.000458284 0.0149151 0.0194762" quat="0.304431 0.799763 -0.36975 0.361921" mass="0.0249015" diaginertia="3.17665e-06 2.76911e-06 1.56875e-06" />
+        <joint name="index_j1" pos="0 0 0" axis="0 0 1" range="-1.57 0" limited="true" damping="0.02" armature="0.001" />
+        <geom name="index_link1_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="index_link1" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+        <body name="index_link2" pos="-0.0155 0.024 0.0281" quat="0.707105 0 0.707108 0">
+          <inertial pos="4.4088e-08 0.025 0.014779" quat="0.707107 0.707107 3.33288e-05 -3.16229e-05" mass="0.095418" diaginertia="9.375e-06 8.8835e-06 6.1084e-06" />
+          <joint name="index_j2" pos="0 0 0" axis="0 0 1" range="0 2.18" limited="true" damping="0.02" armature="0.001" />
+          <geom name="index_link2_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="index_link2" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+          <body name="index_link3" pos="0 0.05 0.001">
+            <inertial pos="-0.0016363 0.019757 0.015321" quat="0.667138 0.700729 0.243908 -0.0664398" mass="0.032613" diaginertia="3.44534e-06 3.29994e-06 1.91691e-06" />
+            <joint name="index_j3" pos="0 0 0" axis="0 0 1" range="-1.05 1.57" limited="true" damping="0.02" armature="0.001" />
+            <geom name="index_link3_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="index_link3" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+            <geom name="index_link3_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link3_silver" material="sg_silver" />
+            <geom name="index_link3_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link3_rubber" material="sg_rubber" />
+            <geom name="index_link3_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link3_darkmetal" material="sg_darkmetal" />
+          </body>
+          <geom name="index_link2_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link2_silver" material="sg_silver" />
+          <geom name="index_link2_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link2_rubber" material="sg_rubber" />
+          <geom name="index_link2_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link2_motor" material="sg_motor" />
+          <geom name="index_link2_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link2_darkmetal" material="sg_darkmetal" />
+        </body>
+        <geom name="index_link1_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link1_silver" material="sg_silver" />
+        <geom name="index_link1_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_index_link1_motor" material="sg_motor" />
+      </body>
+      <body name="middle_link1" pos="-0.018 -0.048858 0.1135" quat="0.499998 0.5 0.500002 0.5">
+        <inertial pos="4.4117e-08 0.025 0.014779" quat="0.707107 0.707107 3.33921e-05 -3.16962e-05" mass="0.095418" diaginertia="9.375e-06 8.8835e-06 6.1084e-06" />
+        <joint name="middle_j1" pos="0 0 0" axis="0 0 1" range="0 2.18" limited="true" damping="0.02" armature="0.001" />
+        <geom name="middle_link1_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="middle_link1" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+        <body name="middle_link2" pos="0 0.05 0.001">
+          <inertial pos="-0.0016363 0.019757 0.015321" quat="0.667138 0.700729 0.243908 -0.0664398" mass="0.032613" diaginertia="3.44534e-06 3.29994e-06 1.91691e-06" />
+          <joint name="middle_j2" pos="0 0 0" axis="0 0 1" range="-1.05 1.57" limited="true" damping="0.02" armature="0.001" />
+          <geom name="middle_link2_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="middle_link2" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+          <geom name="middle_link2_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link2_silver" material="sg_silver" />
+          <geom name="middle_link2_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link2_rubber" material="sg_rubber" />
+          <geom name="middle_link2_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link2_darkmetal" material="sg_darkmetal" />
+        </body>
+        <geom name="middle_link1_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link1_silver" material="sg_silver" />
+        <geom name="middle_link1_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link1_rubber" material="sg_rubber" />
+        <geom name="middle_link1_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link1_motor" material="sg_motor" />
+        <geom name="middle_link1_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_middle_link1_darkmetal" material="sg_darkmetal" />
+      </body>
+      <body name="little_link1" pos="-0.0315 -0.020758 0.08" quat="0.707105 0.707108 0 0">
+        <inertial pos="-0.0034565 0.015122 0.019566" quat="0.284592 0.801271 -0.360622 0.383306" mass="0.024596" diaginertia="3.11675e-06 2.73862e-06 1.54153e-06" />
+        <joint name="little_j1" pos="0 0 0" axis="0 0 1" range="0 3.14" limited="true" damping="0.02" armature="0.001" />
+        <geom name="little_link1_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="little_link1" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+        <body name="little_link2" pos="-0.0205 0.024 0.0281" quat="0.707105 0 0.707108 0">
+          <inertial pos="4.41174e-08 0.025 0.0147791" quat="0.707107 0.707107 3.33875e-05 -3.16916e-05" mass="0.0954183" diaginertia="9.37504e-06 8.88347e-06 6.10835e-06" />
+          <joint name="little_j2" pos="0 0 0" axis="0 0 1" range="0 2.18" limited="true" damping="0.02" armature="0.001" />
+          <geom name="little_link2_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="little_link2" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+          <body name="little_link3" pos="0 0.05 0.001">
+            <inertial pos="-0.0016363 0.019757 0.015321" quat="0.667138 0.700729 0.243908 -0.0664398" mass="0.032613" diaginertia="3.44534e-06 3.29994e-06 1.91691e-06" />
+            <joint name="little_j3" pos="0 0 0" axis="0 0 1" range="-1.05 1.57" limited="true" damping="0.02" armature="0.001" />
+            <geom name="little_link3_collision_0" type="mesh" rgba="0.9 0.3 0.2 0.25" mesh="little_link3" group="3" margin=".0015" solref=".004 1" solimp=".99 .999 .001" friction=".5 .005 .0001" condim="3" />
+            <geom name="little_link3_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link3_silver" material="sg_silver" />
+            <geom name="little_link3_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link3_rubber" material="sg_rubber" />
+            <geom name="little_link3_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link3_darkmetal" material="sg_darkmetal" />
+          </body>
+          <geom name="little_link2_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link2_silver" material="sg_silver" />
+          <geom name="little_link2_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link2_rubber" material="sg_rubber" />
+          <geom name="little_link2_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link2_motor" material="sg_motor" />
+          <geom name="little_link2_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link2_darkmetal" material="sg_darkmetal" />
+        </body>
+        <geom name="little_link1_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link1_silver" material="sg_silver" />
+        <geom name="little_link1_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_little_link1_motor" material="sg_motor" />
+      </body>
+      <geom name="base_link_visual_photo_silver" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_base_link_silver" material="sg_silver" />
+      <geom name="base_link_visual_photo_rubber" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_base_link_rubber" material="sg_rubber" />
+      <geom name="base_link_visual_photo_motor" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_base_link_motor" material="sg_motor" />
+      <geom name="base_link_visual_photo_darkmetal" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_photo_base_link_darkmetal" material="sg_darkmetal" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="thumb_j1_act" joint="thumb_j1" kp="1" kv=".06" ctrllimited="true" ctrlrange="0 2.182" forcelimited="true" forcerange="-.35 .35" />
+    <position name="thumb_j2_act" joint="thumb_j2" kp="1" kv=".06" ctrllimited="true" ctrlrange="-2.618 0" forcelimited="true" forcerange="-.35 .35" />
+    <position name="thumb_j3_act" joint="thumb_j3" kp="1" kv=".06" ctrllimited="true" ctrlrange="-1.05 1.57" forcelimited="true" forcerange="-.35 .35" />
+    <position name="index_j1_act" joint="index_j1" kp="1" kv=".06" ctrllimited="true" ctrlrange="-1.57 0" forcelimited="true" forcerange="-.35 .35" />
+    <position name="index_j2_act" joint="index_j2" kp="1" kv=".06" ctrllimited="true" ctrlrange="0 2.18" forcelimited="true" forcerange="-.35 .35" />
+    <position name="index_j3_act" joint="index_j3" kp="1" kv=".06" ctrllimited="true" ctrlrange="-1.05 1.57" forcelimited="true" forcerange="-.35 .35" />
+    <position name="middle_j1_act" joint="middle_j1" kp="1" kv=".06" ctrllimited="true" ctrlrange="0 2.18" forcelimited="true" forcerange="-.35 .35" />
+    <position name="middle_j2_act" joint="middle_j2" kp="1" kv=".06" ctrllimited="true" ctrlrange="-1.05 1.57" forcelimited="true" forcerange="-.35 .35" />
+    <position name="little_j1_act" joint="little_j1" kp="1" kv=".06" ctrllimited="true" ctrlrange="0 3.14" forcelimited="true" forcerange="-.35 .35" />
+    <position name="little_j2_act" joint="little_j2" kp="1" kv=".06" ctrllimited="true" ctrlrange="0 2.18" forcelimited="true" forcerange="-.35 .35" />
+    <position name="little_j3_act" joint="little_j3" kp="1" kv=".06" ctrllimited="true" ctrlrange="-1.05 1.57" forcelimited="true" forcerange="-.35 .35" />
+  </actuator>
+  <contact>
+    <exclude body1="base_link" body2="thumb_link1" />
+    <exclude body1="base_link" body2="thumb_link2" />
+    <exclude body1="base_link" body2="index_link1" />
+    <exclude body1="base_link" body2="index_link2" />
+    <exclude body1="base_link" body2="middle_link1" />
+    <exclude body1="base_link" body2="little_link1" />
+    <exclude body1="base_link" body2="little_link2" />
+  </contact>
+</mujoco>

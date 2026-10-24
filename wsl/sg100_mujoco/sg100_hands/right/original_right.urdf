@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="SG100V3.0_R_URDF_3D">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0037242 -0.019666 0.062431"
+        rpy="0 0 0" />
+      <mass
+        value="0.373" />
+      <inertia
+        ixx="0.00020973"
+        ixy="-5.1099E-06"
+        ixz="-1.1319E-06"
+        iyy="0.00028207"
+        iyz="1.5067E-05"
+        izz="0.00015876" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="thumb_link1">
+    <inertial>
+      <origin
+        xyz="0.012396 -0.0040335 0.018091"
+        rpy="0 0 0" />
+      <mass
+        value="0.019791" />
+      <inertia
+        ixx="1.5346E-06"
+        ixy="-2.736E-07"
+        ixz="-3.2696E-07"
+        iyy="1.5988E-06"
+        iyz="-1.6394E-07"
+        izz="1.5662E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_j1"
+    type="revolute">
+    <origin
+      xyz="0.031141 -0.028614 0.037426"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thumb_link1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="2.182"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_link2">
+    <inertial>
+      <origin
+        xyz="0.013607 0.022175 0.018023"
+        rpy="0 0 0" />
+      <mass
+        value="0.095418" />
+      <inertia
+        ixx="8.4577E-06"
+        ixy="-1.468E-06"
+        ixz="-3.7798E-11"
+        iyy="7.0257E-06"
+        iyz="2.3497E-11"
+        izz="8.8835E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_j2"
+    type="revolute">
+    <origin
+      xyz="0.024 0.0155 0.0176"
+      rpy="1.5708 0 0" />
+    <parent
+      link="thumb_link1" />
+    <child
+      link="thumb_link2" />
+    <axis
+      xyz="0 0 11" />
+    <limit
+      lower="-2.618"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_link3">
+    <inertial>
+      <origin
+        xyz="0.0090818 0.017622 0.015321"
+        rpy="0 0 0" />
+      <mass
+        value="0.032614" />
+      <inertia
+        ixx="3.2733E-06"
+        ixy="-4.4325E-07"
+        ixz="-9.7288E-08"
+        iyy="2.0777E-06"
+        iyz="-1.1677E-07"
+        izz="3.3114E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/thumb_link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_j3"
+    type="revolute">
+    <origin
+      xyz="0.026855 0.043377 0.0042443"
+      rpy="0 0 0" />
+    <parent
+      link="thumb_link2" />
+    <child
+      link="thumb_link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.05"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="index_link1">
+    <inertial>
+      <origin
+        xyz="0.000458284182441267 0.0149150594992295 0.0194762074676266"
+        rpy="0 0 0" />
+      <mass
+        value="0.024901518511656" />
+      <inertia
+        ixx="2.70684286527647E-06"
+        ixy="2.50183532170782E-07"
+        ixz="3.86931136753174E-07"
+        iyy="2.14173822395052E-06"
+        iyz="-6.22182338602032E-07"
+        izz="2.66592090122119E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="index_j1"
+    type="revolute">
+    <origin
+      xyz="0.0315 -0.020758 0.086"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="index_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="index_link2">
+    <inertial>
+      <origin
+        xyz="4.4088E-08 0.025 0.014779"
+        rpy="0 0 0" />
+      <mass
+        value="0.095418" />
+      <inertia
+        ixx="9.375E-06"
+        ixy="7.881E-12"
+        ixz="-4.5147E-11"
+        iyy="6.1084E-06"
+        iyz="2.0026E-13"
+        izz="8.8835E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="index_j2"
+    type="revolute">
+    <origin
+      xyz="-0.0155 0.024 0.0281"
+      rpy="0 1.5708 0" />
+    <parent
+      link="index_link1" />
+    <child
+      link="index_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="2.18"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="index_link3">
+    <inertial>
+      <origin
+        xyz="-0.0016363 0.019757 0.015321"
+        rpy="0 0 0" />
+      <mass
+        value="0.032613" />
+      <inertia
+        ixx="3.3359E-06"
+        ixy="3.4294E-07"
+        ixz="-2.0618E-08"
+        iyy="2.015E-06"
+        iyz="-1.5057E-07"
+        izz="3.3113E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/index_link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="index_j3"
+    type="revolute">
+    <origin
+      xyz="0 0.05 0.001"
+      rpy="0 0 0" />
+    <parent
+      link="index_link2" />
+    <child
+      link="index_link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.05"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="middle_link1">
+    <inertial>
+      <origin
+        xyz="4.4117E-08 0.025 0.014779"
+        rpy="0 0 0" />
+      <mass
+        value="0.095418" />
+      <inertia
+        ixx="9.375E-06"
+        ixy="7.8345E-12"
+        ixz="-4.5242E-11"
+        iyy="6.1084E-06"
+        iyz="9.6764E-14"
+        izz="8.8835E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/middle_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/middle_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="middle_j1"
+    type="revolute">
+    <origin
+      xyz="-0.018 -0.048858 0.1135"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="middle_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="2.18"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="middle_link2">
+    <inertial>
+      <origin
+        xyz="-0.0016363 0.019757 0.015321"
+        rpy="0 0 0" />
+      <mass
+        value="0.032613" />
+      <inertia
+        ixx="3.3359E-06"
+        ixy="3.4294E-07"
+        ixz="-2.0618E-08"
+        iyy="2.015E-06"
+        iyz="-1.5057E-07"
+        izz="3.3113E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/middle_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/middle_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="middle_j2"
+    type="revolute">
+    <origin
+      xyz="0 0.05 0.001"
+      rpy="0 0 0" />
+    <parent
+      link="middle_link1" />
+    <child
+      link="middle_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.05"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="little_link1">
+    <inertial>
+      <origin
+        xyz="-0.0034565 0.015122 0.019566"
+        rpy="0 0 0" />
+      <mass
+        value="0.024596" />
+      <inertia
+        ixx="2.6136E-06"
+        ixy="2.9798E-07"
+        ixz="4.0466E-07"
+        iyy="2.1452E-06"
+        iyz="-5.8866E-07"
+        izz="2.6381E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="little_j1"
+    type="revolute">
+    <origin
+      xyz="-0.0315 -0.020758 0.08"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="little_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="little_link2">
+    <inertial>
+      <origin
+        xyz="4.41173607229617E-08 0.0249999855406566 0.0147791133824306"
+        rpy="0 0 0" />
+      <mass
+        value="0.0954182897144391" />
+      <inertia
+        ixx="9.37504337027315E-06"
+        ixy="7.83451832849163E-12"
+        ixz="-4.52418933013448E-11"
+        iyy="6.10835497040483E-06"
+        iyz="9.67641059131123E-14"
+        izz="8.8834744749107E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="little_j2"
+    type="revolute">
+    <origin
+      xyz="-0.0205 0.024 0.0281"
+      rpy="0 1.5708 0" />
+    <parent
+      link="little_link1" />
+    <child
+      link="little_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="2.18"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="little_link3">
+    <inertial>
+      <origin
+        xyz="-0.0016363 0.019757 0.015321"
+        rpy="0 0 0" />
+      <mass
+        value="0.032613" />
+      <inertia
+        ixx="3.3359E-06"
+        ixy="3.4294E-07"
+        ixz="-2.0618E-08"
+        iyy="2.015E-06"
+        iyz="-1.5057E-07"
+        izz="3.3113E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SG100V3.0_R_URDF_3D/meshes/little_link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="little_j3"
+    type="revolute">
+    <origin
+      xyz="0 0.05 0.001"
+      rpy="0 0 0" />
+    <parent
+      link="little_link2" />
+    <child
+      link="little_link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.05"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

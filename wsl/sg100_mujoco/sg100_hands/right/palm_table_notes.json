@@ -1,0 +1,67 @@
+{
+  "source_sha256": {
+    "base_link": "edfca2413a3a415e634dc35b7d08ee41f45d213c6aa85464e559b29bbc8e5e2f",
+    "thumb_link1": "8401db55ad1f2cd1ecf21c61574419ef034b813d7bfd0e8b0e6ff3dcbb22b6aa",
+    "thumb_link2": "bd4707ebe2200a3bc7b967d0a034e37255439555693f8ac8463562942647baad"
+  },
+  "q1_axis": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "q2_axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "body_frames": {
+    "base_link": {
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "thumb_link1": {
+      "pos": [
+        0.0315,
+        -0.031853,
+        0.037426
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "thumb_link2": {
+      "pos": [
+        0.023641,
+        0.018739,
+        0.0176
+      ],
+      "quat": [
+        0.7071052811843601,
+        0.707108281185553,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "excluded_palm_components_for_link1": [
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "initial_factory_overlap_q1_deg": 2.4904261134969246,
+  "note": "Right-hand mesh-specific FCL sampled table; root1 coaxial components excluded and only contiguous factory-initial overlap preserved. Root2 versus entire palm. Not CCD."
+}

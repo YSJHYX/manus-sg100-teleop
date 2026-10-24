@@ -13,8 +13,8 @@ import numpy as np
 
 
 class ThumbPalmGuard:
-    def __init__(self, model):
-        root = Path(__file__).resolve().parent
+    def __init__(self, model, assets_root=None):
+        root = Path(assets_root).resolve() if assets_root is not None else Path(__file__).resolve().parent
         with np.load(root/'sg100_thumb_palm_collision.npz', allow_pickle=False) as table:
             self.q1, self.q2 = table['q1'], table['q2']
             self.hit1, self.hit2 = table['hit1'], table['hit2']
@@ -86,7 +86,8 @@ class ThumbPalmGuard:
 
     def clear(self, data):
         x, y = data.qpos[self.address]
-        if not self.q1[0]-1e-8 <= x <= self.q1[-1]+1e-8 or not self.q2[0]-1e-8 <= y <= self.q2[-1]+1e-8:
+        tolerance = self.metadata.get('soft_limit_tolerance_rad', 1e-8)
+        if not self.q1[0]-tolerance <= x <= self.q1[-1]+tolerance or not self.q2[0]-tolerance <= y <= self.q2[-1]+tolerance:
             self.last_pair = 'thumb/palm: outside precomputed range'
             return False
         i = int(np.clip(np.searchsorted(self.q1, x)-1, 0, len(self.q1)-2))

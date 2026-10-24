@@ -1,0 +1,126 @@
+{
+  "glove_id": null,
+  "port": 5005,
+  "stream_timeout_s": 0.5,
+  "joints": {
+    "thumb_j1": {
+      "channels": [
+        0
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "thumb_j2": {
+      "channels": [
+        1
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": -1,
+      "gain": 1.0
+    },
+    "thumb_j3": {
+      "channels": [
+        2,
+        3
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "index_j1": {
+      "channels": [
+        4
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": -1,
+      "gain": 1.0
+    },
+    "index_j2": {
+      "channels": [
+        5
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "index_j3": {
+      "channels": [
+        6,
+        7
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "middle_j1": {
+      "channels": [
+        9
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "middle_j2": {
+      "channels": [
+        10,
+        11
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "little_j1": {
+      "channels": [
+        12
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": -1,
+      "gain": 1.0
+    },
+    "little_j2": {
+      "channels": [
+        13
+      ],
+      "weights": [
+        1.0
+      ],
+      "sign": 1,
+      "gain": 1.0
+    },
+    "little_j3": {
+      "channels": [
+        14,
+        15
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "sign": 1,
+      "gain": 1.0
+    }
+  },
+  "note": "Native right 20-channel slice of native40. Same anatomical q signs initially; actual glove response to be checked. No zero calibration."
+}

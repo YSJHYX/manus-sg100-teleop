@@ -41,3 +41,9 @@ backups/
 collision_parts/
 collision_root_v2/
 *_candidate.xml
+
+# Generated hand scenes and compiled models
+*.mjb
+**/sg100_hands/scene_*.xml
+**/sg100_hands/control_*.xml
+**/sg100_hands/generated.json
