@@ -174,7 +174,9 @@ class ThumbIK:
 
     def make_target(self, geometry, angle_command):
         self.work.qpos[self.all_qadr] = angle_command
-        mujoco.mj_forward(self.model, self.work)
+        # SG100_TIMING_FIX_V1: IK needs positions, not contact dynamics.
+        mujoco.mj_kinematics(self.model, self.work)
+        mujoco.mj_comPos(self.model, self.work)
         scale = self.robot_thumb_length / geometry['thumb_length'] * self.config['length_scale_multiplier']
         transform = geometry['basis'].T
         tips = geometry['tips']
@@ -206,7 +208,8 @@ class ThumbIK:
 
         def place(q):
             self.work.qpos[self.qadr] = q
-            mujoco.mj_forward(self.model, self.work)
+            mujoco.mj_kinematics(self.model, self.work)
+            mujoco.mj_comPos(self.model, self.work)
             return self.tip(self.work, 'thumb')
 
         def residual(q):

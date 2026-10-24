@@ -95,6 +95,8 @@ def main():
         now = start = previous = time.monotonic()
         next_ik = next_report = next_web = now
         accumulator = 0
+        control_updates_total = physics_steps_total = 0
+        print("TIMING FIX V1: kinematics-only IK; detailed guard/record timings ON", flush=True)
         paused = False
         report = None
         solve_ms = None
@@ -113,6 +115,7 @@ def main():
             skeleton.poll()
             skeleton_poll_ms = (time.monotonic()-poll_start)*1000
             this_solve_ms = None
+            guard_filter_ms = record_ms = 0.0
             speed_limited = None
             ik_interval_ms = None
             user_mark = False
@@ -137,8 +140,11 @@ def main():
                 command = angle_command.copy()
                 command[ik.aids] = np.clip(thumb, ik.lo, ik.hi)
                 if guard is not None:
+                    guard_started = time.monotonic()
                     command = guard.filter(command, now-last_ik)
+                    guard_filter_ms = (time.monotonic()-guard_started)*1000
                 ik.previous = command[ik.aids].copy()
+                control_updates_total += 1
                 last_ik = now
                 next_ik = now + 1/config['ik_rate_hz']
             elif not live:
@@ -149,10 +155,13 @@ def main():
             accumulator += dt
             while accumulator >= model.opt.timestep:
                 mujoco.mj_step(model, data)
+                physics_steps_total += 1
                 accumulator -= model.opt.timestep
             sim_ms = (time.monotonic()-sim_start)*1000
             if recorder is not None:
+                record_started = time.monotonic()
                 recorder.observe(data, status)
+                record_ms = (time.monotonic()-record_started)*1000
             actual_tip = ik.tip(data, 'thumb')
             error = None if report is None else float(np.linalg.norm(actual_tip-np.array(report['target_m']))*1000)
             viewer_start = time.monotonic()
@@ -174,6 +183,9 @@ def main():
                 loop_period_ms=wall_dt*1000, loop_work_ms=(observed-now)*1000,
                 angle_poll_ms=angle_poll_ms, skeleton_poll_ms=skeleton_poll_ms,
                 sim_ms=sim_ms, viewer_ms=viewer_ms,
+                guard_filter_ms=guard_filter_ms, record_ms=record_ms,
+                control_updates_total=control_updates_total, physics_steps_total=physics_steps_total,
+                sim_time_s=float(data.time),
                 pair_difference_ms=None if difference is None else difference*1000,
                 angle_receive_age_ms=None if rx.latest is None else max(0,observed-rx.last_receive)*1000,
                 skeleton_receive_age_ms=None if skeleton.latest is None else max(0,observed-skeleton.last_receive)*1000,

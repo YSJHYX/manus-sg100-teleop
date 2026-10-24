@@ -35,10 +35,11 @@ class CollisionGuard:
     def clear(self, q):
         self.checks += 1
         self.work.qpos[self.qadr] = q
-        mujoco.mj_fwdPosition(self.model, self.work)
+        # The palm lookup depends only on qpos: reject unsafe targets first.
         if not self.palm.clear(self.work):
             self.last_pair = self.palm.last_pair
             return False
+        mujoco.mj_fwdPosition(self.model, self.work)
         for c in self.work.contact:
             if c.dist < self.clearance:
                 names = [mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_GEOM, int(g))

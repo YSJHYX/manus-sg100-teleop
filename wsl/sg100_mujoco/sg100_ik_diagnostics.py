@@ -14,6 +14,7 @@ FIELDS = [
     'angle_packets', 'skeleton_packets', 'angle_rejected', 'skeleton_rejected',
     'ik_interval_ms', 'speed_limited', 'fit_error_mm', 'actual_error_mm',
     'unsynced_entries_total', 'unsynced_seconds_total', 'sim_time_clipped_ms_total',
+    'guard_filter_ms', 'record_ms', 'control_updates_total', 'physics_steps_total', 'sim_time_s',
 ]
 
 
