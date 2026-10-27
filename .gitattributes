@@ -1,0 +1,3 @@
+# Preserve exact bytes on Windows too: config fingerprints and asset/package
+# checksums are computed from file bytes, so core.autocrlf must not rewrite them.
+* -text

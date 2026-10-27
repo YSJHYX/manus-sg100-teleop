@@ -2,7 +2,7 @@
   "sdk_mingw_dll_sha256": "b8964e77a84c8b4539ee4cb2c31ee4779b35c15f0a689857aa084a8aeb14f265",
   "files": {
     ".gitignore": "94e98e4fe074c06bdaca87ed94669e82bb77bade45488a4e8b2796035b2041e0",
-    "README.md": "abf18fdd478d610ca3ba964ea89b27f8d8a061874d449f0566d21607a053da3b",
+    "README.md": "f12073b7c077aba976aa5f94da1b76e8c7f4d4aa151d2146e2ae86b2fcc34184",
     "bin/sg100_right_continuous.exe": "b636b225b6db5bf70a3010e06dd900a48d8c72251c456ab2ab078c1bc3a39ab7",
     "fixed_retarget_constrained.py": "b9df83b23fcd7e525e01fb98b8cbb7060e46e43dff7df7f3477b417091243c1c",
     "manus311_bridge_base.py": "0aa7700f5406f6eddc20eff0f5af67d094daa36b3763c3c95d039842bb143ff0",
@@ -10,6 +10,7 @@
     "manus311_position_sender.py": "d406230e37fda2b4a058b0ee7a48716b609bc06f116c91b6bd4227adffc18a7d",
     "manus_constrained_sender.py": "2f61ed6531706ae18d11ae3acefc385b3d34218b4fed2b8f67bafb8454c3f931",
     "manus_skeleton_wire.py": "58b97c53d3ff8b440c78d6f4b4348c4f276452b417c4c877b798c8659d1f94ce",
+    "math_validation.json": "438cd17cba8427ce48d1d54fc3cb36b37b6e200213888875f11ba4581e777176",
     "model/right_native.json": "b5874dc65306e5a85eef4a008eff249cde00204687d11d3cef16351a0620a72f",
     "prepare.ps1": "e9ea512fb135190df9c54bd760ef7fa6f9d6290032ca20d7b3c4443c59a79ccb",
     "refresh_checksums.py": "617680f5210f35243c7147a0978ae9a780699c5e2bbd8169e1848c9f1bcb9d5a",

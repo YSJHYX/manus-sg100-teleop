@@ -1,0 +1,576 @@
+{
+  "baseline_commit": "09bcbdb4b63813dbbbaa561210c1842c303307d2",
+  "variant": "original meshes before decimation",
+  "files": [
+    {
+      "path": "manus_sg100_direct_map.json",
+      "size": 1729,
+      "git_blob_sha1": "b610ec14f5b564c7e4858711e5bfce53bee3976e"
+    },
+    {
+      "path": "meshes/base_link.STL",
+      "size": 5702184,
+      "git_blob_sha1": "c10c48426c589bf0cce988e9f4e1c1922672ed4d"
+    },
+    {
+      "path": "meshes/index_link1.STL",
+      "size": 961584,
+      "git_blob_sha1": "26b154e740f37bfbfbe88eff67d5233694a6fae9"
+    },
+    {
+      "path": "meshes/index_link2.STL",
+      "size": 8153484,
+      "git_blob_sha1": "c1d48b8f5b7890cf62781f3e6cc5629c442ef3f8"
+    },
+    {
+      "path": "meshes/index_link3.STL",
+      "size": 956784,
+      "git_blob_sha1": "c73b20f3d20057bd61b958e477d9986e3f4af2f3"
+    },
+    {
+      "path": "meshes/little_link1.STL",
+      "size": 958984,
+      "git_blob_sha1": "ba12821eb5598cb67f44f0fd92bfd119945900c4"
+    },
+    {
+      "path": "meshes/little_link2.STL",
+      "size": 8153484,
+      "git_blob_sha1": "5d0d6751d610faa20c1f63f8c728d157f100cb46"
+    },
+    {
+      "path": "meshes/little_link3.STL",
+      "size": 956784,
+      "git_blob_sha1": "62a61d2b7f84a1fafa94abf6758ed69f88a76ccf"
+    },
+    {
+      "path": "meshes/middle_link1.STL",
+      "size": 8153484,
+      "git_blob_sha1": "3e031237082da1dd8f40eb714efde4b3dc14ae68"
+    },
+    {
+      "path": "meshes/middle_link2.STL",
+      "size": 956784,
+      "git_blob_sha1": "7feb7ba521643d82fc373d74d6a183f2708d5c8d"
+    },
+    {
+      "path": "meshes/thumb_link1.STL",
+      "size": 969284,
+      "git_blob_sha1": "63af833ca939065834255ea2ad4ee28ec13079cc"
+    },
+    {
+      "path": "meshes/thumb_link2.STL",
+      "size": 8153484,
+      "git_blob_sha1": "276537b8e2a671e2bad6b74b7609beff2d7f8823"
+    },
+    {
+      "path": "meshes/thumb_link3.STL",
+      "size": 956784,
+      "git_blob_sha1": "500ed646f7309ade64dc8f85acd8453f5ccdcb92"
+    },
+    {
+      "path": "scene.xml",
+      "size": 2033,
+      "git_blob_sha1": "faa25eca549fe07c2a519c3fbf5c9f191c714edf"
+    },
+    {
+      "path": "scene_contact.xml",
+      "size": 2074,
+      "git_blob_sha1": "29a6a6de9d0a3145ad65c20734420b1273a6a7a5"
+    },
+    {
+      "path": "sg100_hands/right/angle_map.json",
+      "size": 1871,
+      "git_blob_sha1": "7088401fa340c1ab5804d5d392accefc5518d2fa"
+    },
+    {
+      "path": "sg100_hands/right/hand.xml",
+      "size": 21603,
+      "git_blob_sha1": "019adb283f9e78042b942c086065cc6e8adbfa16"
+    },
+    {
+      "path": "sg100_hands/right/ik.json",
+      "size": 1052,
+      "git_blob_sha1": "38b2ce291951e642305c73bf2db5962acdd99531"
+    },
+    {
+      "path": "sg100_hands/right/meshes/base_link.STL",
+      "size": 4132584,
+      "git_blob_sha1": "9964ab77f52e5cdc3d5dbfa097773908d5e08b89"
+    },
+    {
+      "path": "sg100_hands/right/meshes/index_link1.STL",
+      "size": 692684,
+      "git_blob_sha1": "936935e3772f30ef83eda5900860c9c68d08b42c"
+    },
+    {
+      "path": "sg100_hands/right/meshes/index_link2.STL",
+      "size": 1738484,
+      "git_blob_sha1": "2e856df77ed7a75a26383079a3e2fe3fa85a60bf"
+    },
+    {
+      "path": "sg100_hands/right/meshes/index_link3.STL",
+      "size": 822184,
+      "git_blob_sha1": "7b00ca8ec3bdb7efdaad91282e12e71adf1337d5"
+    },
+    {
+      "path": "sg100_hands/right/meshes/little_link1.STL",
+      "size": 689784,
+      "git_blob_sha1": "f9d1e40fc9d3afbdf7bafd053d7ada481dc65631"
+    },
+    {
+      "path": "sg100_hands/right/meshes/little_link2.STL",
+      "size": 1738484,
+      "git_blob_sha1": "b28af0b533e52cdf67e856adff6b5a903ec09657"
+    },
+    {
+      "path": "sg100_hands/right/meshes/little_link3.STL",
+      "size": 822184,
+      "git_blob_sha1": "359a51c5be47ecc5cece51d843684949c1307e4d"
+    },
+    {
+      "path": "sg100_hands/right/meshes/middle_link1.STL",
+      "size": 1738484,
+      "git_blob_sha1": "d3bae0008f8c0bcf04b4b1f1ad2d45efe29e99c6"
+    },
+    {
+      "path": "sg100_hands/right/meshes/middle_link2.STL",
+      "size": 822184,
+      "git_blob_sha1": "ff311672b068489132d89028781869ccf0950dac"
+    },
+    {
+      "path": "sg100_hands/right/meshes/thumb_link1.STL",
+      "size": 700384,
+      "git_blob_sha1": "bf6f7f77dab30dabb45144f9e2c2c6eebf58a8d1"
+    },
+    {
+      "path": "sg100_hands/right/meshes/thumb_link2.STL",
+      "size": 1738484,
+      "git_blob_sha1": "3e86c1104fea30347e8d5c8eb7c8f1f12c64ab3d"
+    },
+    {
+      "path": "sg100_hands/right/meshes/thumb_link3.STL",
+      "size": 822184,
+      "git_blob_sha1": "accf1a88cad4b394f83319fa92d4f8b79e7c2dde"
+    },
+    {
+      "path": "sg100_hands/right/original_right.urdf",
+      "size": 15704,
+      "git_blob_sha1": "d0c478cf37ad0cdda06cd5bf1ba3f27dc95d4d9d"
+    },
+    {
+      "path": "sg100_hands/right/palm_table_notes.json",
+      "size": 1279,
+      "git_blob_sha1": "3a04f7218ed5f2904cce2eaa71fb05a72301ef66"
+    },
+    {
+      "path": "sg100_hands/right/sg100_thumb_palm_collision.npz",
+      "size": 5546,
+      "git_blob_sha1": "39ba8e138ad63305fd3183e674f79d43c934e476"
+    },
+    {
+      "path": "sg100_hands/right/visuals/base_link_darkmetal.obj",
+      "size": 598913,
+      "git_blob_sha1": "5b3b165f76ea268f3532aaacf785cf19a4ff4ec6"
+    },
+    {
+      "path": "sg100_hands/right/visuals/base_link_motor.obj",
+      "size": 1172017,
+      "git_blob_sha1": "e2822dcd5e20e0c33406466f960b0a7c728b0df6"
+    },
+    {
+      "path": "sg100_hands/right/visuals/base_link_rubber.obj",
+      "size": 7955,
+      "git_blob_sha1": "73c3df732708812389edd63fb4698dc4571e86ca"
+    },
+    {
+      "path": "sg100_hands/right/visuals/base_link_silver.obj",
+      "size": 1217046,
+      "git_blob_sha1": "b0d0f681a72af44e1ba833d6544940d41fc00407"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link1_motor.obj",
+      "size": 311894,
+      "git_blob_sha1": "7bb9a9072fa55b98e4d727daee57d417b7b78467"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link1_silver.obj",
+      "size": 171768,
+      "git_blob_sha1": "688445793cd6d6efa65c84d8b429aafe4dde3a72"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link2_darkmetal.obj",
+      "size": 514706,
+      "git_blob_sha1": "c3db96c911f6b6bd8e7f6082be0ddce588e5619e"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link2_motor.obj",
+      "size": 428970,
+      "git_blob_sha1": "e62cba6ef82c1cb614d0a926e747fd9eec9d5975"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link2_rubber.obj",
+      "size": 11456,
+      "git_blob_sha1": "7c5db6dd52ac6963d7415ae779ba45144ec3086c"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link2_silver.obj",
+      "size": 281394,
+      "git_blob_sha1": "7c1a0ccaf758545d0a2d1bd0deeb33b6fc40d756"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link3_darkmetal.obj",
+      "size": 44788,
+      "git_blob_sha1": "214b2d1c32c4bc339094dce01709ea28030c1c69"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link3_rubber.obj",
+      "size": 209301,
+      "git_blob_sha1": "3611cbba1ec3576e85324a530fa39310ff703e19"
+    },
+    {
+      "path": "sg100_hands/right/visuals/index_link3_silver.obj",
+      "size": 304879,
+      "git_blob_sha1": "3a48e171f8753e291e09bd062aacdc4c14e990a0"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link1_motor.obj",
+      "size": 310755,
+      "git_blob_sha1": "d36bc6e744915e132ba7f1f6ba5510d86e60a7e0"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link1_silver.obj",
+      "size": 170735,
+      "git_blob_sha1": "6e747bfb71996948d13c753f81b59239abea0cab"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link2_darkmetal.obj",
+      "size": 514706,
+      "git_blob_sha1": "c3db96c911f6b6bd8e7f6082be0ddce588e5619e"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link2_motor.obj",
+      "size": 428970,
+      "git_blob_sha1": "e62cba6ef82c1cb614d0a926e747fd9eec9d5975"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link2_rubber.obj",
+      "size": 11456,
+      "git_blob_sha1": "7c5db6dd52ac6963d7415ae779ba45144ec3086c"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link2_silver.obj",
+      "size": 281394,
+      "git_blob_sha1": "7c1a0ccaf758545d0a2d1bd0deeb33b6fc40d756"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link3_darkmetal.obj",
+      "size": 44786,
+      "git_blob_sha1": "e2cd69410ed685e0ca5a541220f788c6f7fe050a"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link3_rubber.obj",
+      "size": 209301,
+      "git_blob_sha1": "3611cbba1ec3576e85324a530fa39310ff703e19"
+    },
+    {
+      "path": "sg100_hands/right/visuals/little_link3_silver.obj",
+      "size": 304840,
+      "git_blob_sha1": "4e12d72fd61206e36e64c9a3a037ce01e957a2b0"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link1_darkmetal.obj",
+      "size": 514701,
+      "git_blob_sha1": "d6c9b18b2e20d5ec3529aa4d51bf932933dbebeb"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link1_motor.obj",
+      "size": 428970,
+      "git_blob_sha1": "e62cba6ef82c1cb614d0a926e747fd9eec9d5975"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link1_rubber.obj",
+      "size": 11456,
+      "git_blob_sha1": "7c5db6dd52ac6963d7415ae779ba45144ec3086c"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link1_silver.obj",
+      "size": 281390,
+      "git_blob_sha1": "a12ee5a27fb4d66f7c5f9883bd6c5b021eba8609"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link2_darkmetal.obj",
+      "size": 44788,
+      "git_blob_sha1": "214b2d1c32c4bc339094dce01709ea28030c1c69"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link2_rubber.obj",
+      "size": 209301,
+      "git_blob_sha1": "3611cbba1ec3576e85324a530fa39310ff703e19"
+    },
+    {
+      "path": "sg100_hands/right/visuals/middle_link2_silver.obj",
+      "size": 304883,
+      "git_blob_sha1": "15d925d6f38a21bc69ae09a49820b06dd1f9587c"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link1_motor.obj",
+      "size": 314456,
+      "git_blob_sha1": "bfc6c61eca323a02253c4a77047ea9ce181d9c24"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link1_silver.obj",
+      "size": 177848,
+      "git_blob_sha1": "a081dd5a9179c9fb822f1ba6945d352d0e5c5784"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link2_darkmetal.obj",
+      "size": 511625,
+      "git_blob_sha1": "1ebeb8e84ba9dee1dbde99b6f53a1e54c70d472f"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link2_motor.obj",
+      "size": 426563,
+      "git_blob_sha1": "ce36f6c3238e8bdcb7a64de0b30304e05cc14f77"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link2_rubber.obj",
+      "size": 19967,
+      "git_blob_sha1": "0154136f23dba5fecdc9b4ab750fe1d97d99a574"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link2_silver.obj",
+      "size": 272446,
+      "git_blob_sha1": "a11909ac1acd058065437bdeaa51c9a1f3b0d759"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link3_darkmetal.obj",
+      "size": 44776,
+      "git_blob_sha1": "4e9e2b8da3b3d3894366209c3a6f82bbee83da91"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link3_rubber.obj",
+      "size": 208460,
+      "git_blob_sha1": "7f6fe459af0455beed781ff5cadb9d5dbf68d006"
+    },
+    {
+      "path": "sg100_hands/right/visuals/thumb_link3_silver.obj",
+      "size": 303308,
+      "git_blob_sha1": "aa043fd8b11acc00f139b1630e8fc5b5ab17c922"
+    },
+    {
+      "path": "sg100_left.xml",
+      "size": 19534,
+      "git_blob_sha1": "fbf6bc39a561dbd5e38f522ebb880ef9f6c3c8f8"
+    },
+    {
+      "path": "sg100_left_contact.xml",
+      "size": 21600,
+      "git_blob_sha1": "a4e33c88ebf4d1f84e9e90da58ccf76f7d1fa6ed"
+    },
+    {
+      "path": "sg100_photo_visuals/base_link_darkmetal.obj",
+      "size": 495655,
+      "git_blob_sha1": "b73e1b2cd6363035904d59794d758d45bbbb421e"
+    },
+    {
+      "path": "sg100_photo_visuals/base_link_motor.obj",
+      "size": 1261803,
+      "git_blob_sha1": "36840addb54060371e1b11b795272002314d7241"
+    },
+    {
+      "path": "sg100_photo_visuals/base_link_rubber.obj",
+      "size": 8506,
+      "git_blob_sha1": "a3e5fc7fcc511171cab6deb6b46f2306f1fecd90"
+    },
+    {
+      "path": "sg100_photo_visuals/base_link_silver.obj",
+      "size": 2754868,
+      "git_blob_sha1": "73b45b29ab726696855582c6444e6ab8117d7f58"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link1_motor.obj",
+      "size": 339187,
+      "git_blob_sha1": "2d93e5275d1a1cd845a41985a169b64cc85014b4"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link1_silver.obj",
+      "size": 375162,
+      "git_blob_sha1": "bd209c2b38597c1cd13e4141e4889cceeb3ef767"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link2_darkmetal.obj",
+      "size": 1542357,
+      "git_blob_sha1": "ba5cdcfac60fcea5fb8c158ce03e121e22ec1ac5"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link2_motor.obj",
+      "size": 473154,
+      "git_blob_sha1": "a98476173c911c87e5b6dfe6b59648cd532f392c"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link2_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link2_silver.obj",
+      "size": 6096082,
+      "git_blob_sha1": "c04270a597404f5cd66b584f0d9c8565a286464a"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link3_darkmetal.obj",
+      "size": 143695,
+      "git_blob_sha1": "e5190ca4508447c8b11d14ec50d7f6dac6dc3a8e"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link3_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_photo_visuals/index_link3_silver.obj",
+      "size": 386588,
+      "git_blob_sha1": "f2205159e291b915296486f028459bbca5ae04d3"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link1_motor.obj",
+      "size": 339210,
+      "git_blob_sha1": "580047afa89c35f5611658bc944aa7ae8858aeec"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link1_silver.obj",
+      "size": 373101,
+      "git_blob_sha1": "7a5ced3664850ca0245577f14cff72e64b78a4e1"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link2_darkmetal.obj",
+      "size": 1542357,
+      "git_blob_sha1": "ba5cdcfac60fcea5fb8c158ce03e121e22ec1ac5"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link2_motor.obj",
+      "size": 473154,
+      "git_blob_sha1": "a98476173c911c87e5b6dfe6b59648cd532f392c"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link2_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link2_silver.obj",
+      "size": 6096083,
+      "git_blob_sha1": "8619ebc41439b9ebb904a12d07db07c1ef555839"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link3_darkmetal.obj",
+      "size": 143695,
+      "git_blob_sha1": "e5190ca4508447c8b11d14ec50d7f6dac6dc3a8e"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link3_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_photo_visuals/little_link3_silver.obj",
+      "size": 386547,
+      "git_blob_sha1": "b31825318648cda30ce27c87adfa4dbd6206e80a"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link1_darkmetal.obj",
+      "size": 1542357,
+      "git_blob_sha1": "ba5cdcfac60fcea5fb8c158ce03e121e22ec1ac5"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link1_motor.obj",
+      "size": 473154,
+      "git_blob_sha1": "a98476173c911c87e5b6dfe6b59648cd532f392c"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link1_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link1_silver.obj",
+      "size": 6096078,
+      "git_blob_sha1": "7d5e5fdbb2a9a4423ddba3d0c118c1561af890ed"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link2_darkmetal.obj",
+      "size": 143695,
+      "git_blob_sha1": "e5190ca4508447c8b11d14ec50d7f6dac6dc3a8e"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link2_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_photo_visuals/middle_link2_silver.obj",
+      "size": 386560,
+      "git_blob_sha1": "f82573b9241954183e7eb1c0667715eab91c97f3"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link1_motor.obj",
+      "size": 341642,
+      "git_blob_sha1": "48e1619ecddc59bf67df91a48e3dc934686456a8"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link1_silver.obj",
+      "size": 384955,
+      "git_blob_sha1": "eef7d14ade591056bfec18278b426b5373a85278"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link2_darkmetal.obj",
+      "size": 1529197,
+      "git_blob_sha1": "6f79b60256bb719f82623fe8d62509943be94223"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link2_motor.obj",
+      "size": 469230,
+      "git_blob_sha1": "cd9edbebff94c18611fb639f8a248fbe14b55a01"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link2_rubber.obj",
+      "size": 34711,
+      "git_blob_sha1": "f00eabc60239a379109143d5196330b79b4e83f7"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link2_silver.obj",
+      "size": 6040404,
+      "git_blob_sha1": "24562b6cbccceb9c18e555072959c622a82b59dd"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link3_darkmetal.obj",
+      "size": 142407,
+      "git_blob_sha1": "e93b0ac606dee8849012e7c28b6dda2b8c36db78"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link3_rubber.obj",
+      "size": 242711,
+      "git_blob_sha1": "929f23cdd0cf6af84267b2122b30da4a9401deb7"
+    },
+    {
+      "path": "sg100_photo_visuals/thumb_link3_silver.obj",
+      "size": 378322,
+      "git_blob_sha1": "2dc5643f487332761af7e465ab42f47c541094af"
+    },
+    {
+      "path": "sg100_thumb_ik.json",
+      "size": 1062,
+      "git_blob_sha1": "b6362522da490d1ebba039368ee53bc025a33248"
+    },
+    {
+      "path": "sg100_thumb_palm_collision.npz",
+      "size": 5384,
+      "git_blob_sha1": "e5c97d71595b1fd780cd51b9d819d647cadb3666"
+    },
+    {
+      "path": "source/SG100V3.0_L_URDF_3D.urdf",
+      "size": 15440,
+      "git_blob_sha1": "0881afeabe432536e1b0a70da2f91ff6c2641f57"
+    }
+  ]
+}

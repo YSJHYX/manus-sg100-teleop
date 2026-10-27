@@ -1,3 +1,5 @@
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+
 # SG100 左手 MANUS→MuJoCo 映射与规范差异说明
 
 日期：2026-10-23。范围：MANUS Core SDK 3.1.1、左手手套 2838203984、SG100 左手 MuJoCo 检查场景。本说明基于用户上传的仓库快照（初始提交 79f6ee5）及本次侧摆补丁，不代表远端仓库或用户电脑上的文件已经更新。
@@ -144,3 +146,4 @@ python live_manus_sg100_thumb_ik.py
 ```
 
 Windows 数据发送程序保持原来的 compact 方式，目标填当前 WSL IP。网页默认 http://localhost:8767/ 。依次测试展开/并拢食指、展开/并拢无名指、再做拇指触指，核对方向和其他手指是否符合预期。
+

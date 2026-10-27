@@ -1,0 +1,2 @@
+# Windows x64 Python 3.12. Sender uses only Python standard library.
+# MANUS Core + SDK 3.1.1 are external native dependencies; see README.

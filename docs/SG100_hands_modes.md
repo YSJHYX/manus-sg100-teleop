@@ -1,3 +1,5 @@
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+
 # 左手 / 右手 / 双手仿真（减面前基线）
 
 此版本包含原始高面数外观，供后续减面效果对比及回退。右手轴心修正和碰撞例外见 `../wsl/sg100_mujoco/sg100_hands/right/RIGHT_MODEL_NOTES.md`。真实右手手套仍须现场验证，本次不是厂家认证的模型标定。
@@ -37,3 +39,4 @@ SDK 使用外置安装目录，可追加 `--sdk-root` 指定。SDK 不在仓库�
 ## 回退
 
 本次提交后创建 `sg100-before-left-decimation-*` 标签，并推送远端。后续减面应保留原网格，使用独立资源目录和切换选项，单独提交。Git 仓库与 `~/projects/sg100_mujoco` 是两个目录：Git 回退不会自动覆盖运行目录。
+

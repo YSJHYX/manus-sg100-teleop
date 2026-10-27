@@ -20,39 +20,57 @@ MANUS解剖手掌坐标系及指尖距离生成拇指目标，三关节有界IK�
 
 kp=10、ki=kd=0、output=0.5；每关节|iq|>=1A触发软件停止。保留250ms数据/反馈超时、模式检查及SDK反馈角度包络。1A是当前实验设置，不代表厂商额定堵转电流。统一J2<=-40约束不等于完整碰撞模型；PIP/DIP及侧摆仍有限幅，未宣称所有对指动作可达。
 
-## Windows启动
 
-在PowerShell进入本README所在目录。需要已有MANUS Core3.1.1 SDK及SG100 SDK，本仓库不分发厂商DLL、SDK头文件或密钥。
+## Windows启动（仓库根目录）
 
-```powershell
-python -m pip install -r .\requirements.txt
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prepare.ps1
-python .\test_constrained.py
-```
+[项目首页](../../README.md) · [Windows 导航](../README.md)
 
-prepare.ps1校验发行文件，然后从默认`$env:USERPROFILE\Desktop\SG100_SDK_Publish`复制已核对DLL。也可传`-SdkRoot '你的SDK目录'`。不打开串口、不发送控制。
+需要 Windows x64 Python（推荐3.12）、MANUS Core/SDK 3.1.1，以及匹配SG100 SDK。当前只支持真实**右手**，没有实物左手/双手参数；MuJoCo可选择左右手是另一套入口。
 
-PowerShell A：打开MANUS Core并确认右手套在线，然后：
+PowerShell准备一次（不打开串口）：
 
 ```powershell
-python -u .\manus_constrained_sender.py --sdk-root 'D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK' --config .\right_hand_constrained.json --port 5019
+Set-Location 'D:\Learning\Manus_sg100\manus-sg100-teleop'
+python -m pip install -r windows/hardware/requirements.txt
+python windows/run.py hardware prepare --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish"
+python windows/run.py hardware test
 ```
 
-PowerShell B：同样进入本目录。上位机释放COM3，实物接近此前伸直启动姿态，然后：
+`prepare` 从SDK的 `lib\win-mingw32\libsg100_sdk.dll` 核对哈希后复制到本目录bin。不是MSVC版DLL；不需要本机安装C++编译器。SDK还需包含 `joint_angle_map_v3.0.json` 的RIGHT映射。`--sdk-root`始终指定外部SDK，DLL或映射缺失/不匹配时不能直接运行。
+
+**每次启动都打开以下两个PowerShell终端**，都先进入上述仓库根目录。使用venv时可将python替换为 `.\.venv\Scripts\python.exe`。
+
+PowerShell A：打开MANUS Core并确认右手套在线，然后持续发送：
 
 ```powershell
-.\bin\sg100_right_continuous.exe --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish" --config .\right_hand_constrained.json --port COM3 --udp-port 5019 --seconds 0 --near-neutral --execute
+python -u windows/run.py hardware sender --sdk-root 'D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK'
 ```
 
-等J2 BASELINE COMMAND READY后动作；这表示基准命令到位，不是实物跟踪误差为零。去掉--execute为纯预览，不打开串口；预览从已完成J2=-40基准状态开始。新收发协议SGRIGHTCON4不能与旧V3混用。两端须使用相同配置。
+PowerShell B：先预览，预览不会打开COM串口：
+
+```powershell
+python windows/run.py hardware control --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish"
+```
+
+确认输入可用后退出预览，让上位机释放COM3。实物接近此前伸直启动姿态，执行持续控制：
+
+```powershell
+python windows/run.py hardware control --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish" --port COM3 --seconds 0 --near-neutral --execute
+```
+
+两端默认使用 `windows/hardware/right_hand_constrained.json` 和UDP5019；需要改配置或端口时两端都加相同的 `--config '配置绝对路径' --udp-port 5019`。右手套ID在JSON的glove_id字段中设置；换手套需同时使用更新后的相同配置。
+
+等 `J2 BASELINE COMMAND READY` 后动作；这表示基准命令到位，不是实物误差为零。停止接收器请按Q/Esc并等STOP CONFIRMED，再Ctrl+C关闭发送器。默认不限时，也可用 `--seconds 60` 定时结束。不要用强制关终端代替已确认的电机停止。
+
+任何子命令加 `--dry-run` 仅打印命令计划，不连接设备。当前新协议SGRIGHTCON4不能和旧V3发送器混用。实际控制参数没有因目录调整而改变。
 
 ## 日志与数据采集
 
 ```powershell
-python .\report_constrained.py
+python windows/run.py hardware report
 ```
 
-正常停止接收器和发送器后运行报告。日志保留原始MANUS输入、时间戳、目标、实际发送角度、mode7反馈及电流。报告匹配相同session及packet_seq，核对配置指纹和模型哈希，并区分：
+从仓库根目录正常停止接收器和发送器后运行报告。日志默认位于 `windows/hardware/logs/`，旧补丁目录的日志不会自动迁移。日志保留原始MANUS输入、时间戳、目标、实际发送角度、mode7反馈及电流。报告匹配相同session及packet_seq，核对配置指纹和模型哈希，并区分：
 
 - IK解对应的目标模型误差。
 - 平滑/限速后实际命令的模型FK误差。
@@ -68,7 +86,7 @@ python .\report_constrained.py
 - `validation/continuous_sdk_4_cases.json`：持续版默认超过60秒后手动停止、显式0手动停止、断流停止、正数定时结束四项定向回归。
 - 用户反馈约束IK版效果良好；持续版完成交叉编译与模拟测试，尚无用户实机反馈。合成目标误差不代表实物精度。
 
-Linux构建/集成测试（从本目录运行，使用厂商SDK）：
+以下为开发者构建/集成测试；先进入 `windows/hardware` 目录，使用厂商SDK。日常Windows使用无需编译：
 
 ```bash
 sg100_sdk_root=/path/to/SG100_SDK_Publish

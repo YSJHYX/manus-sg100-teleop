@@ -1,6 +1,6 @@
 # 右手实物控制整理（2026-10-27）
 
-当前入口：[Windows右手实物控制](../windows/sg100_right_hardware/README.md)。保留既有Windows→WSL MuJoCo流程；本次新增Windows本机MANUS→UDP→SG100串口链路，不覆盖仿真文件。
+当前入口：[Windows右手实物控制](../windows/hardware/README.md)。保留既有Windows→WSL MuJoCo流程；本次新增Windows本机MANUS→UDP→SG100串口链路，不覆盖仿真文件。
 
 ## 版本演进与当前结论
 
@@ -19,4 +19,4 @@
 
 ## 回退
 
-本次以独立windows/sg100_right_hardware目录新增。原本机sg100_constrained_ik与sg100_manus_fixed_v3目录保持不动。停止新程序后可恢复原收发两端及相同配置；不能混用新旧协议。后续修改通过Git提交保留版本记录，不将多个临时补丁目录堆入主运行入口。
+本次以独立windows/hardware目录新增。原本机sg100_constrained_ik与sg100_manus_fixed_v3目录保持不动。停止新程序后可恢复原收发两端及相同配置；不能混用新旧协议。后续修改通过Git提交保留版本记录，不将多个临时补丁目录堆入主运行入口。

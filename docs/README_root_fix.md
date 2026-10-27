@@ -1,3 +1,5 @@
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+
 # SG100 拇指根部—手掌保护 V2
 
 2026-10-23。此补丁针对上一版遗漏的 base_link 对 thumb_link1 / thumb_link2 保护；使用默认 `live_manus_sg100_thumb_ik.py`，Windows 发送端和侧摆配置不变。
@@ -64,3 +66,4 @@ python live_manus_sg100_thumb_ik.py
 
 - [MuJoCo 3.3.0 XML 文档](https://mujoco.readthedocs.io/en/3.3.0/XMLreference.html)：整体网格凸包碰撞及 body 级排除。
 - [python-fcl 官方项目](https://github.com/BerkeleyAutomation/python-fcl)：离线三角网格 BVH 相交检查工具。生成工具不是 MANUS 官方方案，也不是新的手套标定算法。
+

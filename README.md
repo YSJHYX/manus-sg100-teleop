@@ -1,86 +1,82 @@
-# MANUS → SG100 遥操作
+# MANUS → SG100：仿真与右手实物遥操作
 
-Windows MANUS Core SDK 3.1.1 → UDP → WSL MuJoCo 3.3.0。左手默认 ID 2838203984；角度端口 5005，MSP1 骨架端口 5006，网页端口 8767。
+按运行平台分为 `windows/` 和 `wsl/`。Windows 有两个独立用途：向 WSL 发手套数据，或在 Windows 本机控制 SG100 **灵巧手**（不包含机械臂运动控制）。WSL 用于 MuJoCo 左手/右手/双手仿真及离线视频。
 
-## 当前版本（2026-10-23）
+## 三个运行入口
 
-- 拇指三个关节联合位置 IK，并使用平滑对指辅助；其他手指使用角度映射。
-- 食指与无名指侧摆启用。模型 little 链由手套无名指驱动；手套小指不驱动模型。
-- 无手套零点、张开/握拳标定；输入显示为度，MuJoCo 内部使用弧度。
-- 默认接触求解与目标路径碰撞保护开启；拇指根部与手掌另用离线三角网格碰撞表及安全路径限制。
-- 碰撞表采用有限采样，并非连续碰撞保证；拇指根部保护属于控制层，外力或直接修改 qpos 可绕过保护。固定基座、零重力；抓取及训练数采尚未验证。
-- 银色框架、黑色胶垫/指尖/电机外观；视觉网格增加加载和绘制开销，尚未轻量化。
-- 黄色目标球和绿色指尖球默认隐藏，可通过 --show-markers 显示。
+|用途|详细文档|统一命令（仓库根目录执行）|
+|---|---|---|
+|Windows → WSL 手套数据发送|[windows/simulation](windows/simulation/README.md)|`python windows/run.py sim --hands left --sdk-root "MANUS SDK路径" --target-ip WSL_IP`|
+|Windows → 真实右手|[windows/hardware](windows/hardware/README.md)|`python windows/run.py hardware --help`|
+|WSL MuJoCo 仿真/录制/回放|[wsl/sg100_mujoco](wsl/sg100_mujoco/README.md)|`python wsl/run.py sim --hand left`|
 
-## 启动
+平台导航：[Windows](windows/README.md) · [WSL](wsl/README.md)。历史算法分析放在 [docs](docs/README.md)，新安装从本页开始，不需要执行旧补丁安装器。
 
-Windows 另行安装同版本 MANUS Core / SDK，连接左手手套。64 位 Python：
+## 下载与安装
+
+这是私有仓库：协作者需要仓库读取权限。可以 Git clone，或在 GitHub 下载整个 ZIP 后解压；不要仅下载 Python 文件，模型和控制器同样需要。
+
+Windows PowerShell（已安装 Git）：
 
 ```powershell
-cd <仓库路径>\windows
-python .\manus311_position_sender.py --check
-python .\manus311_position_sender.py --target-ip <WSL_IP> --skeleton-format compact
+Set-Location 'D:\Learning\Manus_sg100'
+git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
+Set-Location .\manus-sg100-teleop
+py -3.12 -m venv .venv
+# 无需修改 PowerShell 执行策略或激活环境，直接使用此 Python：
+.\.venv\Scripts\python.exe windows/run.py --help
 ```
 
-SDK 默认 D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK；其他位置用 --sdk-root 指定。--check 只检查 DLL/ABI，不验证实时手套数据。
+如果目录已存在，先进入现有仓库；干净工作区可 `git pull --ff-only`，不要重新覆盖本机未提交工作。后面的 Windows 示例使用 `python`，未激活环境时请替换成上面的 `.\.venv\Scripts\python.exe`。Windows Python 与 WSL Python 是两套环境。
 
-WSL 配置好图形显示和 Python 环境后：
+WSL：建议把仿真仓库放在 Linux 文件系统（例如 `~/projects`），不要和 Windows 共用虚拟环境：
 
 ```bash
-python -m pip install -r requirements.txt
-cd wsl/sg100_mujoco
-hostname -I
-python -u live_manus_sg100_thumb_ik.py
+mkdir -p ~/projects
+cd ~/projects
+git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
+cd manus-sg100-teleop
+conda create -n sg100-sim python=3.12 -y
+conda activate sg100-sim
+python -m pip install -r wsl/sg100_mujoco/requirements.txt
+python wsl/run.py check
 ```
 
-网页 http://localhost:8767/ 。按 P 暂停/恢复，M 标记卡顿；日志自动写入 logs/。首次加载视觉模型可能较慢。--inspection 使用接触关闭的原检查场景，跳过碰撞保护。
+已有 `lerobot-mujoco` 环境可直接激活并安装上述依赖。没有 Conda 时可用 Python 3.12 的 venv。仿真 GUI 需要 WSLg/OpenGL；无窗口模式不需要显示窗口，离线渲染仍需要可用 OpenGL 后端。
 
-## 验证和说明
+## 能否下载后直接用？
+
+**代码和当前左右手模型已包含；安装依赖并准备外部 SDK/设备后，按三个入口 README 操作即可。不是不装任何依赖就能运行的独立软件。**
+
+|项目|仓库状态|你还需要准备什么|
+|---|---|---|
+|左手模型|XML、原始 URDF、STL、银黑 OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
+|右手模型|原生右手 XML/URDF、STL、OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
+|左/右/双手生成场景|首次运行从仓库资产生成|无需上传生成 XML/MJB|
+|减面版本|当前仓库仍是减面前基线|若要发布你本机减面效果，需要另外提供减面网格及对应 XML/切换代码；当前基线可运行|
+|MANUS|Python 发送代码已包含|MANUS Core 与匹配 SDK **3.1.1**、在线手套；SDK 路径显式传入|
+|SG100 实物|C++ 源码及 Windows x64 MinGW EXE 已包含|匹配的 SG100 SDK DLL、右手 v3 角度映射、USB/串口驱动与设备供电|
+|回放|渲染程序已包含|你自己的录制目录，以及 FFmpeg/OpenGL；仓库不附个人数据|
+
+厂商 SDK/DLL 不在仓库，不应未经许可上传；可从厂商渠道分发给复现者。实物 DLL 有精确哈希检查，升级 SDK 后需要重新核对，不能仅跳过检查。
+
+## 常用命令
 
 ```bash
-cd wsl/sg100_mujoco
-python check_sg100_collision.py
-python check_sg100_thumb_palm.py
+# WSL：左手 / 右手 / 双手，只运行其中一个
+python wsl/run.py sim --hand left
+python wsl/run.py sim --hand right
+python wsl/run.py sim --hand both
+# WSL：不实时渲染，记录右手状态
+python wsl/run.py sim --hand right --headless --record recordings/right_demo
+# WSL：导出手心视角
+python wsl/run.py replay recordings/right_demo --output recordings/right_demo/palm.mp4
 ```
 
-两份检查验证限定测试姿态，不保证任意姿态都不穿模。实时遥操作、外观加载由设备端验证；当前运行时延迟的来源仍待诊断。未添加卡尔曼滤波。
+这些仿真需要 Windows 发送端同时运行；完整配对命令见 [Windows 仿真发送说明](windows/simulation/README.md)。`--dry-run` 在命令末尾只打印执行计划，既不开 SDK，也不打开串口。`--help` 显示子命令参数。
 
-映射差异与算法来源见 [映射说明](docs/SG100_MANUS_mapping_notes.md)；碰撞表范围见 [根部防碰撞说明](docs/README_root_fix.md)。上述映射说明的碰撞关闭描述属于碰撞补丁前的历史状态，以本 README 与防碰撞说明为准。
+## 验证与版本范围
 
-SDK、原始 JSONL/CSV、环境、日志和备份不纳入仓库。模型为项目提供资产，仓库没有声明 SDK 或模型再分发许可。学长复现仿真需安装依赖；连接手套还需自行取得 MANUS Core 与匹配 SDK。EVA/Isaac 串流仍未完成端到端验证，不视为本次稳定运行入口。
+资源清单在 [assets_manifest.json](wsl/sg100_mujoco/assets_manifest.json)，本次检查结果见 [复现审计](docs/REPRODUCIBILITY.md)。`python wsl/run.py check --compile` 会在你的安装环境实际编译三个场景。原始高面数左手加载及 GUI 仍可能较慢。
 
-## 状态记录与离线视频
-
-支持无窗口记录实际仿真状态，结束后使用录制时的模型快照离线导出视频。
-完整步骤见 [状态记录与离线渲染](docs/SG100_state_recording.md)。
-
-手心视角导出使用 `--azimuth 90 --elevation -8`。
-离线编码需要系统 ffmpeg，或另外安装 `imageio-ffmpeg`。
-录制目录和视频不提交 Git。
-
-## 实时处理性能修复
-
-IK 内部改用所需的运动学计算，避免重复执行完整动力学；
-碰撞保护提前排除拇指/手掌碰撞表中的不安全目标。
-增加碰撞检查、状态写入和物理步频的独立诊断。
-
-设备端无头模式测试：控制更新约 45.18 Hz，
-物理步频约 999.93 步/现实秒，未发生仿真时间截断。
-用户反馈无头模式改善；有窗口模式仍有明显卡顿，尚未解决。
-这些结果不代表所有动作或设备上的性能保证。
-
-安装、验证与回退说明见 [性能修复说明](docs/SG100_timing_fix.md)。
-
-
-## 左手 / 右手 / 双手（减面前基线）
-
-新入口支持选择左手、右手或双手，包含 timing fix 与独立手套分流。完整启动、SDK 外置依赖及右手模型修正说明见 [SG100_hands_modes.md](docs/SG100_hands_modes.md)。本版本保留未减面的原始外观。
-
-
-## SG100 右手实物控制
-
-新增 Windows 本机 MANUS → 拇指约束 IK / 固定手指映射 → SG100 串口控制。
-J1 0～125°，J2 −150～−40°在 IK 内求解；默认持续运行，按 Q 停止。
-
-- [运行与验证说明](windows/sg100_right_hardware/README.md)
-- [算法演进与已知限制](docs/SG100_right_hardware.md)
+实物当前使用固定映射和约束拇指 IK，J1 0～125°、J2 −150～−40°，默认持续运行；限位、电流阈值与停止方式见 [实物 README](windows/hardware/README.md)。目录调整不改变控制算法或模型参数，不包含实时实机重新标定。

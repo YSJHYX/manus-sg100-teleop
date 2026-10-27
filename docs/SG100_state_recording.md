@@ -1,3 +1,5 @@
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+
 # SG100 先记录状态、后离线渲染
 
 安装补丁只给现有 live_manus_sg100_thumb_ik.py 添加可选记录分支，不替换现有控制文件。保留小球显示开关、IK、侧摆和碰撞保护。安装时创建 backups/state_recording_<时间>。不修改 XML、映射、IK 参数或外观。
@@ -58,3 +60,4 @@ python render_sg100_recording.py recordings/实际录制目录名 --azimuth 90 -
 ## 验证范围
 
 本地 MuJoCo 3.3.0 验证：状态与 ctrl 精确恢复、完整 MJB 快照加载、MP4 编码、安装备份与保留现有显示开关。另对当前银黑 SG100 模型验证控制器无窗口启动、状态写入及离线渲染。真实 MANUS 遥操作录制仍需设备端试验。
+
