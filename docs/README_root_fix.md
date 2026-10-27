@@ -55,9 +55,9 @@ MuJoCo 3.3.0，固定基座、无重力。
 
 ```bash
 conda activate lerobot-mujoco
-cd ~/projects/sg100_mujoco
-python check_sg100_thumb_palm.py
-python live_manus_sg100_thumb_ik.py
+# 从仓库根目录进行原单手保护检查
+python wsl/sg100_mujoco/check_sg100_thumb_palm.py
+python wsl/run.py sim --hand left
 ```
 
 `--inspection` 仍明确关闭接触/目标保护，不能用该模式验收本补丁。旧 direct/view 脚本和 EVA/Isaac 未接入本次根部查表。

@@ -56,4 +56,4 @@ MuJoCo 3.3.0、NumPy 2.3.5、SciPy 1.17.0；本次验证环境为Linux工具环�
 
 ## 同步到自己的Git工作区
 
-在WSL的Git仓库执行 `git pull --ff-only` 会更新 `~/projects/manus-sg100-teleop`，不会更新旧运行目录 `~/projects/sg100_mujoco`。Windows原有补丁目录也不会自动变化。以后从Git仓库根目录使用统一入口；本次不覆盖已能工作的旧目录。
+在WSL的Git仓库执行 `git pull --ff-only` 会更新 `manus-sg100-teleop`，不会更新旧运行目录 `sg100_mujoco`。Windows原有补丁目录也不会自动变化。以后从Git仓库根目录使用统一入口；本次不覆盖已能工作的旧目录。

@@ -14,7 +14,7 @@
       "gain": 4,
       "min_deg": 0,
       "max_deg": 125,
-      "speed_deg_s": 30,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.06,
       "channels": [
         20
@@ -30,8 +30,8 @@
       "name": "Thumb MCP",
       "gain": -1.0,
       "min_deg": -150,
-      "max_deg": -40,
-      "speed_deg_s": 45,
+      "max_deg": -65,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.06,
       "channels": [
         21
@@ -47,8 +47,8 @@
       "name": "Thumb IP",
       "gain": 1.0,
       "min_deg": -30,
-      "max_deg": 60,
-      "speed_deg_s": 45,
+      "max_deg": 90,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.06,
       "channels": [
         22,
@@ -67,7 +67,7 @@
       "gain": -1.0,
       "min_deg": -15,
       "max_deg": 0,
-      "speed_deg_s": 30,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         24
@@ -83,8 +83,8 @@
       "name": "Index PIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 90,
-      "speed_deg_s": 60,
+      "max_deg": 125,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         25
@@ -100,8 +100,8 @@
       "name": "Index DIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 60,
-      "speed_deg_s": 60,
+      "max_deg": 90,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         26,
@@ -119,8 +119,8 @@
       "name": "Middle PIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 90,
-      "speed_deg_s": 60,
+      "max_deg": 125,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         29
@@ -136,8 +136,8 @@
       "name": "Middle DIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 60,
-      "speed_deg_s": 60,
+      "max_deg": 90,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         30,
@@ -156,7 +156,7 @@
       "gain": 1,
       "min_deg": 0,
       "max_deg": 15,
-      "speed_deg_s": 30,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         32
@@ -172,8 +172,8 @@
       "name": "Ring PIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 90,
-      "speed_deg_s": 60,
+      "max_deg": 125,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         33
@@ -189,8 +189,8 @@
       "name": "Ring DIP",
       "gain": 1.0,
       "min_deg": 0,
-      "max_deg": 60,
-      "speed_deg_s": 60,
+      "max_deg": 90,
+      "speed_deg_s": 100,
       "smoothing_tau_s": 0.03,
       "channels": [
         34,
@@ -211,8 +211,11 @@
     "pinch_tip_gap_mm": 6,
     "continuity_weight_mm_per_rad": 1.0,
     "method": "anatomical_palm_absolute_pinch",
-    "model_file": "model/right_native.json"
+    "model_file": "model/right_native.json",
+    "pinch_enabled": false,
+    "j2_gain": 1.0,
+    "j2_offset_deg": 0.0
   },
   "profile": "right_constrained_j2_v4",
-  "note": "No pose calibration. J2 constraint is inside IK; no post-solve offset. Startup J2-only ramp to -40 precedes following."
+  "note": "No application pose calibration. J2 [-150,-65] enters IK before solving; no post-solve offset or soft preference. Startup J2-only ramp to the configured upper bound precedes following."
 }

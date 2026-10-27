@@ -79,7 +79,7 @@ def drain(collector):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--sdk-root',type=Path,default=DEFAULT_SDK);p.add_argument('--target-ip');p.add_argument('--wsl-distro')
+    p.add_argument('--sdk-root',type=Path,default=DEFAULT_SDK, required=DEFAULT_SDK is None);p.add_argument('--target-ip');p.add_argument('--wsl-distro')
     p.add_argument('--hands',choices=['left','right','both'],default='both');p.add_argument('--left-id',type=int);p.add_argument('--right-id',type=int)
     p.add_argument('--angle-port',type=int,default=5005);p.add_argument('--port',type=int,default=5006)
     p.add_argument('--check',action='store_true');p.add_argument('--seconds',type=float,default=0)

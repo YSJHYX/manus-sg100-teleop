@@ -12,9 +12,15 @@ def packet():
     return {'type':'manus_raw_skeleton_v1','id':1805207501,'coordinate_system':{'world':True,'unit':'meter','view':'XFromViewer','up':'PositiveZ','handedness':'right'},'nodes':[{'id':i,'side':2,'chain_type':k[0],'finger_joint_type':k[1],'position_m':v} for i,(k,v) in enumerate(f.items())]}
 
 def main():
-    r=Retarget(ROOT/'right_hand_constrained.json');rng=np.random.default_rng(43)
+    r=Retarget(ROOT/'right_hand_constrained.json');r.j2_gain=1.0;r.j2_offset_deg=0.0;  # Isolate raw IK accuracy; gain tested by test_j2_gain.py.
+    rng=np.random.default_rng(43)
     assert np.allclose(np.rad2deg(r.lo[:3]),[0,-150,-30])
-    assert np.allclose(np.rad2deg(r.hi[:3]),[125,-40,60])
+    assert np.allclose(np.rad2deg(r.hi[:3]),[125,r.config['joints'][1]['max_deg'],90])
+    assert np.allclose(np.rad2deg(r.hi),[125,r.config['joints'][1]['max_deg'],90,0,125,90,125,90,15,125,90])
+    # Large finite glove inputs saturate the new finger caps, not the old 90/60 caps.
+    saturated=np.rad2deg(r.direct(np.full(20,100.)))
+    for i in (4,5,6,7,9,10):
+        assert abs(saturated[i]-np.rad2deg(r.hi[i]))<1e-8
     jacerr=0
     for _ in range(80):
         q=rng.uniform(r.lo[:3],r.hi[:3]);_,J=r.model.thumb(q)
@@ -47,7 +53,7 @@ def main():
     R=rotation(np.array([1.,0.,0.]),.7)
     for n in p['nodes']:n['position_m']=(R@np.asarray(n['position_m'])+np.array([.2,.1,-.3])).tolist()
     t1,_=r.make_target(geometry(p,p['id']),direct);assert np.max(np.abs(t0-t1))<1e-10
-    result=dict(result='PASS',jacobian_samples=80,jacobian_max_difference=jacerr,reachable_targets=len(fits),max_goal_fit_mm=max(fits),solutions_J2_below_minus90=below90,old_offset_example_error_mm=legacy_error,solve_median_ms=float(np.median(times)),solve_p95_ms=float(np.percentile(times,95)),physical_validation=False)
+    result=dict(result='PASS',tested_j2_gain=1.0,jacobian_samples=80,jacobian_max_difference=jacerr,reachable_targets=len(fits),max_goal_fit_mm=max(fits),solutions_J2_below_minus90=below90,old_offset_example_error_mm=legacy_error,solve_median_ms=float(np.median(times)),solve_p95_ms=float(np.percentile(times,95)),physical_validation=False)
     print(json.dumps(result,indent=2))
     output=ROOT/'logs';output.mkdir(exist_ok=True)
     (output/'math_validation.json').write_text(json.dumps(result,indent=2)+'\n')

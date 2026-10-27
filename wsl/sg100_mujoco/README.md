@@ -7,7 +7,7 @@
 ## 安装与检查
 
 ```bash
-cd ~/projects/manus-sg100-teleop
+# 在本机WSL仓库根目录执行
 conda activate sg100-sim
 # 未创建环境时，先按项目首页安装；也可以使用已有 lerobot-mujoco
 python -m pip install -r wsl/sg100_mujoco/requirements.txt

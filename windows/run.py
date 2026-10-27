@@ -86,7 +86,7 @@ def plans(a):
         if a.execute:
             cmd.append('--execute')
         return [(cwd, cmd)]
-    files = ['report_constrained.py'] if a.action == 'report' else ['test_constrained.py', 'test_report.py']
+    files = ['report_constrained.py'] if a.action == 'report' else ['test_constrained.py', 'test_j2_bound.py', 'test_no_pinch.py', 'test_report.py']
     return [(cwd, [sys.executable, str(cwd/f)]) for f in files]
 
 

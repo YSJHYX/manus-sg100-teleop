@@ -13,53 +13,11 @@
 
 没有修改 XML、外观、角度映射、IK 目标/正则/初值/迭代次数、50Hz 目标频率、180deg/s 防碰撞限速或 SQLite 录像格式。尚未把 IK 拆成独立线程/进程；先消除已确认的冗余计算并实测剩余瓶颈。没有保证任意硬件达到 50Hz 或复刻任意速度动作。
 
-## 安装
+## 当前使用方式
 
-停止 WSL 控制器，Windows 发送端也先 Ctrl+C。
+性能改动已经集成，不需要历史补丁安装器。按[WSL README](../wsl/sg100_mujoco/README.md)安装依赖、选择左/右/双手、无头录制及回放；配套Windows发送命令见[发送端README](../windows/simulation/README.md)。两端均从各自仓库根目录运行。
 
-```bash
-conda activate lerobot-mujoco
-python /mnt/d/Learning/Manus_sg100/sg100_timing_fix/install_timing_fix.py --project ~/projects/sg100_mujoco
-cd ~/projects/sg100_mujoco
-python check_timing_fix.py
-```
-
-检查可能需要加载模型和执行新旧对比，等待 PASS；不要同时启动第二个控制器。
-
-## 重新记录
-
-WSL 查询 IP，启动无窗口记录；本次保存 session 路径到项目内而非 /tmp：
-
-```bash
-cd ~/projects/sg100_mujoco
-hostname -I
-session="recordings/session_$(date +%Y%m%d_%H%M%S)"
-printf '%s\n' "$session" > recordings_last.txt
-python -u live_manus_sg100_thumb_ik.py --headless --record "$session"
-```
-
-Windows 打开 Core 并确认手套连接，PowerShell 将下面地址替换为本次 hostname -I 的 IPv4：
-
-```powershell
-Set-Location 'D:\Learning\Manus_sg100\manus_position_test\windows'
-python .\manus311_position_sender.py --target-ip 你的WSL地址 --skeleton-format compact
-```
-
-先做几次慢开合，再做与之前同样的快速开合。WSL Ctrl+C 等待 STATE SAVED，再停止 Windows 发送端。
-
-```bash
-python report_timing.py
-```
-
-默认分析 logs/ 最新 CSV，也可传指定 CSV。接收率按接收计数差核算；不把它冒充 SDK 回调率或 Windows 发送率。物理步频按墙钟时间算，不能与 1/timestep 混淆。CSV 是抽样记录，不覆盖每个主循环。
-
-导出手心视频与 Windows 复制方式保持不变：
-
-```bash
-session="$(cat recordings_last.txt)"
-python render_sg100_recording.py "$session" --azimuth 90 --elevation -8 --output "$session/replay_palm.mp4"
-cp "$session/replay_palm.mp4" "/mnt/d/Learning/Manus_sg100/sg100_palm_$(basename "$session").mp4"
-```
+旧单手`report_timing.py`用于其对应CSV格式，运行时先进入`wsl/sg100_mujoco`目录；不要把旧单手抽样指标等同于新双手循环或真机频率。
 
 ## 本地验证
 
@@ -74,12 +32,6 @@ MuJoCo 3.3.0、当前银黑模型：
 
 参考：MuJoCo 官方说明 mj_jac 所需最小阶段为 mj_kinematics 与 mj_comPos：https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-jac
 
-## 回退
+## 历史回退
 
-安装时打印 backups/timing_fix_<时间>。停止控制器后：
-
-```bash
-python /mnt/d/Learning/Manus_sg100/sg100_timing_fix/install_timing_fix.py --project ~/projects/sg100_mujoco --restore ~/projects/sg100_mujoco/backups/timing_fix_实际时间
-```
-
-恢复四份运行文件；新增检查和摘要工具可保留，不参与控制。未自动推送 GitHub。
+旧安装器的备份仅适用于当时的本地补丁目录。仓库用户通过Git版本回退；不要对当前仓库执行未包含的历史安装脚本。停止相关程序后再切换版本。

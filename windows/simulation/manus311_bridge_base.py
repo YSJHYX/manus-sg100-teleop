@@ -20,8 +20,8 @@ import threading
 import time
 
 
-DEFAULT_SDK = Path(r"D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK")
-DEFAULT_LOG = Path(r"D:\Learning\Manus_sg100\manus_ergonomics_raw_311.jsonl")
+DEFAULT_SDK = Path(os.environ["MANUS_SDK_ROOT"]).expanduser() if os.environ.get("MANUS_SDK_ROOT") else None
+DEFAULT_LOG = Path(__file__).resolve().parent / "logs/manus_ergonomics_raw_311.jsonl"
 DEFAULT_GLOVE_ID = 2838203984
 CHANNELS_311 = [
     f"{side}Finger{finger}{joint}"
@@ -298,7 +298,7 @@ def drain_frames(collector, log):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sdk-root", type=Path, default=DEFAULT_SDK)
+    parser.add_argument("--sdk-root", type=Path, default=DEFAULT_SDK, required=DEFAULT_SDK is None)
     parser.add_argument("--target-ip", help="WSL IPv4; otherwise discovered with wsl.exe")
     parser.add_argument("--wsl-distro", help="Optional WSL distribution name")
     parser.add_argument("--port", type=int, default=5005)

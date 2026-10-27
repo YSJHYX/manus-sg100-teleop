@@ -1,0 +1,42 @@
+[
+  {
+    "case": "success",
+    "exit": 0,
+    "active_frames": 1098,
+    "result": "PASS",
+    "mean_hz": 99.99914936119407,
+    "peak_hz": 112.8662184297668,
+    "host_calls": 1100,
+    "skipped_slots": 0
+  },
+  {
+    "case": "input_lost",
+    "exit": 10,
+    "active_frames": 96,
+    "result": "PASS",
+    "mean_hz": 99.98960118563254,
+    "peak_hz": 148.47212532353933,
+    "host_calls": 97,
+    "skipped_slots": 0
+  },
+  {
+    "case": "current",
+    "exit": 10,
+    "active_frames": 50,
+    "result": "PASS",
+    "mean_hz": 99.98114120427144,
+    "peak_hz": 101.22458465781484,
+    "host_calls": 52,
+    "skipped_slots": 0
+  },
+  {
+    "case": "interrupt",
+    "exit": 0,
+    "active_frames": 101,
+    "result": "PASS",
+    "mean_hz": 99.99145360175879,
+    "peak_hz": 100.60494761047656,
+    "host_calls": 102,
+    "skipped_slots": 0
+  }
+]

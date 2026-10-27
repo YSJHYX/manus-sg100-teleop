@@ -9,8 +9,8 @@
 从 Windows 仓库根目录执行。先打开 MANUS Core，确认所选手套在线。不要假设重启后发送程序还在运行。
 
 ```powershell
-Set-Location 'D:\Learning\Manus_sg100\manus-sg100-teleop'
-$manusSdk = 'D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK'
+# 在本机仓库根目录打开PowerShell
+$manusSdk = Read-Host '输入MANUS Core 3.1.1 SDK文件夹路径'
 # 首次或更换 SDK 时，检查 DLL/ABI，不开始发送
 python windows/run.py sim --sdk-root "$manusSdk" --check
 # 自动取得默认 WSL 发行版 IP，每次 WSL 重启后重新获取

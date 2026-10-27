@@ -23,6 +23,7 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
+#include <mmsystem.h>
 #include <conio.h>
 #else
 #include <sys/socket.h>
@@ -30,6 +31,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #endif
+#include "control_timing.h"
 using Clock=std::chrono::steady_clock;
 static std::atomic<bool> interrupted{false};
 struct JointMap {std::vector<int> channels;std::vector<double> weights;double gain=1,low=0,high=0,speed=10,tau=.06,threshold=0,boost=1;};
@@ -172,6 +174,30 @@ struct Udp {
  }
 };
 using Json=nlohmann::json;
+struct ControlRateReport {
+ ControlRateStats stats;
+ std::string path,reason="NOT_STARTED";
+ uint64_t skipped_slots=0;
+ explicit ControlRateReport(const std::string& p):path(p){}
+ ~ControlRateReport(){
+  try{
+   Json j={{"target_hz",100},{"successful_calls",stats.calls},{"intervals",stats.positive_intervals},
+           {"span_s",stats.span_s()},{"mean_hz",stats.mean_hz()},{"peak_hz",stats.peak_hz()},
+           {"min_interval_ms",stats.positive_intervals?stats.min_interval_s*1000:0},
+           {"max_interval_ms",stats.max_interval_s*1000},{"skipped_slots",skipped_slots},
+           {"end_reason",reason},{"sample_sufficient",stats.positive_intervals>0},
+           {"measurement","steady_clock entry timestamps of successful main-loop SetHandControl calls; excludes arming/enable/STOP calls; includes initial hold and J2 baseline"},
+           {"peak_definition","1 / shortest positive adjacent-call interval; not serial frame rate or motor servo rate"}};
+   std::cout<<std::fixed<<std::setprecision(3)<<"CONTROL_RATE target_hz=100 mean_hz="<<stats.mean_hz()
+            <<" peak_hz="<<stats.peak_hz()<<" calls="<<stats.calls
+            <<" min_interval_ms="<<(stats.positive_intervals?stats.min_interval_s*1000:0)
+            <<" max_interval_ms="<<stats.max_interval_s*1000<<" skipped_slots="<<skipped_slots
+            <<" sample_sufficient="<<(stats.positive_intervals?"true":"false")<<"\n"<<std::flush;
+   std::ofstream out(path+"_rate.json");out<<j.dump(2)<<"\n";out.flush();
+   if(!out)std::cerr<<"Could not save control rate report: "<<path<<"_rate.json\n";
+  }catch(...){std::cerr<<"Could not finish control rate report\n";}
+ }
+};
 static Settings read_settings(const std::string& path,Json& original){
  std::ifstream file(path,std::ios::binary);if(!file)throw std::runtime_error("Cannot read mapping config: "+path);std::string bytes((std::istreambuf_iterator<char>(file)),std::istreambuf_iterator<char>());original=Json::parse(bytes);Settings c;c.fingerprint=file_fingerprint(bytes);
  if(original.at("schema")!="SG100_RIGHT_CONSTRAINED_V4"||!original.at("glove_id").is_number_unsigned())throw std::runtime_error("Invalid config schema/glove_id");
@@ -184,11 +210,11 @@ static Settings read_settings(const std::string& path,Json& original){
   if(j.at("id")!=i+1)throw std::runtime_error("Invalid joint order");
   m.channels=j.at("channels").get<std::vector<int>>();m.weights=j.at("weights").get<std::vector<double>>();
   m.gain=j.at("gain").get<double>();m.low=j.at("min_deg").get<double>();m.high=j.at("max_deg").get<double>();m.speed=j.at("speed_deg_s").get<double>();m.tau=j.value("smoothing_tau_s",c.tau);m.threshold=j.at("boost_threshold_deg").get<double>();m.boost=j.at("boost_factor").get<double>();
-  if(m.channels.empty()||m.channels.size()!=m.weights.size()||m.channels.size()>4||!std::isfinite(m.gain)||m.gain==0||std::abs(m.gain)>4||!std::isfinite(m.low)||!std::isfinite(m.high)||!std::isfinite(m.speed)||m.low<sdk_low[i]||m.high>sdk_high[i]||m.low>=m.high||m.low>0||(m.high<0&&i!=1)||m.speed<=0||m.speed>60||!std::isfinite(m.tau)||m.tau<.02||m.tau>.2||!std::isfinite(m.threshold)||!std::isfinite(m.boost)||m.boost<1||m.boost>2)throw std::runtime_error("Invalid fixed mapping J"+std::to_string(i+1));
+  if(m.channels.empty()||m.channels.size()!=m.weights.size()||m.channels.size()>4||!std::isfinite(m.gain)||m.gain==0||std::abs(m.gain)>4||!std::isfinite(m.low)||!std::isfinite(m.high)||!std::isfinite(m.speed)||m.low<sdk_low[i]||m.high>sdk_high[i]||m.low>=m.high||m.low>0||(m.high<0&&i!=1)||m.speed<=0||m.speed>100||!std::isfinite(m.tau)||m.tau<.02||m.tau>.2||!std::isfinite(m.threshold)||!std::isfinite(m.boost)||m.boost<1||m.boost>2)throw std::runtime_error("Invalid fixed mapping J"+std::to_string(i+1));
   double sum=0;for(size_t k=0;k<m.channels.size();k++){if(m.channels[k]<20||m.channels[k]>=36||!std::isfinite(m.weights[k])||m.weights[k]<0)throw std::runtime_error("Invalid channels/weights");m.channels[k]-=20;sum+=m.weights[k];}if(std::abs(sum-1)>1e-9)throw std::runtime_error("Weights must sum to one");
  }
 
- if(c.joints[1].low!=-150||c.joints[1].high!=-40)throw std::runtime_error("V4 requires J2 [-150,-40] absolute IK bounds");
+ if(c.joints[1].low!=-150||(c.joints[1].high!=-65&&c.joints[1].high!=-40))throw std::runtime_error("V4 requires J2 low=-150, high=-65 (or -40 for rollback)");
  return c;
 }
 static std::array<double,11> mapped(const Input& in,const Settings& c){
@@ -211,6 +237,7 @@ int main(int argc,char** argv){
  SetConsoleOutputCP(CP_UTF8);SetConsoleCtrlHandler(handler,TRUE);
 #endif
  std::signal(SIGINT,signal_stop);std::signal(SIGTERM,signal_stop);
+ ControlTimerResolution timer_resolution;
  try{
   std::string root,port="COM3",cfg="right_hand_constrained.json";bool execute=false,near_neutral=false;int udp_port=5019;double seconds=0;
   for(int i=1;i<argc;i++){std::string a=argv[i];if(a=="--sdk-root"&&i+1<argc)root=argv[++i];else if(a=="--port"&&i+1<argc)port=argv[++i];else if(a=="--config"&&i+1<argc)cfg=argv[++i];else if(a=="--udp-port"&&i+1<argc)udp_port=std::stoi(argv[++i]);else if(a=="--seconds"&&i+1<argc)seconds=std::stod(argv[++i]);else if(a=="--execute")execute=true;else if(a=="--near-neutral")near_neutral=true;else throw std::runtime_error("Unknown/incomplete argument: "+a);}
@@ -218,9 +245,10 @@ int main(int argc,char** argv){
   if(execute&&(!near_neutral||root.empty()))throw std::runtime_error("Execute requires --near-neutral and --sdk-root; no serial opened");
   Json config_json;Settings c=read_settings(cfg,config_json);
   if(execute){SG100AngleMapParams m{};auto l=LoadJointAngleMapFromSearchDir(root,SG100AngleMapHand::RIGHT,m);if(!l.success||l.source!=SG100AngleMapSource::V3||l.hand!=SG100AngleMapHand::RIGHT||l.joint_count!=11)throw std::runtime_error("Reviewed RIGHT v3 SDK map required");for(int i=0;i<11;i++)if(m[i].a!=sdk_a[i]||m[i].b!=0||m[i].min_angle!=sdk_low[i]||m[i].max_angle!=sdk_high[i])throw std::runtime_error("Unexpected SDK map J"+std::to_string(i+1));}
-  std::cout<<(execute?"EXECUTE":"PREVIEW")<<": RIGHT fixed anatomical thumb IK + fixed finger mapping; kp10 ki0 kd0 output0.5; duration="<<seconds<<"s (0=UNLIMITED; Q=STOP); tracking error LOG ONLY; feedback envelope=SDK limits +/-5deg (J2 IK CONSTRAINT [-150,-40]; NO POST-IK OFFSET; per-joint current trip >=1A; NO current hold).\n";
+  std::cout<<(execute?"EXECUTE":"PREVIEW")<<": RIGHT fixed anatomical thumb IK + fixed finger mapping; kp10 ki0 kd0 output0.5; duration="<<seconds<<"s (0=UNLIMITED; Q=STOP); tracking error LOG ONLY; feedback envelope=SDK limits +/-5deg (J2 IK CONSTRAINT [-150,"<<c.joints[1].high<<"]; NO POST-IK OFFSET; per-joint current trip >=1A; NO current hold).\n";
+  std::cout<<"CONTROL_SCHEDULE target_hz=100 period_ms=10; overrun=skip_slots; Windows_timer_1ms="<<timer_resolution.active<<"\n";
   for(int i=0;i<11;i++){const auto& m=c.joints[i];std::cout<<"J"<<i+1<<(i<3?" ANATOMICAL_IK":" FIXED_MAP")<<" command=["<<m.low<<","<<m.high<<"] slew="<<m.speed<<"deg/s\n";}
-  std::cout<<"NO USER CALIBRATION / J2 STARTUP -40deg; POST-IK OFFSET 0deg; config="<<c.fingerprint<<"\n"<<std::flush;
+  std::cout<<"NO USER CALIBRATION / J2 STARTUP "<<c.joints[1].high<<"deg; POST-IK OFFSET 0deg; config="<<c.fingerprint<<"\n"<<std::flush;
   Udp udp(udp_port,c.glove,c);Input input;auto deadline=Clock::now()+std::chrono::seconds(20);
   std::cout<<"Waiting for RIGHT glove "<<c.glove<<" on 127.0.0.1:"<<udp_port<<"; no serial opened yet.\n"<<std::flush;
   while(!requested_stop()&&!input.fresh()&&Clock::now()<deadline){udp.poll(input);std::this_thread::sleep_for(std::chrono::milliseconds(5));}
@@ -228,26 +256,27 @@ int main(int argc,char** argv){
 
   std::cout<<"STARTUP IK TARGET (not an enable command): "<<input.ik[0]<<" "<<input.ik[1]<<" "<<input.ik[2]<<" deg; following starts from zero through configured slew limits.\n"<<std::flush;auto path=prefix();std::ofstream csv(path+".csv"),result(path+"_result.txt"),metadata(path+".json");
   if(!csv||!result||!metadata)throw std::runtime_error("Cannot create logs; no serial opened");
-  config_json["input_offset_deg"]=std::array<double,20>{};config_json["config_fingerprint"]=c.fingerprint;config_json["execute"]=execute;config_json["startup_ik_deg"]=input.ik;config_json["startup_skeleton_stamp"]=input.skeleton_stamp;config_json["source_session"]=input.session;config_json["duration_s"]=seconds;config_json["duration_unlimited"]=(seconds==0);config_json["initial_robot_targets_deg"]=std::array<double,11>{};config_json["effective_current_trip_A"]=1.0;config_json["effective_j2_offset_deg"]=0.0;config_json["j2_baseline_slew_deg_s"]=15.0;config_json["ik_fit_semantics"]="sender IK goal model fit; use report_constrained.py for final smoothed command model fit; neither is measured physical tip error";metadata<<config_json.dump(2);metadata.flush();if(!metadata)throw std::runtime_error("Metadata write failed");
+  config_json["control_target_hz"]=100;config_json["control_period_ms"]=10;config_json["timing_clock"]="steady_clock";config_json["input_offset_deg"]=std::array<double,20>{};config_json["config_fingerprint"]=c.fingerprint;config_json["execute"]=execute;config_json["startup_ik_deg"]=input.ik;config_json["startup_skeleton_stamp"]=input.skeleton_stamp;config_json["source_session"]=input.session;config_json["duration_s"]=seconds;config_json["duration_unlimited"]=(seconds==0);config_json["initial_robot_targets_deg"]=std::array<double,11>{};config_json["effective_current_trip_A"]=1.0;config_json["effective_j2_offset_deg"]=0.0;config_json["j2_startup_baseline_deg"]=c.joints[1].high;config_json["j2_baseline_slew_deg_s"]=c.joints[1].speed;config_json["ik_fit_semantics"]="sender IK goal model fit; use report_constrained.py for final smoothed command model fit; neither is measured physical tip error";metadata<<config_json.dump(2);metadata.flush();if(!metadata)throw std::runtime_error("Metadata write failed");
   csv<<"elapsed_s,input_seq,input_age_ms,feedback_age_ms";
   for(int k=20;k<40;k++)csv<<",native40_"<<k;
-  for(int i=1;i<=11;i++)csv<<",J"<<i<<"_goal,J"<<i<<"_target,J"<<i<<"_actual_mode7,J"<<i<<"_iq_A,J"<<i<<"_mode";csv<<",ik_q1_deg,ik_q2_deg,ik_q3_deg,ik_fit_mm,skeleton_seq,skeleton_age_ms,angle_source_s,skeleton_source_s,receiver_wall_s,phase,baseline_ready\n"<<std::setprecision(9);
+  for(int i=1;i<=11;i++)csv<<",J"<<i<<"_goal,J"<<i<<"_target,J"<<i<<"_actual_mode7,J"<<i<<"_iq_A,J"<<i<<"_mode";csv<<",ik_q1_deg,ik_q2_deg,ik_q3_deg,ik_fit_mm,skeleton_seq,skeleton_age_ms,angle_source_s,skeleton_source_s,receiver_wall_s,phase,baseline_ready,control_call_monotonic_s,control_call_seq\n"<<std::setprecision(9);
   result<<(execute?"EXECUTE":"PREVIEW")<<" STARTED; no completion or stop confirmation yet\n"<<std::flush;
   std::cout<<"FILES: "<<path<<".csv / .json / _result.txt\n"<<std::flush;
   float q[11]{};
   if(!execute){
-   q[1]=-40; // Preview starts at the completed baseline, not a physical enable.
-   std::cout<<"PREVIEW ONLY: serial NOT opened; starts at J2=-40 completed baseline. Move fingers; targets shown in J1..J11 order.\n"<<std::flush;
-   auto start=Clock::now(),last=start,report=start;
+   q[1]=c.joints[1].high; // Preview starts at the completed baseline, not a physical enable.
+   std::cout<<"PREVIEW ONLY: serial NOT opened; starts at J2="<<c.joints[1].high<<" completed baseline. Move fingers; targets shown in J1..J11 order.\n"<<std::flush;
+   auto start=Clock::now(),last=start,report=start;ControlTicker ticker(start);
    while(!requested_stop()&&(seconds==0||std::chrono::duration<double>(Clock::now()-start).count()<seconds)){
     udp.poll(input);if(!input.fresh())throw std::runtime_error("MANUS stale during preview; restart receiver after restoring sender");
     auto now=Clock::now();auto goal=mapped(input,c);advance(q,goal,c,std::chrono::duration<double>(now-last).count());last=now;
-    csv<<std::chrono::duration<double>(now-start).count()<<","<<input.seq<<","<<std::chrono::duration<double,std::milli>(now-input.when).count()<<",nan";for(double x:input.angles)csv<<","<<x;for(int i=0;i<11;i++)csv<<","<<goal[i]<<","<<q[i]<<",nan,nan,-1";for(double v:input.ik)csv<<","<<v;csv<<","<<input.fit_mm<<","<<input.skeleton_seq<<","<<(std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()-input.skeleton_stamp)*1000<<","<<std::setprecision(17)<<input.stamp<<","<<input.skeleton_stamp<<","<<std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()<<std::setprecision(9)<<",preview,1\n";
+    csv<<std::chrono::duration<double>(now-start).count()<<","<<input.seq<<","<<std::chrono::duration<double,std::milli>(now-input.when).count()<<",nan";for(double x:input.angles)csv<<","<<x;for(int i=0;i<11;i++)csv<<","<<goal[i]<<","<<q[i]<<",nan,nan,-1";for(double v:input.ik)csv<<","<<v;csv<<","<<input.fit_mm<<","<<input.skeleton_seq<<","<<(std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()-input.skeleton_stamp)*1000<<","<<std::setprecision(17)<<input.stamp<<","<<input.skeleton_stamp<<","<<std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()<<std::setprecision(9)<<",preview,1,nan,0\n";
     if(std::chrono::duration<double>(now-report).count()>=.2){std::cout<<"PREVIEW targets=";for(float v:q)std::cout<<v<<" ";std::cout<<"\n"<<std::flush;report=now;}
-    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    ticker.wait();
    }
    result<<"PREVIEW ENDED; no serial opened\n";return 0;
   }
+  ControlRateReport rates(path);
   Shared shared;shared.path=path;shared.profile=c.fingerprint;SG100Device hand("SG100_J2_CONSTRAINED_1A");SG100Config hcfg;hcfg.port=port;hcfg.baudrate=1000000;
   if(!hand.SetConfig(hcfg)||!hand.SetAngleMapHand(SG100AngleMapHand::RIGHT))throw std::runtime_error("Device config failed");
   hand.SetConfigSearchDir(root);if(!hand.ValidateAngleMap()||hand.GetWorkMode()!=WORK_MODE_PASSTHROUGH)throw std::runtime_error("Unexpected dispatcher/map");
@@ -270,9 +299,9 @@ int main(int argc,char** argv){
    }
    if(requested_stop()||!stopped)throw std::runtime_error("All-STOP refreshed feedback not confirmed");
    udp.poll(input);if(!input.fresh())throw std::runtime_error("MANUS stale before enabling");result<<"PRE_ENABLE_IK_TARGET_DEG "<<input.ik[0]<<" "<<input.ik[1]<<" "<<input.ik[2]<<"; initial command stays zero, then rate-limited following\n"<<std::flush;
-   std::cout<<"STARTUP STOP CONFIRMED. Enabling 11 joints at absolute zero; hold 2s, then J2-only ramp to -40deg at <=15deg/s, then MANUS control. Q=STOP.\n"<<std::flush;
+   std::cout<<"STARTUP STOP CONFIRMED. Enabling 11 joints at absolute zero; hold 2s, then J2-only ramp to "<<c.joints[1].high<<"deg at <="<<c.joints[1].speed<<"deg/s, then MANUS control. Q=STOP.\n"<<std::flush;
    shared.set_phase(1,true);before=shared.get().seq;if(!hand.SetHandControl(frame(q)))throw std::runtime_error("Enable rejected");
-   auto start=Clock::now(),last=start,report=start;bool mode_seen=false,baseline_ready=false;uint64_t rows=0;Settings baseline_settings=c;baseline_settings.joints[1].speed=std::min(15.,c.joints[1].speed);baseline_settings.joints[1].high=0; // Startup path 0 -> -40 is separate from following bounds.
+   auto start=Clock::now(),last=start,report=start;ControlTicker ticker(start);rates.reason="RUNNING";bool mode_seen=false,baseline_ready=false;uint64_t rows=0;Settings baseline_settings=c;baseline_settings.joints[1].high=0; // Startup path 0 -> configured J2 upper bound is separate from following bounds.
    while(!requested_stop()&&(seconds==0||std::chrono::duration<double>(Clock::now()-start).count()<seconds)){
     udp.poll(input);if(!input.fresh())throw std::runtime_error("MANUS timeout >250ms; STOP, no auto resume");
     auto now=Clock::now();double elapsed=std::chrono::duration<double>(now-start).count();auto f=shared.get();if(age(f)>.25)throw std::runtime_error("Hand feedback timeout >250ms");
@@ -292,18 +321,20 @@ int main(int argc,char** argv){
     auto goal=mapped(input,c);double dt=std::chrono::duration<double>(now-last).count();last=now;
     int command_phase=1;
     if(mode_seen&&elapsed>=2){
-     if(!baseline_ready){command_phase=4;shared.set_phase(4);std::array<double,11> baseline{};baseline[1]=-40;advance(q,baseline,baseline_settings,dt);if(std::abs(q[1]+40)<.01){q[1]=-40;baseline_ready=true;std::cout<<"J2 BASELINE COMMAND READY: "<<q[1]<<" deg; following next cycle (not a feedback-settled assertion).\n";}}
+     if(!baseline_ready){command_phase=4;shared.set_phase(4);std::array<double,11> baseline{};baseline[1]=c.joints[1].high;advance(q,baseline,baseline_settings,dt);if(std::abs(q[1]-c.joints[1].high)<.01){q[1]=c.joints[1].high;baseline_ready=true;std::cout<<"J2 BASELINE COMMAND READY: "<<q[1]<<" deg; following next cycle (not a feedback-settled assertion).\n";}}
      else{command_phase=2;shared.set_phase(2);advance(q,goal,c,dt);}
     }
+    auto control_call=Clock::now();
     if(!hand.SetHandControl(frame(q)))throw std::runtime_error("Control enqueue failed");
+    rates.stats.record(control_call);
     csv<<elapsed<<","<<input.seq<<","<<std::chrono::duration<double,std::milli>(now-input.when).count()<<","<<age(f)*1000;for(double v:input.angles)csv<<","<<v;
-    for(int i=0;i<11;i++){csv<<","<<goal[i]<<","<<q[i]<<",";if(f.joints[i].mode==7)csv<<f.joints[i].position;else csv<<"nan";csv<<","<<SG100_Quant::decodeCurQ(f.joints[i].cur_q)<<","<<int(f.joints[i].mode);}for(double v:input.ik)csv<<","<<v;csv<<","<<input.fit_mm<<","<<input.skeleton_seq<<","<<(std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()-input.skeleton_stamp)*1000<<","<<std::setprecision(17)<<input.stamp<<","<<input.skeleton_stamp<<","<<std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()<<std::setprecision(9)<<","<<phase_name(command_phase)<<","<<baseline_ready<<"\n";csv.flush();if(!csv)throw std::runtime_error("CSV write failed");++rows;
+    for(int i=0;i<11;i++){csv<<","<<goal[i]<<","<<q[i]<<",";if(f.joints[i].mode==7)csv<<f.joints[i].position;else csv<<"nan";csv<<","<<SG100_Quant::decodeCurQ(f.joints[i].cur_q)<<","<<int(f.joints[i].mode);}for(double v:input.ik)csv<<","<<v;csv<<","<<input.fit_mm<<","<<input.skeleton_seq<<","<<(std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()-input.skeleton_stamp)*1000<<","<<std::setprecision(17)<<input.stamp<<","<<input.skeleton_stamp<<","<<std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()<<std::setprecision(9)<<","<<phase_name(command_phase)<<","<<baseline_ready<<","<<std::setprecision(17)<<std::chrono::duration<double>(control_call.time_since_epoch()).count()<<","<<rates.stats.calls<<std::setprecision(9)<<"\n";csv.flush();if(!csv)throw std::runtime_error("CSV write failed");++rows;
     if(std::chrono::duration<double>(now-report).count()>=.5){std::cout<<"LIVE t="<<elapsed<<" targets=";for(float v:q)std::cout<<std::fixed<<std::setprecision(1)<<v<<" ";std::cout<<" feedback_age_ms="<<age(f)*1000<<" ik_fit_mm="<<input.fit_mm<<" input_seq="<<input.seq<<" J4_goal/target/actual="<<goal[3]<<"/"<<q[3]<<"/"<<f.joints[3].position<<" J2_IK/goal/target="<<input.ik[1]<<"/"<<goal[1]<<"/"<<q[1]<<" baseline_ready="<<baseline_ready<<" angle_source_age_ms="<<(std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()-input.stamp)*1000<<"\n"<<std::flush;report=now;}
-    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    ticker.wait();rates.skipped_slots=ticker.skipped_slots;
    }
    std::cout<<"END_REASON: "<<(requested_stop()?"USER_STOP":"DURATION_COMPLETED")<<" configured_seconds="<<seconds<<"\n"<<std::flush;
    result<<(requested_stop()?"USER_STOP":"DURATION_COMPLETED")<<" rows="<<rows<<" accepted="<<udp.accepted<<" rejected="<<udp.rejected<<"\n"<<std::flush;
-   shared.end_reason=requested_stop()?"USER_STOP":"DURATION_COMPLETED";if(!session.finish())return 8;std::cout<<"RIGHT HAND SESSION ENDED: all STOP; movement fidelity requires physical observation.\n";return 0;
-  }catch(const std::exception& e){shared.end_reason=std::string("ABORT: ")+e.what();session.finish();throw;}
+   shared.end_reason=requested_stop()?"USER_STOP":"DURATION_COMPLETED";rates.reason=shared.end_reason;if(!session.finish())return 8;std::cout<<"RIGHT HAND SESSION ENDED: all STOP; movement fidelity requires physical observation.\n";return 0;
+  }catch(const std::exception& e){shared.end_reason=std::string("ABORT: ")+e.what();rates.reason=shared.end_reason;session.finish();throw;}
  }catch(const std::exception& e){std::cerr<<"ABORT: "<<e.what()<<"\n";return requested_stop()?130:10;}
 }

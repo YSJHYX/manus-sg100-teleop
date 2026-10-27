@@ -15,7 +15,7 @@ from manus311_position_sender import NativeSDK, CoordinateSystemVUH, checked, ve
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--sdk-root',type=Path,default=DEFAULT_SDK)
+    p.add_argument('--sdk-root',type=Path,default=DEFAULT_SDK, required=DEFAULT_SDK is None)
     p.add_argument('--config',type=Path,default=Path(__file__).with_name('right_hand_constrained.json'))
     p.add_argument('--port',type=int,default=5019)
     p.add_argument('--check',action='store_true')
@@ -38,6 +38,7 @@ def main():
         checked(sdk.CoreSdk_InitializeCoordinateSystemWithVUH(CoordinateSystemVUH(3,6,2,1.),True),'Coordinates')
         sdk.connect_local(30)
         print(f'RIGHT {gid}; NO POSE CALIBRATION. UDP 127.0.0.1:{a.port}; profile={retarget.fingerprint}; log={logpath}',flush=True)
+        print(f'J2_POLICY=hard_bound upper_deg={retarget.config["joints"][1]["max_deg"]}; post-IK gain=1 offset=0; soft preference OFF.',flush=True)
         while True:
             af,_=drain(angles);sf,_=drain(skeleton)
             latest_a=af.get(gid,latest_a);latest_s=sf.get(gid,latest_s)
@@ -55,7 +56,7 @@ def main():
                     sock.sendto(' '.join(fields).encode('ascii'),('127.0.0.1',a.port))
                 log.write(json.dumps({'event':'solution','wall_s':after,'monotonic_s':time.monotonic(),'packet_sent':sent,'packet_seq':seq if sent else None,'source_sk_seq':last_sk,'angle_source_s':astamp,'skeleton_source_s':sstamp,'solve_ms':solve_ms,'angles':latest_a,'skeleton':latest_s,'goals_deg':goals.tolist(),**report},allow_nan=False)+'\n')
                 if clock-last_report>=1:
-                    print(f'FIXED sent={seq} thumb_deg='+','.join(f'{v:.1f}' for v in goals[:3])+f' mode={report["mode"]} fit_mm={report["fit_error_mm"]:.1f} limit={report["at_limit"]} solve_ms={solve_ms:.1f}',flush=True)
+                    print(f'FIXED sent={seq} thumb_deg='+','.join(f'{v:.1f}' for v in goals[:3])+f' mode={report["mode"]} J2_IK/goal={report["ik_solution_deg"][1]:.1f}/{goals[1]:.1f} fit_mm={report["fit_error_mm"]:.1f} limit={report["at_limit"]} solve_ms={solve_ms:.1f}',flush=True)
                     last_report=clock;log.flush()
             elif not fresh and clock-last_report>=1:
                 print('WAITING/STALE/UNSYNCED right angles+skeleton; no packet sent',flush=True);last_report=clock

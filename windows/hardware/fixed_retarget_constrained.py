@@ -1,7 +1,7 @@
 """Pose-calibration-free retargeting ported from the uploaded MuJoCo sources.
 
 No device I/O. Uses native URDF kinematics; model choice and physical limits
-remain explicit. Pinch targets use mapped finger goals, as in the simulation.
+remain explicit. Optional pinch assistance uses mapped finger goals.
 """
 import hashlib
 import json
@@ -118,6 +118,20 @@ class Retarget:
         cfg = self.config['thumb_ik']
         if cfg['method'] != 'anatomical_palm_absolute_pinch':
             raise ValueError('Unsupported target method')
+        # Missing flag retains the historical target policy for old configs.
+        self.pinch_enabled = cfg.get('pinch_enabled', True)
+        if type(self.pinch_enabled) is not bool:
+            raise ValueError('pinch_enabled must be a JSON boolean')
+        self.j2_gain = cfg.get('j2_gain', 1.0)
+        if type(self.j2_gain) not in (int, float) or not np.isfinite(self.j2_gain) or not 1 <= self.j2_gain <= 2:
+            raise ValueError('j2_gain must be a number in [1,2]')
+        self.j2_offset_deg = cfg.get('j2_offset_deg', 0.0)
+        if type(self.j2_offset_deg) not in (int, float) or not np.isfinite(self.j2_offset_deg) or not -150 <= self.j2_offset_deg <= 0:
+            raise ValueError('j2_offset_deg must be a number in [-150,0]')
+        if self.j2_gain != 1 or self.j2_offset_deg != 0:
+            raise ValueError('Post-IK J2 mapping disabled: require j2_gain=1 and j2_offset_deg=0')
+        if cfg.get('j2_preference_weight_mm_per_rad', 0) != 0:
+            raise ValueError('Soft J2 preference removed: use weight 0 or remove the key')
         model_bytes = (self.path.parent/cfg['model_file']).read_bytes()
         self.model_sha256 = hashlib.sha256(model_bytes).hexdigest()
         self.model = HandModel(json.loads(model_bytes))
@@ -135,8 +149,8 @@ class Retarget:
             channels = j['channels']; w = np.asarray(j['weights'], float)
             if j['id'] != i+1 or not channels or len(channels) != len(w) or any(type(k) is not int or k < 20 or k >= 36 for k in channels) or not np.isfinite(w).all() or np.any(w<0) or abs(sum(w)-1)>1e-9 or not np.isfinite([j['gain'],j['boost_threshold_deg'],j['boost_factor']]).all() or not 0<abs(j['gain'])<=4 or not 1<=j['boost_factor']<=2:
                 raise ValueError('Invalid fixed angle mapping')
-        if self.config['joints'][1]['min_deg'] != -150 or self.config['joints'][1]['max_deg'] != -40:
-            raise ValueError('V4 requires J2 [-150,-40] in absolute joint degrees')
+        if self.config['joints'][1]['min_deg'] != -150 or self.config['joints'][1]['max_deg'] not in (-65, -40):
+            raise ValueError('V4 requires J2 low=-150, high=-65 (or -40 for rollback)')
         self.previous = None
 
     def direct(self, values):
@@ -154,6 +168,12 @@ class Retarget:
         scale = self.model.thumb_length/geo['thumb_length']*self.mult
         transform = geo['basis'].T; tips = geo['tips']
         free = self.model.origin+scale*(transform@(tips['thumb']-geo['origin']))
+        if not self.pinch_enabled:
+            # No nearest-finger selection, blend, or full-hand FK in this path.
+            return free, dict(mode='free', pinch_enabled=False, pinch_finger=None,
+                              pinch_weight=0.0, scale=float(scale),
+                              source_distances_mm={}, free_target_m=free.tolist(),
+                              target_m=free.tolist())
         distances = {k:float(np.linalg.norm(tips['thumb']-tips[k])) for k in ('index','middle','ring')}
         finger = min(distances,key=distances.get); distance = distances[finger]
         u = np.clip((self.far-distance)/(self.far-self.near),0,1); weight = float(u*u*(3-2*u))
@@ -162,7 +182,7 @@ class Retarget:
         robot_tips, _ = self.model.tips(command)
         pinch = robot_tips[finger]+direction*(length/max(distance,.002))
         target = (1-weight)*free+weight*pinch
-        return target, dict(mode='pinch '+finger if weight>.01 else 'free',pinch_finger=finger,pinch_weight=weight,scale=float(scale),source_distances_mm={k:v*1000 for k,v in distances.items()},free_target_m=free.tolist(),target_m=target.tolist())
+        return target, dict(mode='pinch '+finger if weight>.01 else 'free',pinch_enabled=True,pinch_finger=finger,pinch_weight=weight,scale=float(scale),source_distances_mm={k:v*1000 for k,v in distances.items()},free_target_m=free.tolist(),target_m=target.tolist())
 
     def solve(self, geo, values):
         command = self.direct(values); target, report = self.make_target(geo, command)
@@ -175,8 +195,11 @@ class Retarget:
             cost = float(r.fun@r.fun); attempts+=1; nfev+=r.nfev
             if best is None or cost<best[0]:best=(cost,r.x.copy())
             if np.linalg.norm(r.fun[:3])<2:break
-        q = best[1]; fit = float(np.linalg.norm(self.model.thumb(q)[0]-target)*1000)
+        ik_q = best[1].copy()
+        q = ik_q.copy()
+        fit = float(np.linalg.norm(self.model.thumb(q)[0]-target)*1000)
         if not np.isfinite(q).all() or not np.isfinite(fit):raise ValueError('Nonfinite IK')
-        report.update(solution_deg=np.rad2deg(q).tolist(),prior_deg=np.rad2deg(prior).tolist(),direct_goals_deg=np.rad2deg(command).tolist(),fit_error_mm=fit,solver_attempts=attempts,solver_nfev=nfev,at_limit=(np.minimum(q-self.lo[:3],self.hi[:3]-q)<np.deg2rad(.5)).tolist())
-        self.previous=q.copy(); command[:3]=q
+        report.update(solution_deg=np.rad2deg(q).tolist(),ik_solution_deg=np.rad2deg(ik_q).tolist(),j2_gain=self.j2_gain,j2_offset_deg=self.j2_offset_deg,ik_fit_before_gain_mm=float(np.linalg.norm(self.model.thumb(ik_q)[0]-target)*1000),prior_deg=np.rad2deg(prior).tolist(),direct_goals_deg=np.rad2deg(command).tolist(),fit_error_mm=fit,solver_attempts=attempts,solver_nfev=nfev,at_limit=(np.minimum(q-self.lo[:3],self.hi[:3]-q)<np.deg2rad(.5)).tolist())
+        report.update(j2_policy='hard_bound', j2_upper_deg=float(np.rad2deg(self.hi[1])))
+        self.previous=ik_q.copy(); command[:3]=q
         return np.rad2deg(command),report

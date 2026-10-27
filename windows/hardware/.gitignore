@@ -7,3 +7,6 @@ test_output/
 *.dll
 bin/sg100_right_all_linux
 bin/test_policy
+
+# Optional user-created configurations beside the native model path
+right_hand_local*.json

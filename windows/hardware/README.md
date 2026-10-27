@@ -1,107 +1,99 @@
-# MANUS → SG100 右手实物控制
+# Windows：MANUS 控制真实 SG100 右手
 
-当前入口：`manus_constrained_sender.py` + `bin/sg100_right_continuous.exe`。右手套1805207501，UDP127.0.0.1:5019，机械手COM3，1000000bps。此目录独立于仓库现有MuJoCo/WSL运行代码。
+[项目首页](../../README.md) · [Windows导航](../README.md) · [当前版本详细说明](../../docs/SG100_CURRENT_RELEASE.md)
 
-## 当前算法
+当前版本：**J2启动基准−65°，IK范围[−150°,−65°]**。求解后不再修改J2；取消下压软偏好，关闭指尖吸附。其余手指固定映射，不做每次张手/握拳端点校准。只支持真实右手；左右手/双手仿真请使用另一套入口。
 
-MANUS解剖手掌坐标系及指尖距离生成拇指目标，三关节有界IK求解；其余手指固定角度映射。应用不做逐次自然张手或闭合端点校准。J2的[-150,-40]范围直接进入IK；接收端不再对IK解减40。J1范围[0,125]。启动仍先绝对零位命令保持2秒，再只让J2按最多15°/秒到-40，随后整手跟随。
+## 1. 安装与检查
 
-默认不限总运行时长，`--seconds 0`同义；正数1～600仍可用于定时试验。按Q/Esc请求停止并等待STOP CONFIRMED。通信失效等异常仍会停止，不能把关闭进程等同于电机已停止。
-
-|关节|跟随角度范围(度)|命令速率上限(度/秒)|
-|---|---|---|
-|J1|0～125|30|
-|J2|-150～-40|45（基准阶段15）|
-|J3|-30～60|45|
-|J4|-15～0|30|
-|J5/J7/J10|0～90|60|
-|J6/J8/J11|0～60|60|
-|J9|0～15|30|
-
-kp=10、ki=kd=0、output=0.5；每关节|iq|>=1A触发软件停止。保留250ms数据/反馈超时、模式检查及SDK反馈角度包络。1A是当前实验设置，不代表厂商额定堵转电流。统一J2<=-40约束不等于完整碰撞模型；PIP/DIP及侧摆仍有限幅，未宣称所有对指动作可达。
-
-
-## Windows启动（仓库根目录）
-
-[项目首页](../../README.md) · [Windows 导航](../README.md)
-
-需要 Windows x64 Python（推荐3.12）、MANUS Core/SDK 3.1.1，以及匹配SG100 SDK。当前只支持真实**右手**，没有实物左手/双手参数；MuJoCo可选择左右手是另一套入口。
-
-PowerShell准备一次（不打开串口）：
+以下命令全部从仓库根目录执行；打开PowerShell时可直接在仓库文件夹内选择“在终端中打开”。无需作者电脑的盘符。需要Windows x64 Python（推荐3.12）、MANUS Core及SDK 3.1.1、匹配SG100 SDK、串口驱动和设备供电。
 
 ```powershell
-Set-Location 'D:\Learning\Manus_sg100\manus-sg100-teleop'
 python -m pip install -r windows/hardware/requirements.txt
-python windows/run.py hardware prepare --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish"
+$handSdk = Read-Host '输入SG100_SDK_Publish文件夹路径（不要输入外围引号）'
+python windows/run.py hardware prepare --sdk-root "$handSdk"
+if ($LASTEXITCODE -ne 0) { throw '准备失败，请检查SDK与文件校验输出' }
 python windows/run.py hardware test
+if ($LASTEXITCODE -ne 0) { throw '离线测试失败' }
 ```
 
-`prepare` 从SDK的 `lib\win-mingw32\libsg100_sdk.dll` 核对哈希后复制到本目录bin。不是MSVC版DLL；不需要本机安装C++编译器。SDK还需包含 `joint_angle_map_v3.0.json` 的RIGHT映射。`--sdk-root`始终指定外部SDK，DLL或映射缺失/不匹配时不能直接运行。
+使用项目venv时将`python`换成`.\.venv\Scripts\python.exe`。`prepare`不打开串口，它验证发行文件与SDK DLL哈希，并将SDK的`lib/win-mingw32/libsg100_sdk.dll`复制到`windows/hardware/bin/`。SDK还必须包含`joint_angle_map_v3.0.json`的RIGHT映射；不使用MSVC版DLL。匹配DLL的SHA256见[复现审计](../../docs/REPRODUCIBILITY.md)。
 
-**每次启动都打开以下两个PowerShell终端**，都先进入上述仓库根目录。使用venv时可将python替换为 `.\.venv\Scripts\python.exe`。
+## 2. 每次都启动两个PowerShell终端
 
-PowerShell A：打开MANUS Core并确认右手套在线，然后持续发送：
+先打开MANUS Core，确认右手套在线。当前默认右手套ID为1805207501；复现者应在配置中换成自己的右手套ID。两端必须使用同一份配置和UDP端口。
+
+**终端A：发送端，保持运行。**
 
 ```powershell
-python -u windows/run.py hardware sender --sdk-root 'D:\Learning\Manus_sg100\MANUS_Core_3.1.1_SDK'
+$manusSdk = Read-Host '输入MANUS Core 3.1.1 SDK文件夹路径'
+python -u windows/run.py hardware sender --sdk-root "$manusSdk"
 ```
 
-PowerShell B：先预览，预览不会打开COM串口：
+应显示`J2_POLICY=hard_bound upper_deg=-65`。SDK布局检查可先加`--check`，此模式检查完就退出，不会持续传输。
+
+**终端B：接收端，先预览再按需执行。**
 
 ```powershell
-python windows/run.py hardware control --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish"
+$handSdk = Read-Host '输入SG100_SDK_Publish文件夹路径'
+# 预览不打开机械手串口；退出预览后再执行下一条
+python windows/run.py hardware control --sdk-root "$handSdk"
 ```
 
-确认输入可用后退出预览，让上位机释放COM3。实物接近此前伸直启动姿态，执行持续控制：
+上位机释放COM口，确认实物接近此前伸直启动姿态后：
 
 ```powershell
-python windows/run.py hardware control --sdk-root "$env:USERPROFILE\Desktop\SG100_SDK_Publish" --port COM3 --seconds 0 --near-neutral --execute
+python windows/run.py hardware control --sdk-root "$handSdk" --port COM3 --seconds 0 --near-neutral --execute
 ```
 
-两端默认使用 `windows/hardware/right_hand_constrained.json` 和UDP5019；需要改配置或端口时两端都加相同的 `--config '配置绝对路径' --udp-port 5019`。右手套ID在JSON的glove_id字段中设置；换手套需同时使用更新后的相同配置。
+COM3只是当前设备默认值，按设备管理器中的实际USB串口更改。应显示`command=[-150,-65]`和`J2 STARTUP -65deg`。
 
-等 `J2 BASELINE COMMAND READY` 后动作；这表示基准命令到位，不是实物误差为零。停止接收器请按Q/Esc并等STOP CONFIRMED，再Ctrl+C关闭发送器。默认不限时，也可用 `--seconds 60` 定时结束。不要用强制关终端代替已确认的电机停止。
+启动顺序是：核查11关节停止状态 → 缓存STOP并恢复实时调度 → 绝对零位命令保持2秒 → J2单独平滑到−65° → 整手跟随。等`J2 BASELINE COMMAND READY: -65`后做动作；这表示命令到位，不是实物已经无误差到位。启动过渡会经过0到−65°，跟随阶段才受[−150°,−65°]约束。
 
-任何子命令加 `--dry-run` 仅打印命令计划，不连接设备。当前新协议SGRIGHTCON4不能和旧V3发送器混用。实际控制参数没有因目录调整而改变。
+停止时在接收端按Q/Esc，等`STOP CONFIRMED`，再Ctrl+C关闭发送端。`--seconds 0`默认不限时；正数1～600用于定时试验。退出进程不等于电机已确认停止。
 
-## 日志与数据采集
+## 3. 参数速查
+
+|关节|跟随角度范围（度）|命令速度上限（度/秒）|
+|---|---|---|
+|J1 Thumb CMC|0～125|100|
+|J2 Thumb MCP|−150～−65|100（启动基准同样限速）|
+|J3 Thumb IP|−30～90|100|
+|J4 Index侧摆|−15～0|100|
+|J5/J7/J10 PIP|0～125|100|
+|J6/J8/J11 DIP|0～90|100|
+|J9 Ring侧摆|0～15|100|
+
+kp=10、ki=kd=0、output=0.5；每关节|iq|≥1A触发软件停止。保留250ms输入/反馈超时、模式检查和SDK反馈角度包络。跟踪误差只记录，不按旧1°阈值停机。J2限位不等于完整避碰；无法保证所有对指动作可达。
+
+**100Hz是主机控制调用目标频率，100°/s是关节命令限速，二者不是同一个量。**结束打印`CONTROL_RATE`并写`_rate.json`；瞬时`peak_hz`是最短相邻调用间隔的倒数，不能当作持续吞吐率。实际性能和已知限制见[详细说明](../../docs/SG100_CURRENT_RELEASE.md)。
+
+## 4. 配置、日志与回退
+
+默认配置`windows/hardware/right_hand_constrained.json`，两端UDP127.0.0.1:5019。自定义配置用两端一致的`--config`；自定义端口用两端一致的`--udp-port`。配置路径在启动器切换工作目录前解析，相对路径以你执行命令时的位置为准；配置中的`model_file`则相对配置文件本身。
 
 ```powershell
 python windows/run.py hardware report
 ```
 
-从仓库根目录正常停止接收器和发送器后运行报告。日志默认位于 `windows/hardware/logs/`，旧补丁目录的日志不会自动迁移。日志保留原始MANUS输入、时间戳、目标、实际发送角度、mode7反馈及电流。报告匹配相同session及packet_seq，核对配置指纹和模型哈希，并区分：
+日志在`windows/hardware/logs/`。记录MANUS原始数据、IK目标、实际命令、mode7反馈、电流、时序和停止原因。mode0位置不可直接当作关节角目标。当前关闭吸附时`source_distances_mm={}`表示未计算，不是距离为0。
 
-- IK解对应的目标模型误差。
-- 平滑/限速后实际命令的模型FK误差。
-- 模型指尖标记距离（非表面间隙）。
+回到−40°基准和IK上限可使用[详细说明中的独立配置示例](../../docs/SG100_CURRENT_RELEASE.md#回到40基准)。不要运行历史倍率、偏移或偏好补丁安装器覆盖当前仓库。Git拉取只更新这个仓库，不更新同级旧`sg100_constrained_ik`运行目录。
 
-它们不是实物视觉测量。mode0反馈不能直接解释为关节角或用作目标。原始日志、录制、SDK与本地备份由.gitignore排除，采集日志不应混入代码提交。
+## 5. 验证与开发
 
-## 验证与构建
+`hardware test`运行原始IK数学、J2边界、无吸附目标及报告回归，不打开SDK或设备。`--dry-run`仅显示启动计划。源码、EXE与发行校验清单配套。
 
-- `python test_constrained.py`：80组雅可比、62组可达目标、边界与不可达目标、刚体变换不变性。
-- `python test_report.py`：日志匹配、阶段过滤、模型哈希、精确FK误差与反馈trace排除。
-- `validation/constrained_sdk_22_cases.json`：基础约束版真实Linux SDK+伪串口/UDP的22项测试。
-- `validation/continuous_sdk_4_cases.json`：持续版默认超过60秒后手动停止、显式0手动停止、断流停止、正数定时结束四项定向回归。
-- 用户反馈约束IK版效果良好；2026-10-27上传的持续版EXE与仓库逐字节一致，用户30秒实物测试正常结束并确认11关节STOP。这不是无限时长或全部姿态的实机验证。合成目标误差不代表实物精度。
-
-以下为开发者构建/集成测试；先进入 `windows/hardware` 目录，使用厂商SDK。日常Windows使用无需编译：
+从`windows/hardware`目录编译（SDK路径换成自己的）：
 
 ```bash
 sg100_sdk_root=/path/to/SG100_SDK_Publish
 g++ -std=c++14 -O2 -pthread -I "$sg100_sdk_root/include" src/sg100_right_ik.cpp -L "$sg100_sdk_root/lib/linux-x86_64" -lsg100_sdk -Wl,-rpath,"$sg100_sdk_root/lib/linux-x86_64" -o bin/sg100_right_all_linux
-SG100_TEST_SDK_ROOT="$sg100_sdk_root" python3 src/test_integration.py
-# 完整基础回归（显式设置11秒）：
 SG100_TEST_SDK_ROOT="$sg100_sdk_root" python3 src/test_integration_full.py
-```
-
-Windows EXE由MinGW-w64交叉编译，源码完整：
-
-```bash
-x86_64-w64-mingw32-g++-posix -std=c++14 -O2 -static -static-libgcc -static-libstdc++ -pthread -I "$sg100_sdk_root/include" src/sg100_right_ik.cpp "$sg100_sdk_root/lib/win-mingw32/libsg100_sdk.dll.a" -lws2_32 -o bin/sg100_right_continuous.exe
+SG100_TEST_SDK_ROOT="$sg100_sdk_root" python3 src/test_control100_integration.py
+x86_64-w64-mingw32-g++-posix -std=c++14 -O2 -static -static-libgcc -static-libstdc++ -pthread -I "$sg100_sdk_root/include" src/sg100_right_ik.cpp "$sg100_sdk_root/lib/win-mingw32/libsg100_sdk.dll.a" -lws2_32 -lwinmm -o bin/sg100_right_continuous.exe
 x86_64-w64-mingw32-strip bin/sg100_right_continuous.exe
 python refresh_checksums.py
 ```
 
-refresh_checksums.py仅为从审阅源码自行构建后更新清单，不应拿它绕过来源不明的文件变化。旧sg100_constrained_ik、sg100_manus_fixed_v3运行目录不受仓库整理影响，可作为本机回退。
+正常用户不需要编译，也不要通过重生成校验清单掩盖未知文件变化。本次−65°版本完成数值与模拟设备检查、Windows交叉编译；尚未验证真实Windows设备上的所有姿态。测试证据及边界见[版本说明](../../docs/SG100_CURRENT_RELEASE.md)。

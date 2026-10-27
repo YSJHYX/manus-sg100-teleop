@@ -46,6 +46,11 @@ class EntryPoints(unittest.TestCase):
             self.assertEqual(lcmd[lcmd.index('--hand')+1], side)
             self.assertNotIn('--execute', wcmd)
 
+    def test_hardware_tests_cover_current_ik_policy(self):
+        commands = self.plan(WIN, ['hardware', 'test'])
+        self.assertEqual([Path(cmd[-1]).name for _, cmd in commands],
+                         ['test_constrained.py', 'test_j2_bound.py', 'test_no_pinch.py', 'test_report.py'])
+
     def test_paired_ports(self):
         _, w = self.plan(WIN, ['sim', '--sdk-root', 'sdk', '--angle-port', '6105', '--skeleton-port', '6106'])[0]
         _, l = self.plan(WSL, ['sim', '--angle-port', '6105', '--skeleton-port', '6106'])[0]

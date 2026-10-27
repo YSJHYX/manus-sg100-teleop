@@ -1,0 +1,243 @@
+{
+  "date": "2026-10-27",
+  "result": "PASS",
+  "base_commit": "889e4d400191695f4ab5b8cdc5620fba496810c4",
+  "physical_validation": false,
+  "windows_live_validation": false,
+  "scope": "Current J2 [-150,-65] default; no post-IK edits; pinch disabled; 100 Hz host target; 100 deg/s command slew",
+  "sha256": {
+    "windows/hardware/bin/sg100_right_continuous.exe": "88eb86c21d311aad80f3c6e01de69bfd4f5476f5797a8e19d5f93506662ba82e",
+    "windows/hardware/src/sg100_right_ik.cpp": "42330f24ede09c94d58dac355a0559b08b3ff67073badf1c14b905283f091df1",
+    "windows/hardware/right_hand_constrained.json": "3019f019c9ab33531c6e867d9b89e3ae15cf869a8629e2377775291ade84ab66",
+    "windows/hardware/fixed_retarget_constrained.py": "3798cf61ea5cbad7922d2e422b957fe53bbb5b202eed4f51b2c166767d0816ee",
+    "windows/hardware/checksums.json": "41cdf404dd04f184965bfd0eaba690883ea3778889f36be5fd7516189574cf99"
+  },
+  "numerical_ik": {
+    "result": "PASS",
+    "jacobian_samples": 80,
+    "jacobian_max_difference": 2.7285812498334394e-11,
+    "reachable_targets": 62,
+    "max_goal_fit_mm": 1.8629558160241935,
+    "solutions_J2_below_minus90": 31,
+    "old_offset_example_error_mm": 53.34606688707252,
+    "solve_median_ms": 4.1142000000036205,
+    "solve_p95_ms": 8.081460500534376,
+    "physical_validation": false
+  },
+  "j2_bounds": {
+    "result": "PASS",
+    "samples": 120,
+    "upper_bounds_tested": [
+      -65,
+      -40
+    ],
+    "max_reachable_fit_mm": 0.6212733290885237,
+    "post_ik_edits": false,
+    "soft_preference": false
+  },
+  "no_pinch": {
+    "result": "PASS",
+    "target_independent_of_neighbour_tips": true,
+    "full_hand_fk_skipped": true,
+    "physical_performance_claim": false
+  },
+  "report_regression": "PASS: matching, FK, fingerprints, partial logs",
+  "entrypoint_tests": {
+    "passed": 13,
+    "includes": "space-containing and unrelated cwd, argument routing, config pairing, package checksums"
+  },
+  "wsl_install": {
+    "assets_checked": 153,
+    "errors": [],
+    "versions": {
+      "mujoco": "3.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "compile_or_gui_test_this_release": false
+  },
+  "cpp_policy": "PASS: startup slew, unchanged IK outputs, bound enforcement, existing 1A trip",
+  "cpp_timing": "PASS: rate formulas, insufficient samples, skip missed slots",
+  "sdk_mock_cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "active_frames": 1094,
+      "result": "PASS"
+    },
+    {
+      "case": "delayed",
+      "exit": 0,
+      "active_frames": 1096,
+      "result": "PASS"
+    },
+    {
+      "case": "preview",
+      "exit": 0,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "missing_neutral",
+      "exit": 10,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "direct_mode7",
+      "exit": 10,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "direct_fault",
+      "exit": 10,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "pause_fail",
+      "exit": 10,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "resume_fail",
+      "exit": 10,
+      "active_frames": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "input_lost",
+      "exit": 10,
+      "active_frames": 96,
+      "result": "PASS"
+    },
+    {
+      "case": "feedback_lost",
+      "exit": 10,
+      "active_frames": 75,
+      "result": "PASS"
+    },
+    {
+      "case": "mode_lost",
+      "exit": 10,
+      "active_frames": 51,
+      "result": "PASS"
+    },
+    {
+      "case": "current",
+      "exit": 10,
+      "active_frames": 51,
+      "result": "PASS"
+    },
+    {
+      "case": "current_j1",
+      "exit": 10,
+      "active_frames": 241,
+      "result": "PASS"
+    },
+    {
+      "case": "short_current",
+      "exit": 0,
+      "active_frames": 1098,
+      "result": "PASS"
+    },
+    {
+      "case": "nan_feedback",
+      "exit": 10,
+      "active_frames": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "outside",
+      "exit": 10,
+      "active_frames": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "stop_refused",
+      "exit": 8,
+      "active_frames": 1098,
+      "result": "PASS"
+    },
+    {
+      "case": "interrupt",
+      "exit": 0,
+      "active_frames": 101,
+      "result": "PASS"
+    },
+    {
+      "case": "config_mismatch",
+      "exit": 10,
+      "active_frames": 95,
+      "result": "PASS"
+    },
+    {
+      "case": "ik_outside",
+      "exit": 10,
+      "active_frames": 95,
+      "result": "PASS"
+    },
+    {
+      "case": "old_protocol",
+      "exit": 10,
+      "active_frames": 95,
+      "result": "PASS"
+    },
+    {
+      "case": "stale_skeleton",
+      "exit": 10,
+      "active_frames": 95,
+      "result": "PASS"
+    }
+  ],
+  "previous_same_controller_control100_cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "active_frames": 1098,
+      "result": "PASS",
+      "mean_hz": 99.99914936119407,
+      "peak_hz": 112.8662184297668,
+      "host_calls": 1100,
+      "skipped_slots": 0
+    },
+    {
+      "case": "input_lost",
+      "exit": 10,
+      "active_frames": 96,
+      "result": "PASS",
+      "mean_hz": 99.98960118563254,
+      "peak_hz": 148.47212532353933,
+      "host_calls": 97,
+      "skipped_slots": 0
+    },
+    {
+      "case": "current",
+      "exit": 10,
+      "active_frames": 50,
+      "result": "PASS",
+      "mean_hz": 99.98114120427144,
+      "peak_hz": 101.22458465781484,
+      "host_calls": 52,
+      "skipped_slots": 0
+    },
+    {
+      "case": "interrupt",
+      "exit": 0,
+      "active_frames": 101,
+      "result": "PASS",
+      "mean_hz": 99.99145360175879,
+      "peak_hz": 100.60494761047656,
+      "host_calls": 102,
+      "skipped_slots": 0
+    }
+  ],
+  "limitations": [
+    "Linux vendor SDK with mock serial/UDP; not real hand",
+    "Windows EXE cross-compiled, live Windows timing not verified",
+    "No new physical collision guarantee; validate fist and fingertip contact on device",
+    "WSL assets unchanged; prior visual compilation evidence retained separately"
+  ]
+}

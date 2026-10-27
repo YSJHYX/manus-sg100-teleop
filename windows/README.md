@@ -18,4 +18,4 @@ python windows/run.py hardware control --help
 
 实物 `control` 默认预览，仅显式 `--execute --near-neutral` 执行动作。`--dry-run` 甚至不启动子进程，适合检查参数。Windows 运行代码的 Python 必须为 Windows x64，不能使用 WSL 的 Python。
 
-旧路径迁移：根 `windows/manus311_*.py` 移入 `simulation/`；`windows/sg100_right_hardware` 改为 `hardware/`。本机 `D:\Learning\Manus_sg100\sg100_*` 旧补丁目录不会被 Git 更新，之前独立存放的日志也不会自动搬迁。
+旧路径迁移：根 `windows/manus311_*.py` 移入 `simulation/`；`windows/sg100_right_hardware` 改为 `hardware/`。本机仓库外的 `sg100_*` 旧补丁目录不会被 Git 更新，之前独立存放的日志也不会自动搬迁。

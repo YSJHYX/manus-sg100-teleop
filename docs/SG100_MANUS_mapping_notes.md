@@ -135,13 +135,13 @@ YAML 的 pinch gate 使用 canonical thumb opposition/abduction 以及非拇指 
 
 ## 9. 安装、回退与运行
 
-先停止 WSL MuJoCo 程序。补丁只替换 `~/projects/sg100_mujoco/manus_sg100_direct_map.json`，不改 XML、Python 算法、Windows SDK 或 EVA 进程。安装前另行备份用户本地配置，避免覆盖其快照之后的调整。ZIP 中的 before_side_sway 只是本次所用快照旧配置，用户本地备份才是优先回退依据。
+先停止 WSL MuJoCo 程序。补丁只替换 `wsl/sg100_mujoco/manus_sg100_direct_map.json`，不改 XML、Python 算法、Windows SDK 或 EVA 进程。安装前另行备份用户本地配置，避免覆盖其快照之后的调整。ZIP 中的 before_side_sway 只是本次所用快照旧配置，用户本地备份才是优先回退依据。
 
 在 WSL 运行：
 
 ```bash
 conda activate lerobot-mujoco
-cd ~/projects/sg100_mujoco
+cd wsl/sg100_mujoco
 python live_manus_sg100_thumb_ik.py
 ```
 

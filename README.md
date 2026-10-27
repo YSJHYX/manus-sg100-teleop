@@ -19,7 +19,7 @@
 Windows PowerShell（已安装 Git）：
 
 ```powershell
-Set-Location 'D:\Learning\Manus_sg100'
+# 在你希望存放仓库的文件夹中打开PowerShell
 git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
 Set-Location .\manus-sg100-teleop
 py -3.12 -m venv .venv
@@ -32,8 +32,7 @@ py -3.12 -m venv .venv
 WSL：建议把仿真仓库放在 Linux 文件系统（例如 `~/projects`），不要和 Windows 共用虚拟环境：
 
 ```bash
-mkdir -p ~/projects
-cd ~/projects
+# 在希望存放仓库的Linux文件夹中执行
 git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
 cd manus-sg100-teleop
 conda create -n sg100-sim python=3.12 -y
@@ -82,4 +81,6 @@ python wsl/run.py replay recordings/right_demo --output recordings/right_demo/pa
 
 资源清单在 [assets_manifest.json](wsl/sg100_mujoco/assets_manifest.json)，本次检查结果见 [复现审计](docs/REPRODUCIBILITY.md)。`python wsl/run.py check --compile` 会在你的安装环境实际编译左/右/双手原版及左/双手减面版共五个场景。原始高面数左手加载及 GUI 仍可能较慢。
 
-实物当前使用固定映射和约束拇指 IK，J1 0～125°、J2 −150～−40°，默认持续运行；限位、电流阈值与停止方式见 [实物 README](windows/hardware/README.md)。目录调整不改变控制算法或模型参数，不包含实时实机重新标定。
+实物当前使用固定映射与约束拇指IK：J1 0～125°、J2 −150～−65°，J2启动基准−65°；取消求解后偏移与软偏好，关闭指尖吸附。全部命令限速100°/s，主机控制调度目标100Hz（两个不同的量），默认持续运行。
+
+完整算法、全部关节范围、时序、数据含义、路径规则、回退和已知限制见 **[当前版本详细说明](docs/SG100_CURRENT_RELEASE.md)**。新版本尚未完成真实Windows/手体全姿态验证，软件J2范围不是完整避碰。

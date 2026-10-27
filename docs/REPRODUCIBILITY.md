@@ -1,6 +1,6 @@
 # 下载与复现审计（2026-10-27）
 
-**更新：已补齐本机减面资源；以下旧基线检查保留时间范围，新同步结果见[本地快照说明](LOCAL_SNAPSHOT_20261027.md)。**
+**最新：左右手/减面资产保持完整；真机当前版本已更新为J2−65°、100Hz目标调度、100°/s限速及关闭吸附。当前证据见[版本说明](SG100_CURRENT_RELEASE.md)。以下基线检查是此前目录/资产整理的历史结果，不代表本次EXE未变化。**
 
 [项目首页](../README.md) · [仿真发送端](../windows/simulation/README.md) · [实物端](../windows/hardware/README.md) · [WSL仿真端](../wsl/sg100_mujoco/README.md)
 

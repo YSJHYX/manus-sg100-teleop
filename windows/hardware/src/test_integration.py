@@ -63,8 +63,8 @@ def run(kind):
        if kind=='wrong_glove':gid+=1
        if kind=='changed_session':session='b'*32
        if kind=='nan_input':angles[0]=float('nan')
-      sk_stamp=time.time();sk_seq=seq;ikq=[12.,-120.,15.] if enabled and now-enabled>=2 else [0.,-40.,0.]
-      if kind=='ik_startup' or (kind=='ik_late_startup' and commands):ikq=[10.,-40.,0.]
+      sk_stamp=time.time();sk_seq=seq;ikq=[12.,-120.,15.] if enabled and now-enabled>=2 else [0.,CFG['joints'][1]['max_deg'],0.]
+      if kind=='ik_startup' or (kind=='ik_late_startup' and commands):ikq=[10.,CFG['joints'][1]['max_deg'],0.]
       if enabled and now-enabled>.7:
        if kind=='stale_skeleton':sk_stamp-=2
        if kind=='replay_skeleton':sk_seq=1
@@ -163,15 +163,16 @@ def run(kind):
   for i,m in enumerate(CFG['joints']):
    raw=sum(w*(35+ch-20) for ch,w in zip(m['channels'],m['weights']))
    fixed=max(m['min_deg'],min(m['max_deg'],m['gain']*raw*(m['boost_factor'] if raw>m['boost_threshold_deg'] else 1)))
-   expected=([10.,-40.,0.] if kind in ('ik_startup','ik_late_startup') else [12.,-120.,15.])[i] if i<3 else fixed
+   expected=([10.,CFG['joints'][1]['max_deg'],0.] if kind in ('ik_startup','ik_late_startup') else [12.,-120.,15.])[i] if i<3 else fixed
    assert abs(float(last[f'J{i+1}_goal'])-expected)<1e-4,(i,last)
    assert abs(float(last[f'J{i+1}_target'])-expected)<.1,(i,last)
    if abs(expected)>1:assert any(abs(float(r[f'J{i+1}_target']))>1 for r in rows),i
   following=[r for r in rows if r['phase']=='following']
-  assert following and all(-150.0001<=float(r['J2_target'])<=-39.9999 for r in following)
+  assert following and all(-150.0001<=float(r['J2_target'])<=CFG['joints'][1]['max_deg']+.0001 for r in following)
   baseline_rows=[r for r in rows if r['phase']=='j2_baseline']
-  assert baseline_rows and float(baseline_rows[0]['J2_target']) > -1, 'Startup snapped to -40'
+  assert baseline_rows and float(baseline_rows[0]['J2_target']) >= -CFG['joints'][1]['speed_deg_s']*.0501, 'Startup snapped to baseline'
   assert all(abs(float(r[f'J{i}_target']))<1e-6 for r in baseline_rows for i in range(1,12) if i!=2)
+  assert any(abs(float(r['J2_target'])-CFG['joints'][1]['max_deg'])<.011 for r in baseline_rows)
   assert 'DURATION_COMPLETED' in rp.read_text(),text
  if kind!='preview' and kind!='missing_neutral':
   diagpath=max((folder/'logs').glob('*_diagnostic.json'),key=lambda p:p.stat().st_mtime)

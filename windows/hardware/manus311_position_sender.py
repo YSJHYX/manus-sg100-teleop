@@ -174,7 +174,7 @@ class SkeletonCollector:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--sdk-root', type=Path, default=DEFAULT_SDK)
+    parser.add_argument('--sdk-root', type=Path, default=DEFAULT_SDK, required=DEFAULT_SDK is None)
     parser.add_argument('--glove-id', type=int, default=DEFAULT_GLOVE_ID)
     parser.add_argument('--target-ip')
     parser.add_argument('--wsl-distro')
