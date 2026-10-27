@@ -1,0 +1,1056 @@
+{
+  "date": "2026-10-27",
+  "source_archives": {
+    "sg100_windows_current.zip": "12dfe652df6da43e5620507154659f4dd405f7742d03f48348a51626eddd58b3",
+    "sg100_wsl_current.tar.gz": "c449def7a79936b1e667ee04d4ddcdc049ff0d832864817d634bdc91ea05242c"
+  },
+  "scope": "Runtime files matched byte-for-byte; generated scenes, logs, historical scripts, SDK DLLs and packaging docs excluded. Continuous source takes precedence over old timed source.",
+  "files": [
+    {
+      "source": "wsl/check_sg100_collision.py",
+      "repository_path": "wsl/sg100_mujoco/check_sg100_collision.py",
+      "sha256": "dfac4a715e8a47d5254b33589629682075a67a8ff58c2f9da136c5fbb95d9d5e"
+    },
+    {
+      "source": "wsl/check_sg100_hands.py",
+      "repository_path": "wsl/sg100_mujoco/check_sg100_hands.py",
+      "sha256": "f486456cdb66e8bec2071242c566b5545ecf12b20f8db492e0634bcbe5f4b916"
+    },
+    {
+      "source": "wsl/check_sg100_thumb_palm.py",
+      "repository_path": "wsl/sg100_mujoco/check_sg100_thumb_palm.py",
+      "sha256": "0346ce07d09daf69498f4ddd2f1f11600d1a57fc88ac85815894ede614549a7e"
+    },
+    {
+      "source": "wsl/check_timing_fix.py",
+      "repository_path": "wsl/sg100_mujoco/check_timing_fix.py",
+      "sha256": "3f4b1f5a964447c7c075c5cd010567407bf8b849c8ed34c717d484ba3878bca6"
+    },
+    {
+      "source": "wsl/check_visual_lite.py",
+      "repository_path": "wsl/sg100_mujoco/check_visual_lite.py",
+      "sha256": "4754bbe5e87961df889baeebb273a17156ce6e251e2017a8c5662c175c83ce50"
+    },
+    {
+      "source": "wsl/import_sg100.py",
+      "repository_path": "wsl/sg100_mujoco/import_sg100.py",
+      "sha256": "e8d180be07b894d197a82f38a3d707bfeccb5fb8cb7c90a02896e0fbd3270d7e"
+    },
+    {
+      "source": "wsl/live_manus_sg100_direct.py",
+      "repository_path": "wsl/sg100_mujoco/live_manus_sg100_direct.py",
+      "sha256": "83660c45e3b13e490fbc53d9c6a5a3daf9b8a637a263811c6082b3d40b573814"
+    },
+    {
+      "source": "wsl/live_manus_sg100_hands.py",
+      "repository_path": "wsl/sg100_mujoco/live_manus_sg100_hands.py",
+      "sha256": "363dabf1dadd6cb484299dfe3535cf688a3b8e13a1587c12eb8e97c5d529206e"
+    },
+    {
+      "source": "wsl/live_manus_sg100_thumb_ik.py",
+      "repository_path": "wsl/sg100_mujoco/live_manus_sg100_thumb_ik.py",
+      "sha256": "6b3fb70bcfe824cd207a169e4f4ca95a5c243af75f7d09a4b40d7b1d5ae2b0d7"
+    },
+    {
+      "source": "wsl/manus_sg100_direct_map.json",
+      "repository_path": "wsl/sg100_mujoco/manus_sg100_direct_map.json",
+      "sha256": "51cdc31634ac8a8a441340d3a0aad86fdf5dafa3f6fd23c606d1946b1a33052c"
+    },
+    {
+      "source": "wsl/manus_skeleton_wire.py",
+      "repository_path": "wsl/sg100_mujoco/manus_skeleton_wire.py",
+      "sha256": "58b97c53d3ff8b440c78d6f4b4348c4f276452b417c4c877b798c8659d1f94ce"
+    },
+    {
+      "source": "wsl/meshes/base_link.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/base_link.STL",
+      "sha256": "9f2a3c27853d015f4493f1e34fc099efd7a8a8afa7de3d397490ea01480f9ca2"
+    },
+    {
+      "source": "wsl/meshes/index_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/index_link1.STL",
+      "sha256": "d3c684b17f80136eb845d7d46e6f7d19ad090de10b6ea8b135a5aa5ae1789884"
+    },
+    {
+      "source": "wsl/meshes/index_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/index_link2.STL",
+      "sha256": "16be4e75b9ae853eece073cf781c4f8eddaa02f37ea2ec3d1fbf995f1f91a4b1"
+    },
+    {
+      "source": "wsl/meshes/index_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/index_link3.STL",
+      "sha256": "ad5c0922f21fe479c8c7f0ae5ebf6c394a3155d52a020a566c527f2600c1a708"
+    },
+    {
+      "source": "wsl/meshes/little_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/little_link1.STL",
+      "sha256": "caffc871c57c8b67350b49ced9293289fdba542a27b8c4d193e2b6d62aa78a8e"
+    },
+    {
+      "source": "wsl/meshes/little_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/little_link2.STL",
+      "sha256": "1247ac8cda0eec696ad8c9e183e95b466ca6e3e718b23c84e90a034e8a865621"
+    },
+    {
+      "source": "wsl/meshes/little_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/little_link3.STL",
+      "sha256": "1eef9c922eff6e35603defe8c51acf2badef33e15be9857986f6f49d92014435"
+    },
+    {
+      "source": "wsl/meshes/middle_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/middle_link1.STL",
+      "sha256": "100385e8b28977263b3854a0d2cf98569b5894571283d6928a1291a6a146131f"
+    },
+    {
+      "source": "wsl/meshes/middle_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/middle_link2.STL",
+      "sha256": "72e3d3c3da2f296bf2c1015a91bed752af237230da3b09dd3f67b4810df2c10c"
+    },
+    {
+      "source": "wsl/meshes/thumb_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/thumb_link1.STL",
+      "sha256": "af9f97e4882f1fd634fc5202cb86817a07fac3c3a790a7c9a96b80d640e95535"
+    },
+    {
+      "source": "wsl/meshes/thumb_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/thumb_link2.STL",
+      "sha256": "55673eef4bf43059bea65173424416dafebc705284a2937c9cdc9629365824b6"
+    },
+    {
+      "source": "wsl/meshes/thumb_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/meshes/thumb_link3.STL",
+      "sha256": "e72879c2587098aba3b2bb6437a5cc1b2be92ef65d1a56b4245699c604ff16b1"
+    },
+    {
+      "source": "wsl/render_sg100_recording.py",
+      "repository_path": "wsl/sg100_mujoco/render_sg100_recording.py",
+      "sha256": "7fb972274a0354e42920dd9540f8959e4c8531b49634da60c351be6aefe00272"
+    },
+    {
+      "source": "wsl/report_timing.py",
+      "repository_path": "wsl/sg100_mujoco/report_timing.py",
+      "sha256": "8c2d03c67335162da95003b9d7196f1e6bfd158999e508077c90045ec8a9c9a0"
+    },
+    {
+      "source": "wsl/scene.xml",
+      "repository_path": "wsl/sg100_mujoco/scene.xml",
+      "sha256": "b44006b5f1bba123cf05567b7b5a61c37d8e230329c89a656d3faa40c7d43495"
+    },
+    {
+      "source": "wsl/scene_contact.xml",
+      "repository_path": "wsl/sg100_mujoco/scene_contact.xml",
+      "sha256": "b54b02dc635f918441318f500aa07b498d1495ced68cfa5f90d51f9b8f1606f0"
+    },
+    {
+      "source": "wsl/sg100_collision_guard.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_collision_guard.py",
+      "sha256": "c10769d52cfda7e2efb9b1583c930454a02910ccfef62069251cd34ed48f85c2"
+    },
+    {
+      "source": "wsl/sg100_degree_monitor.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_degree_monitor.py",
+      "sha256": "ab0dfb53d42258bf6f79e6a658e7ca3b0b4091cd880f8b163efb125049fdf3d1"
+    },
+    {
+      "source": "wsl/sg100_hands/control_left.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/control_left.xml",
+      "sha256": "7ad59357557f6dcfa1adc90141ae6fb39404fea2011f29f344e4f93a75843989"
+    },
+    {
+      "source": "wsl/sg100_hands/control_right.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/control_right.xml",
+      "sha256": "89a3077dca9f15bf7fcdb7cfb491d01595f271037d7259f3420cd4b96ebe5f11"
+    },
+    {
+      "source": "wsl/sg100_hands/generated.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/generated.json",
+      "sha256": "2076a19649b53ce94654ad91a0f4a2d6fa37024249b2aada2296587c93c460b5"
+    },
+    {
+      "source": "wsl/sg100_hands/right/RIGHT_MODEL_NOTES.md",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/RIGHT_MODEL_NOTES.md",
+      "sha256": "aff3c050a97e6828f599c80cfd28374ee76a6ee194176ba0fb1048281e60c231"
+    },
+    {
+      "source": "wsl/sg100_hands/right/angle_map.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/angle_map.json",
+      "sha256": "c5975897f6267be9606feb1985dd0464f82d8c5b2528c3abd6b42068b366aa09"
+    },
+    {
+      "source": "wsl/sg100_hands/right/hand.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/hand.xml",
+      "sha256": "52307e2f7103eb84823b2d4ccafac221f3caba745a9336847b521ef8f3cf8108"
+    },
+    {
+      "source": "wsl/sg100_hands/right/ik.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/ik.json",
+      "sha256": "b649db5d2d0ef22694d48dfe596886f7827d5b61d0beb9a2a04478927bf9ab83"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/base_link.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/base_link.STL",
+      "sha256": "edfca2413a3a415e634dc35b7d08ee41f45d213c6aa85464e559b29bbc8e5e2f"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/index_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/index_link1.STL",
+      "sha256": "07895e2b1a5a350f5cb970c16ea8f0a32eadf44018f389e03a692bb0f79fadeb"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/index_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/index_link2.STL",
+      "sha256": "96c69e14e7613681bbb5b091486000c416ff1429fc15fa5aa3e8744b76063fe0"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/index_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/index_link3.STL",
+      "sha256": "84fb52980ae5c481ba8998e2e7be7238990ff3df80de4a2b8640d8d9c52a8d12"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/little_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/little_link1.STL",
+      "sha256": "dbbad60988f3fd355bb77f4ec1b5c622bc4d5a35d0661881877010de9c786335"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/little_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/little_link2.STL",
+      "sha256": "781424511bdcc8295dc8e920e42ac5f264bdb591996d83df6c0fd031bf427f00"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/little_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/little_link3.STL",
+      "sha256": "a2ec0388dbca6b03880fecf4211740465361327791511623bae5c8f535c307bf"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/middle_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/middle_link1.STL",
+      "sha256": "4d7b3594c169129cf35605e0f88bc4324b0486790c959c8b1b36076a4e13f3f5"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/middle_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/middle_link2.STL",
+      "sha256": "598f0660ff6732de607d7b744d4abe83a4a8012f03c0d4ea053b42857bee2e19"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/thumb_link1.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/thumb_link1.STL",
+      "sha256": "8401db55ad1f2cd1ecf21c61574419ef034b813d7bfd0e8b0e6ff3dcbb22b6aa"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/thumb_link2.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/thumb_link2.STL",
+      "sha256": "bd4707ebe2200a3bc7b967d0a034e37255439555693f8ac8463562942647baad"
+    },
+    {
+      "source": "wsl/sg100_hands/right/meshes/thumb_link3.STL",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/meshes/thumb_link3.STL",
+      "sha256": "a1a4f3db6f769a5e68311720a838268961128d8f61f0d77c61a396573d7014a2"
+    },
+    {
+      "source": "wsl/sg100_hands/right/original_right.urdf",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/original_right.urdf",
+      "sha256": "afc199dc98deea2c855ab6bc80c9c5ac8940d572b720cf3552b81d172258d714"
+    },
+    {
+      "source": "wsl/sg100_hands/right/palm_table_notes.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/palm_table_notes.json",
+      "sha256": "9015ddfafcb1774a90ef95331f433ba2ae92dc9f9fdbe80468c4fcf6e7885ce6"
+    },
+    {
+      "source": "wsl/sg100_hands/right/sg100_thumb_palm_collision.npz",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/sg100_thumb_palm_collision.npz",
+      "sha256": "c5ea7a970160c4e1ab7b9aa8367f337fc1b43242930a256aed71180a34370bd0"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/base_link_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/base_link_darkmetal.obj",
+      "sha256": "cacb958392adf223c2b070607413d65e82b255ce6b768ed610266da7139628ac"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/base_link_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/base_link_motor.obj",
+      "sha256": "ac949b08ad9e81730e1e31681681172e92143ac9e6db6ea34a3df015f7beb38c"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/base_link_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/base_link_rubber.obj",
+      "sha256": "2dbc55713e97857273658c02454e34d55d34e0b2be513ca654bd041c9de096bc"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/base_link_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/base_link_silver.obj",
+      "sha256": "73526126c8cb33b43af66533a451eb25195d9e554fb23f41ce900cf7aec9e8b3"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link1_motor.obj",
+      "sha256": "a2ac7a9f50cbe847dd1815866cecb29c208d0ef611d80e392ad30ed0d847c744"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link1_silver.obj",
+      "sha256": "041b7342cb8324575a6244745a961715667fcf4dca4328944260d7ef687132ea"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link2_darkmetal.obj",
+      "sha256": "0398d8c8916dc96eaee088d9b3030f30bc5a079e83a8a6c0bd0d2e1c82b9ec58"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link2_motor.obj",
+      "sha256": "7162867bd1a42928f077e8f2fc9de57bc5c2555263049761c4443e7b4a4659f2"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link2_rubber.obj",
+      "sha256": "9aed9e47be72cb674c9ac59051644f17b259ff16f60dea428dae48f7d602a119"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link2_silver.obj",
+      "sha256": "9b83d0d38a29fbc3bffe90aab472ce8cb3b7be178943018812c287019a8da4d3"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link3_darkmetal.obj",
+      "sha256": "815dc961118ee1dc48fb3a2e73b72c72ce9758e37695adc540a9b66160b79eeb"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link3_rubber.obj",
+      "sha256": "3d74d9caa966c854cc9ffe9952c5a2bf2c892fa9e337bd54e284c814cdea4d71"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/index_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/index_link3_silver.obj",
+      "sha256": "b6082f716a88283bd8cdaa3f233f07848cc2af0b09db226dd1b6b0272db1b0e0"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link1_motor.obj",
+      "sha256": "9f4dc1f8a21116a1e476f34ea94961f53b24373cda4a1f3cfa06b18bbae36e3d"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link1_silver.obj",
+      "sha256": "a7ff91759ec5b883e0e03caeeba23f3b23063d61c81c30d28cf3328bd33ec425"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link2_darkmetal.obj",
+      "sha256": "0398d8c8916dc96eaee088d9b3030f30bc5a079e83a8a6c0bd0d2e1c82b9ec58"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link2_motor.obj",
+      "sha256": "7162867bd1a42928f077e8f2fc9de57bc5c2555263049761c4443e7b4a4659f2"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link2_rubber.obj",
+      "sha256": "9aed9e47be72cb674c9ac59051644f17b259ff16f60dea428dae48f7d602a119"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link2_silver.obj",
+      "sha256": "9b83d0d38a29fbc3bffe90aab472ce8cb3b7be178943018812c287019a8da4d3"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link3_darkmetal.obj",
+      "sha256": "76019233cd712ee1ace715a0658917998d3e4530bc6402e10b4e2f8a61557256"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link3_rubber.obj",
+      "sha256": "3d74d9caa966c854cc9ffe9952c5a2bf2c892fa9e337bd54e284c814cdea4d71"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/little_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/little_link3_silver.obj",
+      "sha256": "ba73c0bbf54a5cf503d1153e3caa706cc743b57e797649cceac5ddd2020e1b54"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link1_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link1_darkmetal.obj",
+      "sha256": "c0f6c7cc3a056de23288c7dd188a11b3e8f98fc486705593a0bb5e5b609bdbe9"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link1_motor.obj",
+      "sha256": "7162867bd1a42928f077e8f2fc9de57bc5c2555263049761c4443e7b4a4659f2"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link1_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link1_rubber.obj",
+      "sha256": "9aed9e47be72cb674c9ac59051644f17b259ff16f60dea428dae48f7d602a119"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link1_silver.obj",
+      "sha256": "752666a4a5ba3477276e3ac7edc8cee2221ed95c2cbe98b45d79fe5aa5e1f290"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link2_darkmetal.obj",
+      "sha256": "815dc961118ee1dc48fb3a2e73b72c72ce9758e37695adc540a9b66160b79eeb"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link2_rubber.obj",
+      "sha256": "3d74d9caa966c854cc9ffe9952c5a2bf2c892fa9e337bd54e284c814cdea4d71"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/middle_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/middle_link2_silver.obj",
+      "sha256": "1078c8752f326f6c0750da631d34e1d1d9e91b01af61cf9cee76fe113d652d0b"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link1_motor.obj",
+      "sha256": "0d4eb0b8294fbad77fd58c36ad6e38fc45cd30310139bc6b1279d1b91abed0a8"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link1_silver.obj",
+      "sha256": "42786acd17cc4b8731da4335d630493b570a52feba19268ccc435f1e2aae58ff"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link2_darkmetal.obj",
+      "sha256": "6121e4a945bfaf90454a4bbb046d1623ea018c0f20847bb14aa41e9da4d5b23c"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link2_motor.obj",
+      "sha256": "4c1732bfc0fdd1153668411b3fa135391e367b288e16ea77b2d52b324747c7af"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link2_rubber.obj",
+      "sha256": "08c728be0baf76d62af3b95cdf8470578321bf7e41f6eb7f5b7d871b1c4e1c56"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link2_silver.obj",
+      "sha256": "a71372164d5fbce3a834700bf2553a529f21f77ffb5c41bc9eb8f90ba04d1509"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link3_darkmetal.obj",
+      "sha256": "7b40bb3498afddc270bb959cc09f916892cc8a623f6bc4a5695e87c3fec58ce2"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link3_rubber.obj",
+      "sha256": "6babb72c25939f6da38423a3d45ecbaf1333354acf3fc9bd4676787959f975d8"
+    },
+    {
+      "source": "wsl/sg100_hands/right/visuals/thumb_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/right/visuals/thumb_link3_silver.obj",
+      "sha256": "1174179a902e8e0e6cb7ba7bc23094717d3bfe18edd5b56214b3b219aac0b23a"
+    },
+    {
+      "source": "wsl/sg100_hands/scene_both.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/scene_both.xml",
+      "sha256": "a7fe7e09cca3c52d9605af9a2ade86a3d3dc1d2f7260ef51ce634b7108237ef1"
+    },
+    {
+      "source": "wsl/sg100_hands/scene_left.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/scene_left.xml",
+      "sha256": "5faafc51d4cbf03f386f595ee42a15383c26662adff656d01b6b1e4002a4eccc"
+    },
+    {
+      "source": "wsl/sg100_hands/scene_right.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands/scene_right.xml",
+      "sha256": "28e2493055dde6f7c02489fe48fbe74a13c8f93ada0f8f8e2052405289601062"
+    },
+    {
+      "source": "wsl/sg100_hands_core.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands_core.py",
+      "sha256": "25a3c891cd1dec6fd599fd69cc9cb3bd87d6d864897a71446e4232dc71a6925b"
+    },
+    {
+      "source": "wsl/sg100_hands_models.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_hands_models.py",
+      "sha256": "b859814a631b7e2439a1688cff463873ef0ad254496ee8d4199a9700eb5d0566"
+    },
+    {
+      "source": "wsl/sg100_ik_diagnostics.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_ik_diagnostics.py",
+      "sha256": "ea93129f9bdccc378449f04a5a939f2808d052af801696b9a0a7c7816fa89670"
+    },
+    {
+      "source": "wsl/sg100_left.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_left.xml",
+      "sha256": "192f846ac14e76a35ef463ed3584dfb4ef32fab7e2b02a5ce5ca731f4475ab7e"
+    },
+    {
+      "source": "wsl/sg100_left_contact.xml",
+      "repository_path": "wsl/sg100_mujoco/sg100_left_contact.xml",
+      "sha256": "8a63ff13277d70d575f6e6f1ee8a88e5b41ae509334aa5f4f5a265ac43edd8aa"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/base_link_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/base_link_darkmetal.obj",
+      "sha256": "a14b5a71c087c9bb34d5bd05b9f74f1a78e6827f8a3c494efab3323d97a1c4e4"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/base_link_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/base_link_motor.obj",
+      "sha256": "113cbf03e79c2ec8fb095e0472394fcceee981a61edc0035f0e7bc8f455995f0"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/base_link_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/base_link_rubber.obj",
+      "sha256": "556a7f6ed0a9fb535ec561b030d317a8044859c19f0df3dd798c119d1a12f955"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/base_link_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/base_link_silver.obj",
+      "sha256": "93baa2bfe46acb7044b8a90c59b6966abcd3cc2fcfd53b8b07d7ecd3a20eebc2"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link1_motor.obj",
+      "sha256": "38ec0d7a62b9efeb71f55557da0d9857e1400fb866bcf3bd68b4ad57fe77b151"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link1_silver.obj",
+      "sha256": "a5a227f736903896009ef44c259e6fff0b9ce6be5b1048d772edf8e5eacda33b"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link2_darkmetal.obj",
+      "sha256": "7b9668b967e409cab44a3229b27778a59c8435e7ec4f0d922ea19ae55a756b6f"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link2_motor.obj",
+      "sha256": "bef9e96712f9131a647dc7c4a247fa8565a88075a4789b553d38c233d727e691"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link2_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link2_silver.obj",
+      "sha256": "c55a6608c972f6c1f3ad84d83ef48e15354f797ad84df9d7f97af91d7430f112"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link3_darkmetal.obj",
+      "sha256": "4678a485b1d1e87db77a87c1b3f111e4ee6f1cc7b9c40aa664cd3180761366f0"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link3_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/index_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/index_link3_silver.obj",
+      "sha256": "b093324aaa8bbbeae2ef19c6fd2282690fe2614a4bd1628de9301291a2a4d208"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link1_motor.obj",
+      "sha256": "9bd44dab31a84f100e1ad1b3963efbe3641e86ced8f7ee1f6d5fab8c852c7b9d"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link1_silver.obj",
+      "sha256": "96db78be813ce8ea171e440a0d88ce81fdfbb721ca111ecfb3516a477f376361"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link2_darkmetal.obj",
+      "sha256": "7b9668b967e409cab44a3229b27778a59c8435e7ec4f0d922ea19ae55a756b6f"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link2_motor.obj",
+      "sha256": "bef9e96712f9131a647dc7c4a247fa8565a88075a4789b553d38c233d727e691"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link2_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link2_silver.obj",
+      "sha256": "2e4c67be0e677458550da099e8fbb566c3d6317c8dbfd3bbadc74b2613ad6659"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link3_darkmetal.obj",
+      "sha256": "4678a485b1d1e87db77a87c1b3f111e4ee6f1cc7b9c40aa664cd3180761366f0"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link3_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/little_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/little_link3_silver.obj",
+      "sha256": "3ee5d55b41879ea59cde1efef297144651e3c6e1d237163fec8a9cb6b92ca5a3"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link1_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link1_darkmetal.obj",
+      "sha256": "7b9668b967e409cab44a3229b27778a59c8435e7ec4f0d922ea19ae55a756b6f"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link1_motor.obj",
+      "sha256": "bef9e96712f9131a647dc7c4a247fa8565a88075a4789b553d38c233d727e691"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link1_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link1_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link1_silver.obj",
+      "sha256": "6617814e9e92ec750071623d01785cd7f2169394e4c841d72eaf3990e1dae882"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link2_darkmetal.obj",
+      "sha256": "4678a485b1d1e87db77a87c1b3f111e4ee6f1cc7b9c40aa664cd3180761366f0"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link2_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/middle_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/middle_link2_silver.obj",
+      "sha256": "8d2098ddb3aac2d5f401e749a1a6858094d2f13c1cce08c90d09f841e59e57bd"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link1_motor.obj",
+      "sha256": "8e17a9af6664fa5b4309a3684bcc411a415dc7101144894c4a46a073b388031d"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link1_silver.obj",
+      "sha256": "259b4eadad478ba1fd3f5f5daec15519fe5c680f74ef8549820696a167b637ac"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link2_darkmetal.obj",
+      "sha256": "251fd39f4594183069bcad202a932e75f6a4edb69b425ffc1b3b9011621a7cff"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link2_motor.obj",
+      "sha256": "272aa5845061fcda3d3a1333730777ab295e252ab0bc23c8a08ae02890172de7"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link2_rubber.obj",
+      "sha256": "bee11dc3e59a5f49de2763cbba16c0ea6bedf8feddd4527b6d97c1b4b7f8167f"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link2_silver.obj",
+      "sha256": "0a0a9c018ed66704cf60467322d44444ce81f13bc98c4df8d573d59c5f1aa8ab"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link3_darkmetal.obj",
+      "sha256": "74b0627d5016e161a2495c84813414ddc97a612ab13ab0014254856da92d271b"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link3_rubber.obj",
+      "sha256": "82ef671c271715d2113b66b788def5a8792c125c4d2185bcf898589888971aac"
+    },
+    {
+      "source": "wsl/sg100_photo_visuals/thumb_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_photo_visuals/thumb_link3_silver.obj",
+      "sha256": "6e22e0f1727c78a9f2fc312b69d592c21a0a6a550b499346d08345682939a18f"
+    },
+    {
+      "source": "wsl/sg100_state_recorder.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_state_recorder.py",
+      "sha256": "249374e01855cb5d1a71636275d2866b5291ffc96c49e2bd604ed9ff0b8ef7d4"
+    },
+    {
+      "source": "wsl/sg100_thumb_ik.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_thumb_ik.json",
+      "sha256": "cc2872d81e4a81a66c4d46f2b86c8039d578ad50020a772fd017f3ec6547af21"
+    },
+    {
+      "source": "wsl/sg100_thumb_ik.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_thumb_ik.py",
+      "sha256": "41ee9388d9ce263c373f3bafd223a33f73775f42464545fe87511142930a3842"
+    },
+    {
+      "source": "wsl/sg100_thumb_ik_dashboard.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_thumb_ik_dashboard.py",
+      "sha256": "dcc6d2505f2d984e26568eb27abbf9cff81a9058dd2a28826f22513ac3299167"
+    },
+    {
+      "source": "wsl/sg100_thumb_palm_collision.npz",
+      "repository_path": "wsl/sg100_mujoco/sg100_thumb_palm_collision.npz",
+      "sha256": "a2b388852b2801dd50c1a371f2ff2d9675929ed40810457b72a005078e05ad86"
+    },
+    {
+      "source": "wsl/sg100_thumb_palm_guard.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_thumb_palm_guard.py",
+      "sha256": "ec034bb5ad11e9e0578caeb13de28e2ed5a39b17c7bac6d84f34f1f327921ba7"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/base_link_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/base_link_darkmetal.obj",
+      "sha256": "2512efd96feb786b953c7deef687b7f161b47121e95c090585397952c2d9a902"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/base_link_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/base_link_motor.obj",
+      "sha256": "eb553dc669dd0196cb8d5ea0a08a2e83463416af1131eeb2cedb89397f9d11f7"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/base_link_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/base_link_rubber.obj",
+      "sha256": "556a7f6ed0a9fb535ec561b030d317a8044859c19f0df3dd798c119d1a12f955"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/base_link_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/base_link_silver.obj",
+      "sha256": "2403176e7291cd796a63940f2df7b2e7bf7063d52e0f47537441a1630e96db39"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link1_motor.obj",
+      "sha256": "56b7cd5bc9b8861a143b10e5c7582ff3bb8ab1807533f7ca801eefc702c189f0"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link1_silver.obj",
+      "sha256": "66b3ebb91bc04745146b3f2b4a663a6b9235392cab20ac34afba9f11297e4114"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link2_darkmetal.obj",
+      "sha256": "bf81b9add2c84b0211388aedff3e56b0e82a9272521b37808a1d79c118f58978"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link2_motor.obj",
+      "sha256": "b83f35e7ef2faecfbb0b92e4fc83b362165fdad4bab81fff55cac2bac03fb458"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link2_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link2_silver.obj",
+      "sha256": "dc0de5f648c9668fdc7c2d606f283e64806bd5c2d142878fc2dc28fd015c4435"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link3_darkmetal.obj",
+      "sha256": "06ce429eb9c1640a887692f34e90c872011c8b0235d920d0f31b0c1f4d375dd4"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link3_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/index_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/index_link3_silver.obj",
+      "sha256": "31041a1491e9197d599d4dbed648bb932fe78c6328bc584c0ad9cc779ae4b91c"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link1_motor.obj",
+      "sha256": "559d98a68318e83243401f41082bbb4e2296261c1979bdb7921e6053cb310095"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link1_silver.obj",
+      "sha256": "e8b6b5cd00986c668909797fdee19e982e2958a021eb1d70b4e14adfe8a0f47b"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link2_darkmetal.obj",
+      "sha256": "bf81b9add2c84b0211388aedff3e56b0e82a9272521b37808a1d79c118f58978"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link2_motor.obj",
+      "sha256": "b83f35e7ef2faecfbb0b92e4fc83b362165fdad4bab81fff55cac2bac03fb458"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link2_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link2_silver.obj",
+      "sha256": "57755547f1a56f6b786bb43725420c088ef4bbf041c3ef353858d7d9b9472a48"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link3_darkmetal.obj",
+      "sha256": "06ce429eb9c1640a887692f34e90c872011c8b0235d920d0f31b0c1f4d375dd4"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link3_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/little_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/little_link3_silver.obj",
+      "sha256": "3ba2ec0743be898e5cb2cbfb6138b4b57e33cfedd9046c7a6f01fbe971e64bea"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/manifest.json",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/manifest.json",
+      "sha256": "e57977179672b31db652bd36f2810b391d3e882dea68debadf3bdf8d0269f466"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link1_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link1_darkmetal.obj",
+      "sha256": "bf81b9add2c84b0211388aedff3e56b0e82a9272521b37808a1d79c118f58978"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link1_motor.obj",
+      "sha256": "b83f35e7ef2faecfbb0b92e4fc83b362165fdad4bab81fff55cac2bac03fb458"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link1_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link1_rubber.obj",
+      "sha256": "e19580e96b94e684f80e2dfa804609d12c0b408544107d123d44465181c87562"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link1_silver.obj",
+      "sha256": "cb9effc2c101f3d093cb10d0ea4bc252f2059116dcf9159b8579a9a601532755"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link2_darkmetal.obj",
+      "sha256": "06ce429eb9c1640a887692f34e90c872011c8b0235d920d0f31b0c1f4d375dd4"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link2_rubber.obj",
+      "sha256": "870800451ee1fc20995c702e1e0af8bdfe6f17f5bc991a817b7f0188a967bf54"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/middle_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/middle_link2_silver.obj",
+      "sha256": "b4ffd02e3bda987b8bb863499971fc9b03e6c66f6e7846b419c151894fab2918"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link1_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link1_motor.obj",
+      "sha256": "abf41f6afe7ebecf4d9d6f3db85f882accd5b028f2a703427e2b08ec008146c1"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link1_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link1_silver.obj",
+      "sha256": "19dd6b14be26ef8998eb2bbd4dcb83f2b045368313ea6d8eb590e2f43b04c166"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link2_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link2_darkmetal.obj",
+      "sha256": "d97ed1b9570d35ea5c4c54ea62092380969e828b64c7f504e0686d55d1460161"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link2_motor.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link2_motor.obj",
+      "sha256": "144360e817a8aa3b38268ed2b9fc222e3878ba09aaacd7834af0d44dd8d5cbf7"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link2_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link2_rubber.obj",
+      "sha256": "bee11dc3e59a5f49de2763cbba16c0ea6bedf8feddd4527b6d97c1b4b7f8167f"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link2_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link2_silver.obj",
+      "sha256": "43e97436829a9cc940e1b336f88dea08c9fc30d1b667c63384a52bf1389ec711"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link3_darkmetal.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link3_darkmetal.obj",
+      "sha256": "f1f07f7b81f46a60173130c81e7ac1ef68331e0ca7e3b37667fbd73ac7fda06e"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link3_rubber.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link3_rubber.obj",
+      "sha256": "82ef671c271715d2113b66b788def5a8792c125c4d2185bcf898589888971aac"
+    },
+    {
+      "source": "wsl/sg100_visual_lite/thumb_link3_silver.obj",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lite/thumb_link3_silver.obj",
+      "sha256": "6c0c1528c2087fa2f6a156904fad2f684423e7fa252ea41086bf857ac0b992b9"
+    },
+    {
+      "source": "wsl/sg100_visual_lod.py",
+      "repository_path": "wsl/sg100_mujoco/sg100_visual_lod.py",
+      "sha256": "56f466501e9bf67222db22b9b74747e9e6c6031cac2e06a9f2f3db3bf1d0eabe"
+    },
+    {
+      "source": "wsl/source/SG100V3.0_L_URDF_3D.urdf",
+      "repository_path": "wsl/sg100_mujoco/source/SG100V3.0_L_URDF_3D.urdf",
+      "sha256": "4b7276c3938f833b12863b5f183e950f0b7032d68f9365e8d60eaf71bcf036a4"
+    },
+    {
+      "source": "wsl/view_sg100.py",
+      "repository_path": "wsl/sg100_mujoco/view_sg100.py",
+      "sha256": "8e63f982fbd170affb4eeb9e4cef731eb507f0ff2db0fc54856e7fd4bb5e4f37"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/bin/sg100_right_continuous.exe",
+      "repository_path": "windows/hardware/bin/sg100_right_continuous.exe",
+      "sha256": "b636b225b6db5bf70a3010e06dd900a48d8c72251c456ab2ab078c1bc3a39ab7"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/fixed_retarget_constrained.py",
+      "repository_path": "windows/hardware/fixed_retarget_constrained.py",
+      "sha256": "b9df83b23fcd7e525e01fb98b8cbb7060e46e43dff7df7f3477b417091243c1c"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/manus311_bridge_base.py",
+      "repository_path": "windows/hardware/manus311_bridge_base.py",
+      "sha256": "0aa7700f5406f6eddc20eff0f5af67d094daa36b3763c3c95d039842bb143ff0"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/manus311_hands_sender.py",
+      "repository_path": "windows/hardware/manus311_hands_sender.py",
+      "sha256": "3b9b3d39faa0b7c7b3b7e7fe62d35c631db4c8cb01112906725b788e0caddc34"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/manus311_position_sender.py",
+      "repository_path": "windows/hardware/manus311_position_sender.py",
+      "sha256": "d406230e37fda2b4a058b0ee7a48716b609bc06f116c91b6bd4227adffc18a7d"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/manus_constrained_sender.py",
+      "repository_path": "windows/hardware/manus_constrained_sender.py",
+      "sha256": "2f61ed6531706ae18d11ae3acefc385b3d34218b4fed2b8f67bafb8454c3f931"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/manus_skeleton_wire.py",
+      "repository_path": "windows/hardware/manus_skeleton_wire.py",
+      "sha256": "58b97c53d3ff8b440c78d6f4b4348c4f276452b417c4c877b798c8659d1f94ce"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/model/right_native.json",
+      "repository_path": "windows/hardware/model/right_native.json",
+      "sha256": "b5874dc65306e5a85eef4a008eff249cde00204687d11d3cef16351a0620a72f"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/report_constrained.py",
+      "repository_path": "windows/hardware/report_constrained.py",
+      "sha256": "f20517690120d509a750d84ce66352db80007a0c9b816c075bf30d97e96d6b11"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/requirements.txt",
+      "repository_path": "windows/hardware/requirements.txt",
+      "sha256": "2872240ad39db3fa61ea202cac35a5579c482437efa38edec506dbdc0f870942"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/right_hand_constrained.json",
+      "repository_path": "windows/hardware/right_hand_constrained.json",
+      "sha256": "30db1f057cf47c28ee0c69f80827a41acf6aeb5709ffe0f73d8db602e4096589"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/src/current_guard.h",
+      "repository_path": "windows/hardware/src/current_guard.h",
+      "sha256": "878ce242be935b34a6e09d542e0a06909f5487e0f45e1e639ba9149d4ceefc8c"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/src/feedback_diagnostics.h",
+      "repository_path": "windows/hardware/src/feedback_diagnostics.h",
+      "sha256": "96dd5501e3aa559e5e4331812bf6ca66fc5da4210897fcb41c38bd7787763b2b"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/src/test_policy.cpp",
+      "repository_path": "windows/hardware/src/test_policy.cpp",
+      "sha256": "14814113577aa3128bfa0e5e31bade926ef25d21a72887bcebf55c7c3ea5ef39"
+    },
+    {
+      "source": "windows/sg100_constrained_ik/test_report.py",
+      "repository_path": "windows/hardware/test_report.py",
+      "sha256": "52fbca682a799f8c1a54b0ebfe6a375814f2140f6b7e93619637fbfdb4463ba0"
+    },
+    {
+      "source": "windows/sg100_hands_trial/windows/manus311_bridge_base.py",
+      "repository_path": "windows/simulation/manus311_bridge_base.py",
+      "sha256": "0aa7700f5406f6eddc20eff0f5af67d094daa36b3763c3c95d039842bb143ff0"
+    },
+    {
+      "source": "windows/sg100_hands_trial/windows/manus311_hands_sender.py",
+      "repository_path": "windows/simulation/manus311_hands_sender.py",
+      "sha256": "3b9b3d39faa0b7c7b3b7e7fe62d35c631db4c8cb01112906725b788e0caddc34"
+    },
+    {
+      "source": "windows/sg100_hands_trial/windows/manus311_position_sender.py",
+      "repository_path": "windows/simulation/manus311_position_sender.py",
+      "sha256": "d406230e37fda2b4a058b0ee7a48716b609bc06f116c91b6bd4227adffc18a7d"
+    },
+    {
+      "source": "windows/sg100_hands_trial/windows/manus_skeleton_wire.py",
+      "repository_path": "windows/simulation/manus_skeleton_wire.py",
+      "sha256": "58b97c53d3ff8b440c78d6f4b4348c4f276452b417c4c877b798c8659d1f94ce"
+    },
+    {
+      "source": "windows/sg100_continuous/bin/sg100_right_continuous.exe",
+      "repository_path": "windows/hardware/bin/sg100_right_continuous.exe",
+      "sha256": "b636b225b6db5bf70a3010e06dd900a48d8c72251c456ab2ab078c1bc3a39ab7"
+    },
+    {
+      "source": "windows/sg100_continuous/fixed_retarget_constrained.py",
+      "repository_path": "windows/hardware/fixed_retarget_constrained.py",
+      "sha256": "b9df83b23fcd7e525e01fb98b8cbb7060e46e43dff7df7f3477b417091243c1c"
+    },
+    {
+      "source": "windows/sg100_continuous/right_hand_constrained.json",
+      "repository_path": "windows/hardware/right_hand_constrained.json",
+      "sha256": "30db1f057cf47c28ee0c69f80827a41acf6aeb5709ffe0f73d8db602e4096589"
+    },
+    {
+      "source": "windows/sg100_continuous/src/current_guard.h",
+      "repository_path": "windows/hardware/src/current_guard.h",
+      "sha256": "878ce242be935b34a6e09d542e0a06909f5487e0f45e1e639ba9149d4ceefc8c"
+    },
+    {
+      "source": "windows/sg100_continuous/src/feedback_diagnostics.h",
+      "repository_path": "windows/hardware/src/feedback_diagnostics.h",
+      "sha256": "96dd5501e3aa559e5e4331812bf6ca66fc5da4210897fcb41c38bd7787763b2b"
+    },
+    {
+      "source": "windows/sg100_continuous/src/sg100_right_ik.cpp",
+      "repository_path": "windows/hardware/src/sg100_right_ik.cpp",
+      "sha256": "97e65a54ef7cf2975e834c7eb259764d416ffdcd791587a478e4b4e66b97c350"
+    }
+  ],
+  "maintenance_changes": [
+    {
+      "path": "windows/hardware/test_constrained.py",
+      "reason": "Write generated timing report to logs/ instead of the package root; assertions and IK runtime unchanged."
+    }
+  ]
+}

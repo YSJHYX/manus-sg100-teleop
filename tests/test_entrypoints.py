@@ -1,5 +1,6 @@
 """No-device regression checks for command routing and install auditing."""
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -24,6 +25,14 @@ AUDIT = load('asset_audit', 'wsl/sg100_mujoco/check_install.py')
 
 
 class EntryPoints(unittest.TestCase):
+    def test_hardware_release_inventory_is_complete(self):
+        root=ROOT/'windows/hardware'
+        manifest=json.loads((root/'checksums.json').read_text())
+        self.assertNotIn('math_validation.json', manifest['files'])
+        for name, digest in manifest['files'].items():
+            with self.subTest(path=name):
+                self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(), digest)
+
     def plan(self, module, args):
         return module.plans(module.parser().parse_args(args))
 
@@ -42,6 +51,14 @@ class EntryPoints(unittest.TestCase):
         _, l = self.plan(WSL, ['sim', '--angle-port', '6105', '--skeleton-port', '6106'])[0]
         self.assertEqual(w[w.index('--port')+1], l[l.index('--skeleton-port')+1])
         self.assertEqual(w[w.index('--angle-port')+1], l[l.index('--angle-port')+1])
+
+    def test_visual_selection_for_each_hand(self):
+        for hand in ['left', 'right', 'both']:
+            for visual in ['original', 'lite']:
+                _, cmd = self.plan(WSL, ['sim', '--hand', hand, '--visual', visual])[0]
+                self.assertEqual(cmd[cmd.index('--visual')+1], visual)
+        _, cmd = self.plan(WSL, ['sim'])[0]
+        self.assertEqual(cmd[cmd.index('--visual')+1], 'original')
 
     def test_hardware_preview_and_continuous(self):
         _, cmd = self.plan(WIN, ['hardware', 'control', '--sdk-root', 'sdk'])[0]

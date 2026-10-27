@@ -10,6 +10,9 @@ python wsl/run.py check
 python wsl/run.py sim --hand left
 python wsl/run.py sim --hand right
 python wsl/run.py sim --hand both
+# 可选：左手或双手减面视觉，原始模型保留
+python wsl/run.py sim --hand left --visual lite
+python wsl/run.py sim --hand both --visual lite
 ```
 
 三个仿真命令按需选一个；共享默认 UDP 5005/5006，不能直接同时启动三个进程。双手使用 `--hand both`。

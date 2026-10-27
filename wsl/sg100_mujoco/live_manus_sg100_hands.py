@@ -74,6 +74,7 @@ class Hand:
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--hand','--hands',choices=['left','right','both'])
+    p.add_argument('--visual',choices=['original','lite'],default='original',help='Left visual mesh selection; right and physics unchanged')
     p.add_argument('--left-id',type=int);p.add_argument('--right-id',type=int)
     p.add_argument('--headless',action='store_true');p.add_argument('--no-web',action='store_true')
     p.add_argument('--host',default='0.0.0.0');p.add_argument('--angle-port',type=int,default=5005);p.add_argument('--skeleton-port',type=int,default=5006);p.add_argument('--web-port',type=int,default=8767)
@@ -85,8 +86,12 @@ def main():
         a.hand={'1':'left','2':'right','3':'both'}[choice]
     if a.angle_port==a.skeleton_port:p.error('UDP ports must differ')
     build(ROOT)
-    print('Loading',a.hand,'model...',flush=True)
-    model=mujoco.MjModel.from_xml_path(str(ROOT/'sg100_hands'/f'scene_{a.hand}.xml'));data=mujoco.MjData(model)
+    scene_path=ROOT/'sg100_hands'/f'scene_{a.hand}.xml'
+    if a.visual=='lite':
+        from sg100_visual_lod import lite_scene
+        scene_path=lite_scene(ROOT,a.hand)
+    print('Loading',a.hand,'model; visual=',a.visual,flush=True)
+    model=mujoco.MjModel.from_xml_path(str(scene_path));data=mujoco.MjData(model)
     sides=['left','right'] if a.hand=='both' else [a.hand]
     hands=[Hand(side,model,a.hand) for side in sides]
     for hand in hands:data.ctrl[hand.aids]=hand.command
@@ -99,7 +104,7 @@ def main():
             web=Dashboard(a.host,a.web_port);print(f'Hands dashboard: http://localhost:{web.server.server_port}/',flush=True)
         if a.record:
             recorder=StateRecorder(a.record,model,ROOT,{'mode':a.hand,'hands':{h.side:h.config for h in hands}}, {h.side:h.mapping for h in hands},a.record_hz)
-            recorder.meta['camera']=camera;recorder.meta['hand_modes']=sides;recorder.write_meta()
+            recorder.meta['camera']=camera;recorder.meta['hand_modes']=sides;recorder.meta['visual_lod']=a.visual;recorder.write_meta()
         if not a.headless:
             from mujoco import viewer as mjviewer
             viewer=mjviewer.launch_passive(model,data,key_callback=keys.append)
@@ -126,7 +131,7 @@ def main():
             if viewer:viewer.sync()
             now=time.monotonic()
             if now>=next_report:
-                snapshot={h.side:h.snapshot(data) for h in hands};snapshot.update(mode=a.hand,bad_packets=streams.bad,last_error=streams.last_error,wall_s=round(now-start,3),sim_s=round(data.time,3),physics_steps_per_wall_s=round(steps/max(now-start,1e-9),2),sim_time_clipped_s=round(clipped,4))
+                snapshot={h.side:h.snapshot(data) for h in hands};snapshot.update(mode=a.hand,visual_lod=a.visual,bad_packets=streams.bad,last_error=streams.last_error,wall_s=round(now-start,3),sim_s=round(data.time,3),physics_steps_per_wall_s=round(steps/max(now-start,1e-9),2),sim_time_clipped_s=round(clipped,4))
                 for hand in hands:
                     hz=(hand.total-old_totals[hand.side])/max(now-last_report,1e-9);old_totals[hand.side]=hand.total
                     snapshot[hand.side]['control_hz_1s']=round(hz,2)

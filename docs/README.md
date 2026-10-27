@@ -5,6 +5,7 @@
 当前安装与启动的唯一入口是 [Windows 仿真发送端](../windows/simulation/README.md)、[Windows 实物控制](../windows/hardware/README.md)、[WSL MuJoCo](../wsl/sg100_mujoco/README.md)。
 
 - [复现完整性与本次验证](REPRODUCIBILITY.md)
+- [2026-10-27本地版本同步与减面资源](LOCAL_SNAPSHOT_20261027.md)
 - [实物控制算法演进](SG100_right_hardware.md)
 - [映射语义与参考算法](SG100_MANUS_mapping_notes.md)
 - [根部防碰撞](README_root_fix.md)

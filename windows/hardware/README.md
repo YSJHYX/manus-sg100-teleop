@@ -84,7 +84,7 @@ python windows/run.py hardware report
 - `python test_report.py`：日志匹配、阶段过滤、模型哈希、精确FK误差与反馈trace排除。
 - `validation/constrained_sdk_22_cases.json`：基础约束版真实Linux SDK+伪串口/UDP的22项测试。
 - `validation/continuous_sdk_4_cases.json`：持续版默认超过60秒后手动停止、显式0手动停止、断流停止、正数定时结束四项定向回归。
-- 用户反馈约束IK版效果良好；持续版完成交叉编译与模拟测试，尚无用户实机反馈。合成目标误差不代表实物精度。
+- 用户反馈约束IK版效果良好；2026-10-27上传的持续版EXE与仓库逐字节一致，用户30秒实物测试正常结束并确认11关节STOP。这不是无限时长或全部姿态的实机验证。合成目标误差不代表实物精度。
 
 以下为开发者构建/集成测试；先进入 `windows/hardware` 目录，使用厂商SDK。日常Windows使用无需编译：
 

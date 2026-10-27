@@ -17,6 +17,8 @@ def parser():
     sub = p.add_subparsers(dest='action', required=True)
     sim = sub.add_parser('sim')
     sim.add_argument('--hand', choices=['left', 'right', 'both'], default='left')
+    sim.add_argument('--visual', choices=['original', 'lite'], default='original',
+                     help='Optional reduced left visual meshes; right/physics unchanged')
     sim.add_argument('--headless', action='store_true')
     sim.add_argument('--no-web', action='store_true')
     sim.add_argument('--host', default='0.0.0.0')
@@ -48,7 +50,7 @@ def plans(a):
         if a.seconds < 0 or a.record_hz <= 0:
             raise ValueError('Use seconds >= 0 and record-hz > 0')
         cmd = [sys.executable, '-u', str(ROOT/'live_manus_sg100_hands.py')]
-        keys = ['hand', 'host', 'angle_port', 'skeleton_port', 'web_port', 'left_id',
+        keys = ['hand', 'visual', 'host', 'angle_port', 'skeleton_port', 'web_port', 'left_id',
                 'right_id', 'record', 'record_hz', 'seconds']
         for key in keys:
             if getattr(a, key) is not None:

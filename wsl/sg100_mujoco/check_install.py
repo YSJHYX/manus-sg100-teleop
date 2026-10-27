@@ -52,14 +52,19 @@ def main():
     if a.compile:
         import mujoco
         from sg100_hands_models import build
+        from sg100_visual_lod import lite_scene
         build(ROOT)
-        for side, expected in [('left', 11), ('right', 11), ('both', 22)]:
-            model = mujoco.MjModel.from_xml_path(str(ROOT/'sg100_hands'/f'scene_{side}.xml'))
+        for side, visual, expected in [('left', 'original', 11), ('right', 'original', 11),
+                                       ('both', 'original', 22), ('left', 'lite', 11),
+                                       ('both', 'lite', 22)]:
+            scene = (lite_scene(ROOT, side) if visual == 'lite'
+                     else ROOT/'sg100_hands'/f'scene_{side}.xml')
+            model = mujoco.MjModel.from_xml_path(str(scene))
             if model.nq != expected or model.nu != expected:
                 raise RuntimeError(f'{side}: unexpected DOF count')
             data = mujoco.MjData(model)
             mujoco.mj_forward(model, data)
-            print(f'COMPILE PASS {side}: {model.nq} joints, {model.nu} actuators', flush=True)
+            print(f'COMPILE PASS {side}/{visual}: {model.nq} joints, {model.nu} actuators', flush=True)
             del data, model
             gc.collect()
     print('INSTALL CHECK PASS; live SDK/network/GUI/hardware are separate device checks.')

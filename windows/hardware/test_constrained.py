@@ -48,5 +48,7 @@ def main():
     for n in p['nodes']:n['position_m']=(R@np.asarray(n['position_m'])+np.array([.2,.1,-.3])).tolist()
     t1,_=r.make_target(geometry(p,p['id']),direct);assert np.max(np.abs(t0-t1))<1e-10
     result=dict(result='PASS',jacobian_samples=80,jacobian_max_difference=jacerr,reachable_targets=len(fits),max_goal_fit_mm=max(fits),solutions_J2_below_minus90=below90,old_offset_example_error_mm=legacy_error,solve_median_ms=float(np.median(times)),solve_p95_ms=float(np.percentile(times,95)),physical_validation=False)
-    print(json.dumps(result,indent=2));(ROOT/'math_validation.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result,indent=2))
+    output=ROOT/'logs';output.mkdir(exist_ok=True)
+    (output/'math_validation.json').write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':main()

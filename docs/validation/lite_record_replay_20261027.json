@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "hand": "left",
+  "visual": "lite",
+  "mode": "headless without glove; WAITING",
+  "recorded_frames": 58,
+  "complete": true,
+  "video": {
+    "width": 64,
+    "height": 64,
+    "fps": 5,
+    "max_seconds": 0.2,
+    "bytes": 2345
+  },
+  "mujoco_version": "3.3.0"
+}

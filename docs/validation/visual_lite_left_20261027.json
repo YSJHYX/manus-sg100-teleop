@@ -1,0 +1,19 @@
+{
+  "original": {
+    "load_s": 12.671,
+    "compiled_mesh_faces": 1801284,
+    "model_mib": 343.28
+  },
+  "lite": {
+    "load_s": 10.374,
+    "compiled_mesh_faces": 1407692,
+    "model_mib": 266.88
+  },
+  "physics_steps": 2000,
+  "max_state_difference": 0.0,
+  "collision_meshes_identical": true,
+  "physics_settings_identical": true,
+  "result": "PASS",
+  "mujoco": "3.3.0",
+  "hand": "left"
+}

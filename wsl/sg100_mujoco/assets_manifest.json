@@ -1,6 +1,6 @@
 {
   "baseline_commit": "09bcbdb4b63813dbbbaa561210c1842c303307d2",
-  "variant": "original meshes before decimation",
+  "variant": "original meshes plus optional left-visual-lite-v1",
   "files": [
     {
       "path": "manus_sg100_direct_map.json",
@@ -571,6 +571,202 @@
       "path": "source/SG100V3.0_L_URDF_3D.urdf",
       "size": 15440,
       "git_blob_sha1": "0881afeabe432536e1b0a70da2f91ff6c2641f57"
+    },
+    {
+      "path": "sg100_visual_lite/base_link_darkmetal.obj",
+      "size": 216973,
+      "git_blob_sha1": "b26c4e079b35a05fee82155900992f1f07344fa6"
+    },
+    {
+      "path": "sg100_visual_lite/base_link_motor.obj",
+      "size": 566186,
+      "git_blob_sha1": "5d8782392d5d1e7218883760b2b329fc9477e56c"
+    },
+    {
+      "path": "sg100_visual_lite/base_link_rubber.obj",
+      "size": 8506,
+      "git_blob_sha1": "a3e5fc7fcc511171cab6deb6b46f2306f1fecd90"
+    },
+    {
+      "path": "sg100_visual_lite/base_link_silver.obj",
+      "size": 1064565,
+      "git_blob_sha1": "2c7732eaaa1d7bc52205ce49fd9a49b109576a7f"
+    },
+    {
+      "path": "sg100_visual_lite/index_link1_motor.obj",
+      "size": 147712,
+      "git_blob_sha1": "1f0bbd526f196b41e7d7be1ceeea8c55119883d3"
+    },
+    {
+      "path": "sg100_visual_lite/index_link1_silver.obj",
+      "size": 183207,
+      "git_blob_sha1": "a2f5e970baaac93100b52ce216085bfb05e391b0"
+    },
+    {
+      "path": "sg100_visual_lite/index_link2_darkmetal.obj",
+      "size": 468630,
+      "git_blob_sha1": "6347fad435cbe4b226ab251829b542bbaa1279af"
+    },
+    {
+      "path": "sg100_visual_lite/index_link2_motor.obj",
+      "size": 305491,
+      "git_blob_sha1": "f9abf7a5d4a8fc003d7aa0d6505059e2b7087205"
+    },
+    {
+      "path": "sg100_visual_lite/index_link2_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_visual_lite/index_link2_silver.obj",
+      "size": 4180612,
+      "git_blob_sha1": "332c882f65f5abadedb8e24ea6ec9e9e39b7aa72"
+    },
+    {
+      "path": "sg100_visual_lite/index_link3_darkmetal.obj",
+      "size": 61752,
+      "git_blob_sha1": "f5484ef179b53daf17038f49ff141f82bb5a6107"
+    },
+    {
+      "path": "sg100_visual_lite/index_link3_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_visual_lite/index_link3_silver.obj",
+      "size": 184489,
+      "git_blob_sha1": "70d635808109e9b45a58ce4a2e98d59f83060628"
+    },
+    {
+      "path": "sg100_visual_lite/little_link1_motor.obj",
+      "size": 147724,
+      "git_blob_sha1": "c6ebab1196ffd5ea2811b313783c7a9e20c44102"
+    },
+    {
+      "path": "sg100_visual_lite/little_link1_silver.obj",
+      "size": 181419,
+      "git_blob_sha1": "3a3ba21dd075719b83a1846f397559055a37c718"
+    },
+    {
+      "path": "sg100_visual_lite/little_link2_darkmetal.obj",
+      "size": 468630,
+      "git_blob_sha1": "6347fad435cbe4b226ab251829b542bbaa1279af"
+    },
+    {
+      "path": "sg100_visual_lite/little_link2_motor.obj",
+      "size": 305491,
+      "git_blob_sha1": "f9abf7a5d4a8fc003d7aa0d6505059e2b7087205"
+    },
+    {
+      "path": "sg100_visual_lite/little_link2_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_visual_lite/little_link2_silver.obj",
+      "size": 4191150,
+      "git_blob_sha1": "2575e47a836b73b2485179b0008e178b78ff485d"
+    },
+    {
+      "path": "sg100_visual_lite/little_link3_darkmetal.obj",
+      "size": 61752,
+      "git_blob_sha1": "f5484ef179b53daf17038f49ff141f82bb5a6107"
+    },
+    {
+      "path": "sg100_visual_lite/little_link3_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_visual_lite/little_link3_silver.obj",
+      "size": 184482,
+      "git_blob_sha1": "a02152940515e4a7b551f4f7d15971a61a66e058"
+    },
+    {
+      "path": "sg100_visual_lite/manifest.json",
+      "size": 22174,
+      "git_blob_sha1": "4b6b936fa31f528f1343d4d4bc69caab8fd1e05d"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link1_darkmetal.obj",
+      "size": 468630,
+      "git_blob_sha1": "6347fad435cbe4b226ab251829b542bbaa1279af"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link1_motor.obj",
+      "size": 305491,
+      "git_blob_sha1": "f9abf7a5d4a8fc003d7aa0d6505059e2b7087205"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link1_rubber.obj",
+      "size": 20311,
+      "git_blob_sha1": "80d2661e9b6b23a0a34ae7fad3ce044f7dca7eed"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link1_silver.obj",
+      "size": 4186111,
+      "git_blob_sha1": "6f169c53c62c3805d13c528965345bdd3c184581"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link2_darkmetal.obj",
+      "size": 61752,
+      "git_blob_sha1": "f5484ef179b53daf17038f49ff141f82bb5a6107"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link2_rubber.obj",
+      "size": 243660,
+      "git_blob_sha1": "f447645f103254e2ec6f4f40e4b7051867ea4661"
+    },
+    {
+      "path": "sg100_visual_lite/middle_link2_silver.obj",
+      "size": 184485,
+      "git_blob_sha1": "69dd7d2c58a4ef6d7497c598e526a88d0b27f642"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link1_motor.obj",
+      "size": 148843,
+      "git_blob_sha1": "f864c5b1b44fd8e1f291ce472a0e7f4b37e5b1a2"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link1_silver.obj",
+      "size": 179904,
+      "git_blob_sha1": "31612bf4c8218762b1297423f89ca2e1baa07959"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link2_darkmetal.obj",
+      "size": 452894,
+      "git_blob_sha1": "be7230dfbc9a29dccec378ff6e6cb3b8afe918a1"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link2_motor.obj",
+      "size": 281812,
+      "git_blob_sha1": "74dab873c2dea6255acee758f7a6c5acefa0b7c5"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link2_rubber.obj",
+      "size": 34711,
+      "git_blob_sha1": "f00eabc60239a379109143d5196330b79b4e83f7"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link2_silver.obj",
+      "size": 4134915,
+      "git_blob_sha1": "13d027fd48f0868bcd55e30b834d405d7d31dd54"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link3_darkmetal.obj",
+      "size": 61183,
+      "git_blob_sha1": "40ce84fac2084d9d4858661fbec967361c67f16b"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link3_rubber.obj",
+      "size": 242711,
+      "git_blob_sha1": "929f23cdd0cf6af84267b2122b30da4a9401deb7"
+    },
+    {
+      "path": "sg100_visual_lite/thumb_link3_silver.obj",
+      "size": 180856,
+      "git_blob_sha1": "bb2ba855d11b4226000278266188db91c03b1389"
     }
-  ]
+  ],
+  "lite_snapshot_date": "2026-10-27"
 }

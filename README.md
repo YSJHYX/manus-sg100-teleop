@@ -53,7 +53,7 @@ python wsl/run.py check
 |左手模型|XML、原始 URDF、STL、银黑 OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
 |右手模型|原生右手 XML/URDF、STL、OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
 |左/右/双手生成场景|首次运行从仓库资产生成|无需上传生成 XML/MJB|
-|减面版本|当前仓库仍是减面前基线|若要发布你本机减面效果，需要另外提供减面网格及对应 XML/切换代码；当前基线可运行|
+|左手减面版本|38个视觉OBJ、哈希清单和加载代码已补齐|使用 `--visual lite`；原始版仍保留，右手模型不变|
 |MANUS|Python 发送代码已包含|MANUS Core 与匹配 SDK **3.1.1**、在线手套；SDK 路径显式传入|
 |SG100 实物|C++ 源码及 Windows x64 MinGW EXE 已包含|匹配的 SG100 SDK DLL、右手 v3 角度映射、USB/串口驱动与设备供电|
 |回放|渲染程序已包含|你自己的录制目录，以及 FFmpeg/OpenGL；仓库不附个人数据|
@@ -67,6 +67,9 @@ python wsl/run.py check
 python wsl/run.py sim --hand left
 python wsl/run.py sim --hand right
 python wsl/run.py sim --hand both
+# WSL：左手/双手使用已验证的减面视觉资源
+python wsl/run.py sim --hand left --visual lite
+python wsl/run.py sim --hand both --visual lite
 # WSL：不实时渲染，记录右手状态
 python wsl/run.py sim --hand right --headless --record recordings/right_demo
 # WSL：导出手心视角
@@ -77,6 +80,6 @@ python wsl/run.py replay recordings/right_demo --output recordings/right_demo/pa
 
 ## 验证与版本范围
 
-资源清单在 [assets_manifest.json](wsl/sg100_mujoco/assets_manifest.json)，本次检查结果见 [复现审计](docs/REPRODUCIBILITY.md)。`python wsl/run.py check --compile` 会在你的安装环境实际编译三个场景。原始高面数左手加载及 GUI 仍可能较慢。
+资源清单在 [assets_manifest.json](wsl/sg100_mujoco/assets_manifest.json)，本次检查结果见 [复现审计](docs/REPRODUCIBILITY.md)。`python wsl/run.py check --compile` 会在你的安装环境实际编译左/右/双手原版及左/双手减面版共五个场景。原始高面数左手加载及 GUI 仍可能较慢。
 
 实物当前使用固定映射和约束拇指 IK，J1 0～125°、J2 −150～−40°，默认持续运行；限位、电流阈值与停止方式见 [实物 README](windows/hardware/README.md)。目录调整不改变控制算法或模型参数，不包含实时实机重新标定。
