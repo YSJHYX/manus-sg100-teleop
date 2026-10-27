@@ -1,0 +1,218 @@
+{
+  "schema": "SG100_RIGHT_CONSTRAINED_V4",
+  "glove_id": 1805207501,
+  "kp": 10,
+  "ki": 0,
+  "kd": 0,
+  "output": 0.5,
+  "current_abort_A": 1,
+  "smoothing_tau_s": 0.06,
+  "joints": [
+    {
+      "id": 1,
+      "name": "Thumb CMC",
+      "gain": 4,
+      "min_deg": 0,
+      "max_deg": 125,
+      "speed_deg_s": 30,
+      "smoothing_tau_s": 0.06,
+      "channels": [
+        20
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 2,
+      "name": "Thumb MCP",
+      "gain": -1.0,
+      "min_deg": -150,
+      "max_deg": -40,
+      "speed_deg_s": 45,
+      "smoothing_tau_s": 0.06,
+      "channels": [
+        21
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 3,
+      "name": "Thumb IP",
+      "gain": 1.0,
+      "min_deg": -30,
+      "max_deg": 60,
+      "speed_deg_s": 45,
+      "smoothing_tau_s": 0.06,
+      "channels": [
+        22,
+        23
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 4,
+      "name": "Index MCP lateral",
+      "gain": -1.0,
+      "min_deg": -15,
+      "max_deg": 0,
+      "speed_deg_s": 30,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        24
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 5,
+      "name": "Index PIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 90,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        25
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 25,
+      "boost_factor": 1.5
+    },
+    {
+      "id": 6,
+      "name": "Index DIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 60,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        26,
+        27
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 7,
+      "name": "Middle PIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 90,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        29
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 30,
+      "boost_factor": 1.5
+    },
+    {
+      "id": 8,
+      "name": "Middle DIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 60,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        30,
+        31
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 9,
+      "name": "Ring MCP lateral",
+      "gain": 1,
+      "min_deg": 0,
+      "max_deg": 15,
+      "speed_deg_s": 30,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        32
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    },
+    {
+      "id": 10,
+      "name": "Ring PIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 90,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        33
+      ],
+      "weights": [
+        1.0
+      ],
+      "boost_threshold_deg": 30,
+      "boost_factor": 1.5
+    },
+    {
+      "id": 11,
+      "name": "Ring DIP",
+      "gain": 1.0,
+      "min_deg": 0,
+      "max_deg": 60,
+      "speed_deg_s": 60,
+      "smoothing_tau_s": 0.03,
+      "channels": [
+        34,
+        35
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "boost_threshold_deg": 0,
+      "boost_factor": 1
+    }
+  ],
+  "thumb_ik": {
+    "length_scale_multiplier": 1.0,
+    "pinch_near_mm": 12,
+    "pinch_far_mm": 45,
+    "pinch_tip_gap_mm": 6,
+    "continuity_weight_mm_per_rad": 1.0,
+    "method": "anatomical_palm_absolute_pinch",
+    "model_file": "model/right_native.json"
+  },
+  "profile": "right_constrained_j2_v4",
+  "note": "No pose calibration. J2 constraint is inside IK; no post-solve offset. Startup J2-only ramp to -40 precedes following."
+}

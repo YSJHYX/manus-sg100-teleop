@@ -1,0 +1,134 @@
+[
+  {
+    "case": "success",
+    "exit": 0,
+    "active_frames": 1098,
+    "result": "PASS"
+  },
+  {
+    "case": "delayed",
+    "exit": 0,
+    "active_frames": 1098,
+    "result": "PASS"
+  },
+  {
+    "case": "preview",
+    "exit": 0,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "missing_neutral",
+    "exit": 10,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "direct_mode7",
+    "exit": 10,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "direct_fault",
+    "exit": 10,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "pause_fail",
+    "exit": 10,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "resume_fail",
+    "exit": 10,
+    "active_frames": 0,
+    "result": "PASS"
+  },
+  {
+    "case": "input_lost",
+    "exit": 10,
+    "active_frames": 95,
+    "result": "PASS"
+  },
+  {
+    "case": "feedback_lost",
+    "exit": 10,
+    "active_frames": 75,
+    "result": "PASS"
+  },
+  {
+    "case": "mode_lost",
+    "exit": 10,
+    "active_frames": 51,
+    "result": "PASS"
+  },
+  {
+    "case": "current",
+    "exit": 10,
+    "active_frames": 51,
+    "result": "PASS"
+  },
+  {
+    "case": "current_j1",
+    "exit": 10,
+    "active_frames": 241,
+    "result": "PASS"
+  },
+  {
+    "case": "short_current",
+    "exit": 0,
+    "active_frames": 1099,
+    "result": "PASS"
+  },
+  {
+    "case": "nan_feedback",
+    "exit": 10,
+    "active_frames": 1,
+    "result": "PASS"
+  },
+  {
+    "case": "outside",
+    "exit": 10,
+    "active_frames": 1,
+    "result": "PASS"
+  },
+  {
+    "case": "stop_refused",
+    "exit": 8,
+    "active_frames": 1099,
+    "result": "PASS"
+  },
+  {
+    "case": "interrupt",
+    "exit": 0,
+    "active_frames": 102,
+    "result": "PASS"
+  },
+  {
+    "case": "config_mismatch",
+    "exit": 10,
+    "active_frames": 94,
+    "result": "PASS"
+  },
+  {
+    "case": "ik_outside",
+    "exit": 10,
+    "active_frames": 96,
+    "result": "PASS"
+  },
+  {
+    "case": "old_protocol",
+    "exit": 10,
+    "active_frames": 94,
+    "result": "PASS"
+  },
+  {
+    "case": "stale_skeleton",
+    "exit": 10,
+    "active_frames": 96,
+    "result": "PASS"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "jacobian_samples": 80,
+  "jacobian_max_difference": 2.7285812498334394e-11,
+  "reachable_targets": 62,
+  "max_goal_fit_mm": 1.8629558160241935,
+  "solutions_J2_below_minus90": 31,
+  "old_offset_example_error_mm": 53.34606688707252,
+  "solve_median_ms": 4.032359000007091,
+  "solve_p95_ms": 7.964453800127558,
+  "physical_validation": false
+}

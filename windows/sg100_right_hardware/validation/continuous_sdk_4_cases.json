@@ -1,0 +1,26 @@
+[
+  {
+    "case": "continuous",
+    "exit": 0,
+    "active_frames": 6097,
+    "result": "PASS"
+  },
+  {
+    "case": "interrupt",
+    "exit": 0,
+    "active_frames": 101,
+    "result": "PASS"
+  },
+  {
+    "case": "input_lost",
+    "exit": 10,
+    "active_frames": 95,
+    "result": "PASS"
+  },
+  {
+    "case": "success",
+    "exit": 0,
+    "active_frames": 1099,
+    "result": "PASS"
+  }
+]

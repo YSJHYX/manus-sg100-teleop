@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+logs/
+recordings/
+backups/
+test_output/
+*.dll
+bin/sg100_right_all_linux
+bin/test_policy

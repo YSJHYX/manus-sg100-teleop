@@ -75,3 +75,12 @@ IK 内部改用所需的运动学计算，避免重复执行完整动力学；
 ## 左手 / 右手 / 双手（减面前基线）
 
 新入口支持选择左手、右手或双手，包含 timing fix 与独立手套分流。完整启动、SDK 外置依赖及右手模型修正说明见 [SG100_hands_modes.md](docs/SG100_hands_modes.md)。本版本保留未减面的原始外观。
+
+
+## SG100 右手实物控制
+
+新增 Windows 本机 MANUS → 拇指约束 IK / 固定手指映射 → SG100 串口控制。
+J1 0～125°，J2 −150～−40°在 IK 内求解；默认持续运行，按 Q 停止。
+
+- [运行与验证说明](windows/sg100_right_hardware/README.md)
+- [算法演进与已知限制](docs/SG100_right_hardware.md)
