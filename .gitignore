@@ -47,3 +47,11 @@ collision_root_v2/
 **/sg100_hands/scene_*.xml
 **/sg100_hands/control_*.xml
 **/sg100_hands/generated.json
+
+# Isaac runtime files and external environments (never part of the source checkout)
+/isaac/.graphics/
+/isaac/.retarget-venv/
+/isaac/cache/
+/isaac/generated/
+/isaac/kit-runtime/
+/isaac/outputs/

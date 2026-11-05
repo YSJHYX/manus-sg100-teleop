@@ -2,15 +2,31 @@
 
 按运行平台分为 `windows/` 和 `wsl/`。Windows 有两个独立用途：向 WSL 发手套数据，或在 Windows 本机控制 SG100 **灵巧手**（不包含机械臂运动控制）。WSL 用于 MuJoCo 左手/右手/双手仿真及离线视频。
 
-## 三个运行入口
+新增 Isaac 入口实现 **MANUS 真实右手 → EVA Isaac Sim SG100 → Windows 网页实时画面**。真实右手张手、握拳、三指对指、断流恢复，以及退出后的端口/子进程/GPU/信号量释放已验证，重复手指问题已修复。60 秒网页绘制帧率中位数 **21.6 FPS**，通常约 **22 FPS**；这是本次环境测量结果，不是通用性能保证。真实左手/双手与官方 WebRTC Streaming Client 尚未验收。
+
+## 四个运行入口
 
 |用途|详细文档|统一命令（仓库根目录执行）|
 |---|---|---|
 |Windows → WSL 手套数据发送|[windows/simulation](windows/simulation/README.md)|`python windows/run.py sim --hands left --sdk-root "MANUS SDK路径" --target-ip WSL_IP`|
 |Windows → 真实右手|[windows/hardware](windows/hardware/README.md)|`python windows/run.py hardware --help`|
 |WSL MuJoCo 仿真/录制/回放|[wsl/sg100_mujoco](wsl/sg100_mujoco/README.md)|`python wsl/run.py sim --hand left`|
+|EVA Isaac 实时仿真/Windows 网页|[isaac](isaac/README.md)|准备独立环境后 `bash isaac/scripts/run.sh --hand right --gpu 0`|
 
 平台导航：[Windows](windows/README.md) · [WSL](wsl/README.md)。历史算法分析放在 [docs](docs/README.md)，新安装从本页开始，不需要执行旧补丁安装器。
+
+## Isaac 实时入口
+
+此功能位于开发分支，新的 Isaac 使用者可这样取得源码（原 MuJoCo/实物使用者继续按下节操作）：
+
+```bash
+git clone --branch feat/isaac-eva-teleop https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
+cd manus-sg100-teleop
+```
+
+按 [Isaac 环境准备](isaac/docs/ENVIRONMENT.md) 配置 EVA 的 Isaac Python、独立 IK 环境及图形库，再按 [Windows 联调](isaac/WINDOWS.md) 建立 SSH 隧道、启动桥接器和 MANUS 发送器，浏览器访问 `http://127.0.0.1:8080/`。控制为 Windows UDP → 长度前缀 JSON/TCP → SSH → EVA IK → 本机 UDP → Isaac；图像采用 HTTP multipart JPEG 经 SSH 返回网页，当前验收方案不使用官方 WebRTC 客户端。
+
+MuJoCo 仍在独立 CPU 进程负责原算法的 FK、雅可比、IK 和目标碰撞保护；Isaac 负责 PhysX 和 RTX。Isaac 直接复用本仓库 Windows 发送器及 MuJoCo 模型，不改变下方原实物控制和 MuJoCo 入口。实测与限制见 [验证记录](isaac/docs/VALIDATION.md)，迁入来源与新布局回归见 [整合记录](isaac/docs/INTEGRATION.md)。
 
 ## 下载与安装
 
@@ -45,7 +61,7 @@ python wsl/run.py check
 
 ## 能否下载后直接用？
 
-**代码和当前左右手模型已包含；安装依赖并准备外部 SDK/设备后，按三个入口 README 操作即可。不是不装任何依赖就能运行的独立软件。**
+**代码和当前左右手模型已包含；安装依赖并准备外部 SDK/设备后，按对应入口 README 操作即可。不是不装任何依赖就能运行的独立软件。**
 
 |项目|仓库状态|你还需要准备什么|
 |---|---|---|
