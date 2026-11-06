@@ -1,4 +1,4 @@
-> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../simulation/shared/manus/README.md)、[WSL 仿真端](../simulation/shared/sg100/README.md)。
 
 # SG100 实时处理耗时修复 V1
 
@@ -15,9 +15,9 @@
 
 ## 当前使用方式
 
-性能改动已经集成，不需要历史补丁安装器。按[WSL README](../wsl/sg100_mujoco/README.md)安装依赖、选择左/右/双手、无头录制及回放；配套Windows发送命令见[发送端README](../windows/simulation/README.md)。两端均从各自仓库根目录运行。
+性能改动已经集成，不需要历史补丁安装器。按[WSL README](../simulation/shared/sg100/README.md)安装依赖、选择左/右/双手、无头录制及回放；配套Windows发送命令见[发送端README](../simulation/shared/manus/README.md)。两端均从各自仓库根目录运行。
 
-旧单手`report_timing.py`用于其对应CSV格式，运行时先进入`wsl/sg100_mujoco`目录；不要把旧单手抽样指标等同于新双手循环或真机频率。
+旧单手`report_timing.py`用于其对应CSV格式，运行时先进入`simulation/shared/sg100`目录；不要把旧单手抽样指标等同于新双手循环或真机频率。
 
 ## 本地验证
 

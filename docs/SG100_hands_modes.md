@@ -1,14 +1,14 @@
-> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../simulation/shared/manus/README.md)、[WSL 仿真端](../simulation/shared/sg100/README.md)。
 
 # 左手 / 右手 / 双手仿真（减面前基线）
 
-此版本包含原始高面数外观，供后续减面效果对比及回退。右手轴心修正和碰撞例外见 `../wsl/sg100_mujoco/sg100_hands/right/RIGHT_MODEL_NOTES.md`。真实右手手套仍须现场验证，本次不是厂家认证的模型标定。
+此版本包含原始高面数外观，供后续减面效果对比及回退。右手轴心修正和碰撞例外见 `../simulation/shared/sg100/sg100_hands/right/RIGHT_MODEL_NOTES.md`。真实右手手套仍须现场验证，本次不是厂家认证的模型标定。
 
 ## 运行
 
 使用项目已有依赖环境（MuJoCo 3.3.0、NumPy、SciPy；离线视频另需 FFmpeg）。
 
-WSL 中进入仓库的 `wsl/sg100_mujoco` 后运行：
+WSL 中进入仓库的 `simulation/shared/sg100` 后运行：
 
 ```bash
 python -u live_manus_sg100_hands.py

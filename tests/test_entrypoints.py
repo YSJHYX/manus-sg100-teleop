@@ -21,12 +21,12 @@ def load(name, path):
 
 WIN = load('win_entry', 'windows/run.py')
 WSL = load('wsl_entry', 'wsl/run.py')
-AUDIT = load('asset_audit', 'wsl/sg100_mujoco/check_install.py')
+AUDIT = load('asset_audit', 'simulation/shared/sg100/check_install.py')
 
 
 class EntryPoints(unittest.TestCase):
     def test_hardware_release_inventory_is_complete(self):
-        root=ROOT/'windows/hardware'
+        root=ROOT/'practical_operation'
         manifest=json.loads((root/'checksums.json').read_text())
         self.assertNotIn('math_validation.json', manifest['files'])
         for name, digest in manifest['files'].items():
@@ -40,8 +40,8 @@ class EntryPoints(unittest.TestCase):
         for side in ['left', 'right', 'both']:
             wcwd, wcmd = self.plan(WIN, ['sim', '--sdk-root', 'sdk with spaces', '--hands', side])[0]
             lcwd, lcmd = self.plan(WSL, ['sim', '--hand', side])[0]
-            self.assertEqual(wcwd, ROOT/'windows/simulation')
-            self.assertEqual(lcwd, ROOT/'wsl/sg100_mujoco')
+            self.assertEqual(wcwd, ROOT/'simulation/shared/manus')
+            self.assertEqual(lcwd, ROOT/'simulation/shared/sg100')
             self.assertEqual(wcmd[wcmd.index('--hands')+1], side)
             self.assertEqual(lcmd[lcmd.index('--hand')+1], side)
             self.assertNotIn('--execute', wcmd)
@@ -69,7 +69,7 @@ class EntryPoints(unittest.TestCase):
         _, cmd = self.plan(WIN, ['hardware', 'control', '--sdk-root', 'sdk'])[0]
         self.assertNotIn('--execute', cmd)
         self.assertEqual(cmd[cmd.index('--seconds')+1], '0')
-        self.assertEqual(cmd[cmd.index('--config')+1], str(ROOT/'windows/hardware/right_hand_constrained.json'))
+        self.assertEqual(cmd[cmd.index('--config')+1], str(ROOT/'practical_operation/right_hand_constrained.json'))
         for seconds in ['-1', 'nan', 'inf', '0.5', '601']:
             with self.assertRaises(ValueError):
                 self.plan(WIN, ['hardware', 'control', '--sdk-root', 'sdk', '--seconds', seconds])
@@ -115,6 +115,37 @@ class EntryPoints(unittest.TestCase):
         with patch.object(WIN.subprocess, 'run') as child, patch('builtins.print'):
             self.assertEqual(WIN.main(['hardware', 'control', '--sdk-root', 'sdk', '--dry-run']), 0)
             child.assert_not_called()
+
+    def test_fixed_mujoco_modes_from_unrelated_directory(self):
+        with tempfile.TemporaryDirectory(prefix='sg100 mode ') as cwd:
+            for side in ['left', 'right', 'both']:
+                script = ROOT/f'simulation/mujoco/{side}/run.py'
+                result = subprocess.run([sys.executable, str(script), '--dry-run'],
+                                        cwd=cwd, capture_output=True, text=True, check=True)
+                plan = json.loads(result.stdout)[0]
+                self.assertEqual(plan['cwd'], str(ROOT/'simulation/shared/sg100'))
+                self.assertEqual(plan['argv'][plan['argv'].index('--hand')+1], side)
+                self.assertEqual(Path(plan['argv'][2]).name, 'live_manus_sg100_hands.py')
+                override = subprocess.run([sys.executable, str(script), '--hand=right', '--dry-run'],
+                                          cwd=cwd, capture_output=True, text=True)
+                self.assertNotEqual(override.returncode, 0)
+
+    def test_canonical_windows_entries_match_compatibility_routes(self):
+        with tempfile.TemporaryDirectory(prefix='sg100 canonical ') as cwd:
+            for canonical, legacy, args in [
+                ('simulation/shared/manus/run.py', 'sim', ['--sdk-root', 'SDK path', '--hands', 'right']),
+                ('practical_operation/run.py', 'hardware', ['control', '--sdk-root', 'SDK path'])]:
+                def plan(entry, extra):
+                    result = subprocess.run([sys.executable, str(ROOT/entry), *extra, '--dry-run'],
+                                            cwd=cwd, capture_output=True, text=True, check=True)
+                    return json.loads(result.stdout)
+                self.assertEqual(plan(canonical, args), plan('windows/run.py', [legacy, *args]))
+
+    def test_unaccepted_isaac_mode_directories_have_no_workflows(self):
+        for side in ['left', 'both']:
+            self.assertEqual({p.name for p in (ROOT/f'simulation/isaac/{side}').iterdir()}, {'.gitkeep'})
+        self.assertTrue((ROOT/'simulation/isaac/right/README.md').is_file())
+        self.assertTrue((ROOT/'simulation/isaac/right/run.sh').is_file())
 
     def test_missing_or_modified_asset_is_not_a_pass(self):
         manifest = json.loads((AUDIT.ROOT/'assets_manifest.json').read_text())

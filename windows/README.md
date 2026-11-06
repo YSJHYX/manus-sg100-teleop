@@ -1,21 +1,5 @@
-# Windows 入口
+# Windows 兼容导航
 
-[返回项目首页](../README.md)
+新的按用途入口：[仿真发送器](../simulation/shared/manus/README.md) · [真实 SG100 操作](../practical_operation/README.md) · [Isaac 右手](../simulation/isaac/right/README.md)。
 
-|文件夹|用途|完整步骤|
-|---|---|---|
-|`simulation/`|读取 MANUS，发往 WSL MuJoCo；不连接机械手串口|[仿真发送端 README](simulation/README.md)|
-|`hardware/`|本机 MANUS → 约束 IK → COM 串口，控制真实 SG100 右手|[实物控制 README](hardware/README.md)|
-
-两套都有独立依赖说明，通过 `python windows/run.py ...` 启动；以下命令均在**仓库根目录**运行。SDK 路径不要照搬其他电脑，使用自己的安装目录。
-
-```powershell
-python windows/run.py --help
-python windows/run.py sim --help
-python windows/run.py hardware sender --help
-python windows/run.py hardware control --help
-```
-
-实物 `control` 默认预览，仅显式 `--execute --near-neutral` 执行动作。`--dry-run` 甚至不启动子进程，适合检查参数。Windows 运行代码的 Python 必须为 Windows x64，不能使用 WSL 的 Python。
-
-旧路径迁移：根 `windows/manus311_*.py` 移入 `simulation/`；`windows/sg100_right_hardware` 改为 `hardware/`。本机仓库外的 `sg100_*` 旧补丁目录不会被 Git 更新，之前独立存放的日志也不会自动搬迁。
+`windows/run.py sim ...` 和 `windows/run.py hardware ...` 仅作为旧命令兼容路由；实现集中在 `shared/windows_entry.py`。新文档使用 `python simulation/shared/manus/run.py ...` 或 `python practical_operation/run.py ...`。模型/SDK绑定不在此重复存放，SDK仍由使用者提供。

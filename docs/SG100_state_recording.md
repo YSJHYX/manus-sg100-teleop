@@ -1,4 +1,4 @@
-> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../simulation/shared/manus/README.md)、[WSL 仿真端](../simulation/shared/sg100/README.md)。
 
 # SG100 先记录状态、后离线渲染
 
@@ -9,7 +9,7 @@
 ```bash
 conda activate lerobot-mujoco
 # 在仓库根目录；记录功能已集成，无需旧安装器
-python wsl/run.py sim --hand left --headless --record "recordings/session_$(date +%Y%m%d_%H%M%S)"
+python simulation/mujoco/run.py sim --hand left --headless --record "recordings/session_$(date +%Y%m%d_%H%M%S)"
 ```
 
 --headless 不打开 MuJoCo 窗口，不实时渲染或编码视频。模型仍需加载，以运行物理、IK 和碰撞检查。Windows 发送程序与原来一致，目标是 WSL IPv4，角度 5005、紧凑骨架 5006。网页仍可查看状态 http://localhost:8767/ 。看到 LIVE 才说明两路输入满足当前控制条件。无窗口时不能用窗口按键 P/M。
@@ -35,7 +35,7 @@ python wsl/run.py sim --hand left --headless --record "recordings/session_$(date
 conda activate lerobot-mujoco
 python -m pip install imageio-ffmpeg
 # 在仓库根目录
-python wsl/run.py replay recordings/实际录制目录名
+python simulation/mujoco/run.py replay recordings/实际录制目录名
 ```
 
 输出为该录制目录下 replay.mp4，默认 960×800、30fps、H264。拒绝覆盖已有视频，用 --output 新路径。无需 Windows 发送器，无需手套，无需连接网络。
@@ -43,7 +43,7 @@ python wsl/run.py replay recordings/实际录制目录名
 如果默认 OpenGL 后端无法创建窗口，可在独立离线终端尝试：
 
 ```bash
-MUJOCO_GL=egl python wsl/run.py replay recordings/实际录制目录名
+MUJOCO_GL=egl python simulation/mujoco/run.py replay recordings/实际录制目录名
 ```
 
 EGL 是否可用以本机测试为准。切换后端需要重新启动命令。
@@ -51,7 +51,7 @@ EGL 是否可用以本机测试为准。切换后端需要重新启动命令。
 回放使用每个视频时刻之前最近的已记录状态，不插值，不重新积分，不重新运行 IK；记录中真实出现的停顿保留。它保留采样帧的姿态，而非每个 1ms 物理子步。相机默认采用当前控制器的初始视角；不记录鼠标转动。可更改离线视角：
 
 ```bash
-python wsl/run.py replay recordings/实际录制目录名 --azimuth 90 --elevation -8 --distance 0.45 --output recordings/实际录制目录名/palm.mp4
+python simulation/mujoco/run.py replay recordings/实际录制目录名 --azimuth 90 --elevation -8 --distance 0.45 --output recordings/实际录制目录名/palm.mp4
 ```
 
 小球不会被离线渲染，因为它们是运行时调试标记，不属于冻结模型。离线导出会使用 GPU/CPU，但发生在实时控制结束后。录制数据通常不提交 Git；现有 .gitignore 已排除 recordings/。

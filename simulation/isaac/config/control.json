@@ -1,0 +1,12 @@
+{
+  "physics_hz": 120,
+  "render_hz": 25,
+  "width": 640,
+  "height": 480,
+  "jpeg_quality": 80,
+  "position_kp": 3.0,
+  "position_kd": 0.10,
+  "armature": 0.001,
+  "max_force_nm": 10.0,
+  "note": "Simulation inspection settings, not manufacturer ratings. Fixed palm, gravity and Isaac contacts disabled. Upstream MuJoCo target guard remains active. Gains are evaluated by measured PhysX tracking."
+}

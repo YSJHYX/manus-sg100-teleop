@@ -1,2 +1,2 @@
-# Compatibility entry for WSL simulation dependencies.
--r wsl/sg100_mujoco/requirements.txt
+# Shared MuJoCo simulation dependencies.
+-r simulation/shared/sg100/requirements.txt
