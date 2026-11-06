@@ -1,6 +1,6 @@
 # 本地版本同步与左手减面资源（2026-10-27）
 
-[项目首页](../README.md) · [WSL仿真](../wsl/sg100_mujoco/README.md) · [实物右手](../windows/hardware/README.md)
+[项目首页](../README.md) · [WSL仿真](../simulation/shared/sg100/README.md) · [实物右手](../practical_operation/README.md)
 
 ## 同步来源与范围
 
@@ -19,15 +19,15 @@
 
 ## 使用
 
-从仓库根目录启动（Windows发送端按[配套说明](../windows/simulation/README.md)选择相同手侧）：
+从仓库根目录启动（Windows发送端按[配套说明](../simulation/shared/manus/README.md)选择相同手侧）：
 
 ```bash
 # 原版仍为默认；以下任选一个
-python wsl/run.py sim --hand left --visual lite
-python wsl/run.py sim --hand both --visual lite
-python wsl/run.py sim --hand right
+python simulation/mujoco/run.py sim --hand left --visual lite
+python simulation/mujoco/run.py sim --hand both --visual lite
+python simulation/mujoco/run.py sim --hand right
 # 对比/回退原始视觉，只需换参数
-python wsl/run.py sim --hand left --visual original
+python simulation/mujoco/run.py sim --hand left --visual original
 ```
 
 减面仅替换左手照片外观网格；右手选择lite时仍返回原始右手场景。原始网格和全部碰撞几何保留。录制时MJB保存实际选用的模型，元信息记录visual_lod；回放不会重新计算IK。

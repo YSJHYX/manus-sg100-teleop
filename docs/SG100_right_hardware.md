@@ -1,6 +1,6 @@
 # 右手实物控制算法演进
 
-[当前完整说明](SG100_CURRENT_RELEASE.md) · [启动命令](../windows/hardware/README.md)
+[当前完整说明](SG100_CURRENT_RELEASE.md) · [启动命令](../practical_operation/README.md)
 
 此页只记录演进，不是另一套当前运行参数。
 

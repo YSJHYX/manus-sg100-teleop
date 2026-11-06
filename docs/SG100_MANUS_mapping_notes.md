@@ -1,4 +1,4 @@
-> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../simulation/shared/manus/README.md)、[WSL 仿真端](../simulation/shared/sg100/README.md)。
 
 # SG100 左手 MANUS→MuJoCo 映射与规范差异说明
 
@@ -16,7 +16,7 @@
 
 ## 2. 数据与单位
 
-Windows：`windows/manus311_position_sender.py` 和 `windows/manus311_bridge_base.py`。MuJoCo：下文路径相对 `wsl/sg100_mujoco/`。
+Windows：`windows/manus311_position_sender.py` 和 `windows/manus311_bridge_base.py`。MuJoCo：下文路径相对 `simulation/shared/sg100/`。
 
 角度流走 UDP 5005，数据保留 MANUS native Ergonomics 顺序；左手前 20 项，每根手指四项，依次 Thumb、Index、Middle、Ring、Pinky。当前桥接程序的四项名称为 MCPSpread、MCPStretch、PIPStretch、DIPStretch；不要把不同 SDK 版本中的 CMC/MCP 名称直接替换。角度单位是度，Python 浮点格式和打印两位小数不是传感器精度声明。
 
@@ -135,13 +135,13 @@ YAML 的 pinch gate 使用 canonical thumb opposition/abduction 以及非拇指 
 
 ## 9. 安装、回退与运行
 
-先停止 WSL MuJoCo 程序。补丁只替换 `wsl/sg100_mujoco/manus_sg100_direct_map.json`，不改 XML、Python 算法、Windows SDK 或 EVA 进程。安装前另行备份用户本地配置，避免覆盖其快照之后的调整。ZIP 中的 before_side_sway 只是本次所用快照旧配置，用户本地备份才是优先回退依据。
+先停止 WSL MuJoCo 程序。补丁只替换 `simulation/shared/sg100/manus_sg100_direct_map.json`，不改 XML、Python 算法、Windows SDK 或 EVA 进程。安装前另行备份用户本地配置，避免覆盖其快照之后的调整。ZIP 中的 before_side_sway 只是本次所用快照旧配置，用户本地备份才是优先回退依据。
 
 在 WSL 运行：
 
 ```bash
 conda activate lerobot-mujoco
-cd wsl/sg100_mujoco
+cd simulation/shared/sg100
 python live_manus_sg100_thumb_ik.py
 ```
 

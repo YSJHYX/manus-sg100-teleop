@@ -1,15 +1,8 @@
-"""Package only standard-library Windows sender, transport and operator instructions."""
+"""Compatibility entry; canonical code is under simulation/isaac."""
 from pathlib import Path
-import zipfile
-
-ROOT = Path(__file__).resolve().parents[2]
-ISAAC = ROOT/'isaac'
-files = [ISAAC/'WINDOWS.md', ISAAC/'live/transport.py', ROOT/'windows/run.py']
-files += list((ROOT/'windows/simulation').glob('*.py'))
-files += list((ROOT/'windows/simulation').glob('*.txt'))
-output = ISAAC/'outputs/sg100-windows-client.zip'
-output.parent.mkdir(parents=True, exist_ok=True)
-with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as z:
-    for path in files:
-        z.write(path, path.relative_to(ROOT))
-print(output, output.stat().st_size, 'bytes')
+import runpy
+import sys
+_target = Path(__file__).resolve().parents[2]/'simulation/isaac/scripts/package_windows.py'
+sys.path.insert(0, str(_target.parent))
+if __name__ == '__main__':
+    runpy.run_path(str(_target), run_name='__main__')

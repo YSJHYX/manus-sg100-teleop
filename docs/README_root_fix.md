@@ -1,4 +1,4 @@
-> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../windows/simulation/README.md)、[WSL 仿真端](../wsl/sg100_mujoco/README.md)。
+> 历史技术说明；其中补丁安装路径和旧启动步骤不再是当前安装流程。当前入口见 [项目 README](../README.md)、[Windows 仿真发送端](../simulation/shared/manus/README.md)、[WSL 仿真端](../simulation/shared/sg100/README.md)。
 
 # SG100 拇指根部—手掌保护 V2
 
@@ -56,8 +56,8 @@ MuJoCo 3.3.0，固定基座、无重力。
 ```bash
 conda activate lerobot-mujoco
 # 从仓库根目录进行原单手保护检查
-python wsl/sg100_mujoco/check_sg100_thumb_palm.py
-python wsl/run.py sim --hand left
+python simulation/shared/sg100/check_sg100_thumb_palm.py
+python simulation/mujoco/run.py sim --hand left
 ```
 
 `--inspection` 仍明确关闭接触/目标保护，不能用该模式验收本补丁。旧 direct/view 脚本和 EVA/Isaac 未接入本次根部查表。

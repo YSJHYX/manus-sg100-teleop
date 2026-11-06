@@ -2,19 +2,19 @@
 
 日期：2026-10-27。本文描述这一提交的最终默认行为，替代先前试验补丁的“当前设置”。源代码与默认配置是参数的最终依据。旧报告中的−40°、后置1.2倍率、−25°偏移、−85°软偏好都不是本版本默认行为。
 
-[项目首页](../README.md) · [Windows真机快速启动](../windows/hardware/README.md) · [Windows仿真发送](../windows/simulation/README.md) · [WSL仿真](../wsl/sg100_mujoco/README.md)
+[项目首页](../README.md) · [Windows真机快速启动](../practical_operation/README.md) · [Windows仿真发送](../simulation/shared/manus/README.md) · [WSL仿真](../simulation/shared/sg100/README.md)
 
 ## 1. 工程组成与适用范围
 
 |目录|职责|是否控制真实设备|
 |---|---|---|
-|windows/simulation|读取MANUS角度、骨架，发送到WSL|不连接SG100串口|
-|wsl/sg100_mujoco|左手、右手、双手MuJoCo；原版/减面视觉；状态录制和离线视频|仿真|
-|windows/hardware|MANUS骨架拇指IK、其他手指固定映射、SG100串口接收器|只支持真实右手|
+|simulation/shared/manus|读取MANUS角度、骨架，发送到WSL|不连接SG100串口|
+|simulation/shared/sg100|左手、右手、双手MuJoCo；原版/减面视觉；状态录制和离线视频|仿真|
+|practical_operation|MANUS骨架拇指IK、其他手指固定映射、SG100串口接收器|只支持真实右手|
 
 本次同步的是此前未推送的100Hz调度/100°每秒限速、取消真机指尖吸附、J2−65°基准与求解约束，以及相应测试和说明。不会把真机的J2约束自动套到仿真模型中；左右手仿真资产及动力学参数沿用此前版本。仿真的左右手/双手选项不代表真实左手/双手控制已经实现。
 
-从仓库根目录使用`windows/run.py`和`wsl/run.py`。SDK安装位置、COM号、WSL IP、手套ID由使用者按设备配置。Windows和WSL是独立Python环境；旧补丁目录不会被git pull更新。
+从仓库根目录使用`windows/run.py`和`simulation/mujoco/run.py`。SDK安装位置、COM号、WSL IP、手套ID由使用者按设备配置。Windows和WSL是独立Python环境；旧补丁目录不会被git pull更新。
 
 ## 2. 数据通路
 
@@ -110,7 +110,7 @@ J3反向范围、DIP负角度及侧摆范围仍有限制。这些是沿用的实
 
 ## 7. 数据记录与训练使用
 
-真机日志默认在`windows/hardware/logs/`，仿真日志在`wsl/sg100_mujoco/logs/`，指定录制目录相对调用终端当前目录解析。
+真机日志默认在`practical_operation/logs/`，仿真日志在`simulation/shared/sg100/logs/`，指定录制目录相对调用终端当前目录解析。
 
 |真机文件|内容|
 |---|---|
@@ -124,7 +124,7 @@ J3反向范围、DIP负角度及侧摆范围仍有限制。这些是沿用的实
 
 原始时间戳是主机SDK回调到达时间，不是传感器曝光时间。报告按session/packet_seq以及模型、配置哈希配对，分别计算IK模型误差与最终命令FK误差，均不是实物视觉测量。关闭吸附后source_distances_mm为空表示未计算。
 
-运行`python windows/run.py hardware report`生成当前日志报告；保留原始日志供排查，仓库排除个人采集数据、SDK、缓存和备份。
+运行`python practical_operation/run.py report`生成当前日志报告；保留原始日志供排查，仓库排除个人采集数据、SDK、缓存和备份。
 
 ## 8. 路径与复现清单
 
@@ -132,15 +132,15 @@ J3反向范围、DIP负角度及侧摆范围仍有限制。这些是沿用的实
 
 左右手XML/URDF/STL/OBJ、左手减面38个网格、映射和碰撞表已包含。WSL资源清单153项；厂商SDK/DLL、手套、串口驱动、真实手体供电、GUI所需WSLg/OpenGL不随仓库提供。视频还需要编码依赖和录制时一致的MuJoCo版本。详情见[复现审计](REPRODUCIBILITY.md)。
 
-Windows新建环境后安装`windows/hardware/requirements.txt`，先prepare、test，再打开发送/接收两个终端。WSL按`wsl/sg100_mujoco/requirements.txt`安装并运行`python wsl/run.py check`。下载代码不是无需依赖的独立软件，但无需重复上传当前左右手模型。
+Windows新建环境后安装`practical_operation/requirements.txt`，先prepare、test，再打开发送/接收两个终端。WSL按`simulation/shared/sg100/requirements.txt`安装并运行`python simulation/mujoco/run.py check`。下载代码不是无需依赖的独立软件，但无需重复上传当前左右手模型。
 
 ### 回到40基准
 
 停止发送与接收两端后，从仓库根目录创建独立本地配置，保留发行配置和校验清单：
 
 ```powershell
-$source = 'windows/hardware/right_hand_constrained.json'
-$target = 'windows/hardware/right_hand_local_minus40.json'
+$source = 'practical_operation/right_hand_constrained.json'
+$target = 'practical_operation/right_hand_local_minus40.json'
 if (Test-Path -LiteralPath $target) { throw '本地配置已存在，请先保留或另选文件名' }
 $config = Get-Content -LiteralPath $source -Raw | ConvertFrom-Json
 $config.joints[1].max_deg = -40
@@ -148,7 +148,7 @@ $config.note = 'Local rollback: J2 startup and IK upper bound -40; no post-IK of
 [IO.File]::WriteAllText((Join-Path (Get-Location).Path $target), ($config | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
 ```
 
-它与原配置放在同一目录，因此`model/right_native.json`仍可解析。启动两端均加`--config windows/hardware/right_hand_local_minus40.json`；只修改一端会指纹不匹配。回到−65°时，两端都不指定该自定义配置即可。上述回退不重新开启旧偏移/软偏好，不需要外部补丁ZIP。
+它与原配置放在同一目录，因此`model/right_native.json`仍可解析。启动两端均加`--config practical_operation/right_hand_local_minus40.json`；只修改一端会指纹不匹配。回到−65°时，两端都不指定该自定义配置即可。上述回退不重新开启旧偏移/软偏好，不需要外部补丁ZIP。
 
 ## 9. 版本证据与已知限制
 

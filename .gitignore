@@ -49,9 +49,9 @@ collision_root_v2/
 **/sg100_hands/generated.json
 
 # Isaac runtime files and external environments (never part of the source checkout)
-/isaac/.graphics/
-/isaac/.retarget-venv/
-/isaac/cache/
-/isaac/generated/
-/isaac/kit-runtime/
-/isaac/outputs/
+/simulation/isaac/.graphics/
+/simulation/isaac/.retarget-venv/
+/simulation/isaac/cache/
+/simulation/isaac/generated/
+/simulation/isaac/kit-runtime/
+/simulation/isaac/outputs/

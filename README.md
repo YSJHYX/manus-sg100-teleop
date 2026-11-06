@@ -1,102 +1,83 @@
-# MANUS → SG100：仿真与右手实物遥操作
+# MANUS → SG100：仿真与实物操作
 
-按运行平台分为 `windows/` 和 `wsl/`。Windows 有两个独立用途：向 WSL 发手套数据，或在 Windows 本机控制 SG100 **灵巧手**（不包含机械臂运动控制）。WSL 用于 MuJoCo 左手/右手/双手仿真及离线视频。
+本仓库按用途分为 **仿真** 和 **实物操作**。使用真实 MANUS 手套控制 MuJoCo/Isaac 中的虚拟 SG100 属于仿真；连接 SG100 SDK 和串口、驱动真实机械手才属于实物操作。不包含机械臂运动控制。
 
-新增 Isaac 入口实现 **MANUS 真实右手 → EVA Isaac Sim SG100 → Windows 网页实时画面**。真实右手张手、握拳、三指对指、断流恢复，以及退出后的端口/子进程/GPU/信号量释放已验证，重复手指问题已修复。60 秒网页绘制帧率中位数 **21.6 FPS**，通常约 **22 FPS**；这是本次环境测量结果，不是通用性能保证。真实左手/双手与官方 WebRTC Streaming Client 尚未验收。
+## 仿真
 
-## 四个运行入口
+|后端|左手|右手|双手|
+|---|---|---|---|
+|[MuJoCo](simulation/mujoco/README.md)|[说明与入口](simulation/mujoco/left/README.md)|[说明与入口](simulation/mujoco/right/README.md)|[说明与入口](simulation/mujoco/both/README.md)|
+|[Isaac Sim](simulation/isaac/README.md)|目录保留；真实手套未验收|[已验收右手流程](simulation/isaac/right/README.md)|目录保留；真实手套未验收|
 
-|用途|详细文档|统一命令（仓库根目录执行）|
-|---|---|---|
-|Windows → WSL 手套数据发送|[windows/simulation](windows/simulation/README.md)|`python windows/run.py sim --hands left --sdk-root "MANUS SDK路径" --target-ip WSL_IP`|
-|Windows → 真实右手|[windows/hardware](windows/hardware/README.md)|`python windows/run.py hardware --help`|
-|WSL MuJoCo 仿真/录制/回放|[wsl/sg100_mujoco](wsl/sg100_mujoco/README.md)|`python wsl/run.py sim --hand left`|
-|EVA Isaac 实时仿真/Windows 网页|[isaac](isaac/README.md)|准备独立环境后 `bash isaac/scripts/run.sh --hand right --gpu 0`|
+MuJoCo 三种模式均有代码入口；模型加载、通道隔离和合成回归不等于三种真实手套流程均已验收，具体范围见各模式说明。Isaac 左手/双手只保留目录和已有合成/FK/驱动验证记录，不提供尚未验收的真实手套操作流程。
 
-平台导航：[Windows](windows/README.md) · [WSL](wsl/README.md)。历史算法分析放在 [docs](docs/README.md)，新安装从本页开始，不需要执行旧补丁安装器。
+Isaac 已实现 **Windows MANUS 真实右手 → EVA Isaac Sim 虚拟 SG100 → Windows 网页实时预览**。此前已通过张手、握拳、拇指对食指/中指/无名指和断流恢复；重复手指问题修复，退出端口/子进程/GPU/信号量释放验证通过。2026-11-05 的 60 秒窗口、640×480、公网 SSH 链路下，网页绘制中位数 **21.6 FPS**，用户通常观察约 **22 FPS**；这是当次环境测量，不是性能保证。官方 WebRTC Streaming Client 尚未验收。
 
-## Isaac 实时入口
+### 获取代码
 
-此功能位于开发分支，新的 Isaac 使用者可这样取得源码（原 MuJoCo/实物使用者继续按下节操作）：
+这是私有仓库，需要读取权限。本次重组等待 PR 审查；在合入 main 前使用开发分支，不覆盖已有未提交工作：
 
 ```bash
-git clone --branch feat/isaac-eva-teleop https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
+git clone --branch feat/reorganize-teleop-layout https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
 cd manus-sg100-teleop
 ```
 
-按 [Isaac 环境准备](isaac/docs/ENVIRONMENT.md) 配置 EVA 的 Isaac Python、独立 IK 环境及图形库，再按 [Windows 联调](isaac/WINDOWS.md) 建立 SSH 隧道、启动桥接器和 MANUS 发送器，浏览器访问 `http://127.0.0.1:8080/`。控制为 Windows UDP → 长度前缀 JSON/TCP → SSH → EVA IK → 本机 UDP → Isaac；图像采用 HTTP multipart JPEG 经 SSH 返回网页，当前验收方案不使用官方 WebRTC 客户端。
+### MuJoCo 快速开始
 
-MuJoCo 仍在独立 CPU 进程负责原算法的 FK、雅可比、IK 和目标碰撞保护；Isaac 负责 PhysX 和 RTX。Isaac 直接复用本仓库 Windows 发送器及 MuJoCo 模型，不改变下方原实物控制和 MuJoCo 入口。实测与限制见 [验证记录](isaac/docs/VALIDATION.md)，迁入来源与新布局回归见 [整合记录](isaac/docs/INTEGRATION.md)。
+在 Linux/WSL 本地文件系统准备独立 Python 环境（MuJoCo 3.3.0，NumPy/SciPy 范围见依赖文件）。GUI 需要 WSLg/OpenGL；Windows 与 Linux 不共用 venv。
 
-## 下载与安装
+```bash
+python -m pip install -r simulation/shared/sg100/requirements.txt
+python simulation/mujoco/run.py check
+# 三种只启动一种，完整配对流程见对应模式 README
+python simulation/mujoco/left/run.py
+python simulation/mujoco/right/run.py
+python simulation/mujoco/both/run.py
+```
 
-这是私有仓库：协作者需要仓库读取权限。可以 Git clone，或在 GitHub 下载整个 ZIP 后解压；不要仅下载 Python 文件，模型和控制器同样需要。
+Windows MANUS 发送器使用 x64 Python、Core/SDK 3.1.1 和在线手套，不安装 MuJoCo。按[共享发送端说明](simulation/shared/manus/README.md)选择相同 `--hands left/right/both`；Linux 接收角度/骨架 UDP 5005/5006，状态网页默认 8767。模型、映射、IK、STL/OBJ 和保护表均在仓库中，首次运行生成场景。无手套仍可加载并显示 WAITING。Ctrl+C/关闭仿真窗口退出，发送器另行 Ctrl+C。
 
-Windows PowerShell（已安装 Git）：
+### Isaac Sim 右手快速开始
+
+先按[环境准备](simulation/isaac/docs/ENVIRONMENT.md)设置 EVA 的 Isaac Sim 5.1 Python、独立 IK Python 及匹配宿主驱动的图形库，再从仓库根目录运行：
+
+```bash
+bash simulation/isaac/right/run.sh --gpu 0
+```
+
+等待 `ISAAC_READY`，Windows 按[右手流程](simulation/isaac/right/README.md)启动 SSH 隧道、数据桥、MANUS 发送器，再打开 `http://127.0.0.1:8080/`。网页要求 EVA 预览服务及 Windows TCP 8080 本地转发均已建立；仅下载源码或仅启动手套不能打开网页。
+
+控制采用原 native40/MSP1 UDP → 长度前缀 JSON/TCP → SSH → EVA 独立 IK → 本机 UDP 关节目标；图像经持续 HTTP multipart JPEG 和 SSH 返回 Canvas，不是官方 WebRTC 方案。MuJoCo 仍负责 FK/雅可比/IK/目标碰撞保护；Isaac 负责 PhysX 和 RTX。停止顺序及端口/ID/SDK配置见[Windows 说明](simulation/isaac/WINDOWS.md)。
+
+## 实物操作
+
+[真实 SG100 右手操作说明](practical_operation/README.md)。只整理已有右手机械手流程，不把仿真验收当作实物验收。需要 Windows、匹配 MANUS/SG100 SDK、串口驱动和供电；SDK/DLL 不在仓库。
 
 ```powershell
-# 在你希望存放仓库的文件夹中打开PowerShell
-git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
-Set-Location .\manus-sg100-teleop
-py -3.12 -m venv .venv
-# 无需修改 PowerShell 执行策略或激活环境，直接使用此 Python：
-.\.venv\Scripts\python.exe windows/run.py --help
+python -m pip install -r practical_operation/requirements.txt
+python practical_operation/run.py test
+# 先阅读操作说明，配置 SDK 并完成 prepare；control 默认预览，不打开机械手串口
+python practical_operation/run.py --help
 ```
 
-如果目录已存在，先进入现有仓库；干净工作区可 `git pull --ff-only`，不要重新覆盖本机未提交工作。后面的 Windows 示例使用 `python`，未激活环境时请替换成上面的 `.\.venv\Scripts\python.exe`。Windows Python 与 WSL Python 是两套环境。
+保留已有 J2 −65° 启动基准、[−150°,−65°] IK 范围、100°/s 限速、100 Hz 调度目标及 STOP 确认逻辑；未改变硬件控制算法。真实 Windows/手体全部姿态尚未验收，软件约束不等于完整避碰。
 
-WSL：建议把仿真仓库放在 Linux 文件系统（例如 `~/projects`），不要和 Windows 共用虚拟环境：
+## 目录与验证
 
-```bash
-# 在希望存放仓库的Linux文件夹中执行
-git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
-cd manus-sg100-teleop
-conda create -n sg100-sim python=3.12 -y
-conda activate sg100-sim
-python -m pip install -r wsl/sg100_mujoco/requirements.txt
-python wsl/run.py check
+```text
+simulation/
+  mujoco/{left,right,both}/      各模式说明及固定手侧入口
+  isaac/
+    right/                      已验收真实手套 → 虚拟手流程
+    left/  both/                .gitkeep，真实手套未验收
+    live/ config/ scripts/ tests/ docs/
+  shared/
+    sg100/                      唯一模型、MuJoCo/IK/保护与回放实现
+    manus/                      唯一 MANUS SDK 绑定、发送器和骨架协议
+    mode_entry.py               MuJoCo 固定手侧入口适配
+practical_operation/            真实 SG100 控制、配置、C++及已有测试
+shared/windows_entry.py         Windows 命令路由，共用一份实现
+windows/  wsl/  isaac/           旧命令的薄兼容入口
 ```
 
-已有 `lerobot-mujoco` 环境可直接激活并安装上述依赖。没有 Conda 时可用 Python 3.12 的 venv。仿真 GUI 需要 WSLg/OpenGL；无窗口模式不需要显示窗口，离线渲染仍需要可用 OpenGL 后端。
-
-## 能否下载后直接用？
-
-**代码和当前左右手模型已包含；安装依赖并准备外部 SDK/设备后，按对应入口 README 操作即可。不是不装任何依赖就能运行的独立软件。**
-
-|项目|仓库状态|你还需要准备什么|
-|---|---|---|
-|左手模型|XML、原始 URDF、STL、银黑 OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
-|右手模型|原生右手 XML/URDF、STL、OBJ、映射/IK、掌部碰撞表已包含|无需重复上传|
-|左/右/双手生成场景|首次运行从仓库资产生成|无需上传生成 XML/MJB|
-|左手减面版本|38个视觉OBJ、哈希清单和加载代码已补齐|使用 `--visual lite`；原始版仍保留，右手模型不变|
-|MANUS|Python 发送代码已包含|MANUS Core 与匹配 SDK **3.1.1**、在线手套；SDK 路径显式传入|
-|SG100 实物|C++ 源码及 Windows x64 MinGW EXE 已包含|匹配的 SG100 SDK DLL、右手 v3 角度映射、USB/串口驱动与设备供电|
-|回放|渲染程序已包含|你自己的录制目录，以及 FFmpeg/OpenGL；仓库不附个人数据|
-
-厂商 SDK/DLL 不在仓库，不应未经许可上传；可从厂商渠道分发给复现者。实物 DLL 有精确哈希检查，升级 SDK 后需要重新核对，不能仅跳过检查。
-
-## 常用命令
-
-```bash
-# WSL：左手 / 右手 / 双手，只运行其中一个
-python wsl/run.py sim --hand left
-python wsl/run.py sim --hand right
-python wsl/run.py sim --hand both
-# WSL：左手/双手使用已验证的减面视觉资源
-python wsl/run.py sim --hand left --visual lite
-python wsl/run.py sim --hand both --visual lite
-# WSL：不实时渲染，记录右手状态
-python wsl/run.py sim --hand right --headless --record recordings/right_demo
-# WSL：导出手心视角
-python wsl/run.py replay recordings/right_demo --output recordings/right_demo/palm.mp4
-```
-
-这些仿真需要 Windows 发送端同时运行；完整配对命令见 [Windows 仿真发送说明](windows/simulation/README.md)。`--dry-run` 在命令末尾只打印执行计划，既不开 SDK，也不打开串口。`--help` 显示子命令参数。
-
-## 验证与版本范围
-
-资源清单在 [assets_manifest.json](wsl/sg100_mujoco/assets_manifest.json)，本次检查结果见 [复现审计](docs/REPRODUCIBILITY.md)。`python wsl/run.py check --compile` 会在你的安装环境实际编译左/右/双手原版及左/双手减面版共五个场景。原始高面数左手加载及 GUI 仍可能较慢。
-
-实物当前使用固定映射与约束拇指IK：J1 0～125°、J2 −150～−65°，J2启动基准−65°；取消求解后偏移与软偏好，关闭指尖吸附。全部命令限速100°/s，主机控制调度目标100Hz（两个不同的量），默认持续运行。
-
-完整算法、全部关节范围、时序、数据含义、路径规则、回退和已知限制见 **[当前版本详细说明](docs/SG100_CURRENT_RELEASE.md)**。新版本尚未完成真实Windows/手体全姿态验证，软件J2范围不是完整避碰。
+[本次重组检查](docs/REORGANIZATION.md)与[此前真实右手验收](simulation/isaac/docs/VALIDATION.md)分开记录。[技术文档](docs/README.md)、[实物版本细节](docs/SG100_CURRENT_RELEASE.md)和原录制/回放说明继续保留。兼容入口及路径变化见重组报告；缓存、环境、SDK、个人采集数据和运行输出不提交。
