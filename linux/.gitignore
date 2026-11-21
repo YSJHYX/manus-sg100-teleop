@@ -1,0 +1,5 @@
+.venv/
+.local.json
+.runtime/
+logs/
+__pycache__/

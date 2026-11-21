@@ -1,0 +1,2 @@
+-r ../simulation/shared/sg100/requirements.txt
+cffi>=1.17,<3
