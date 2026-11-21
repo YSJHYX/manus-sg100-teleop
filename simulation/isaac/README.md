@@ -46,7 +46,7 @@ Windows MANUS Core + SDK 3.1.1 / 真实手套
 
 ## EVA 启动与顺序
 
-本后端 [右手流程](right/README.md)已验收；`left/` 与 `both/` 各自仅保留 `.gitkeep`，真实手套未验收，不提供现场操作说明。左右手代码、合成/FK/驱动记录保留在验证报告。所有已验收右手示例从**原仓库根目录**执行。先按 [环境准备](docs/ENVIRONMENT.md) 配置外部依赖，不依赖某个永久运行的实例。默认分支尚未合并此功能时，需 checkout `feat/reorganize-teleop-layout`。
+本后端 [右手流程](right/README.md)已验收；`left/` 与 `both/` 各自仅保留 `.gitkeep`，真实手套未验收，不提供现场操作说明。左右手代码、合成/FK/驱动记录保留在验证报告。所有已验收右手示例从**原仓库根目录**执行。先按 [环境准备](docs/ENVIRONMENT.md) 配置外部依赖，不依赖某个永久运行的实例。
 
 ```bash
 export SG100_ISAAC_PYTHON=/your/isaac-environment/bin/python
