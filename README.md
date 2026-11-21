@@ -15,12 +15,14 @@ Isaac 已实现 **Windows MANUS 真实右手 → EVA Isaac Sim 虚拟 SG100 → 
 
 ### 获取代码
 
-这是私有仓库，需要读取权限。本次重组等待 PR 审查；在合入 main 前使用开发分支，不覆盖已有未提交工作：
+这是私有仓库，需要读取权限。默认分支 `main` 包含下文的仿真和实物操作入口。
 
 ```bash
-git clone --branch feat/reorganize-teleop-layout https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
+git clone https://github.com/ZhuWeiwen315/manus-sg100-teleop.git
 cd manus-sg100-teleop
 ```
+
+在原生 Linux 上直接连接 MANUS 手套并运行本机 MuJoCo 或 Isaac Sim，参见 [`Linux` 分支的使用说明](https://github.com/ZhuWeiwen315/manus-sg100-teleop/tree/Linux/linux)。
 
 ### MuJoCo 快速开始
 
